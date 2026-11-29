@@ -33,7 +33,7 @@ function view(canvas, make, yaw, px = 380) {
   const sun = new THREE.DirectionalLight('#fff3dc', 1.8); sun.position.set(-14, 30, 26); scene.add(sun);
   const pet = make(); pet.group.rotation.y = yaw; scene.add(pet.group);
   const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
-  cam.position.set(0, 1.15, 4.5); cam.lookAt(0, 0.74, 0);
+  cam.position.set(0, 1.3, 5.6); cam.lookAt(0, 0.86, 0);
   canvas.width = canvas.height = px;
   views.push({ ctx: canvas.getContext('2d'), scene, cam, pet, px });
 }

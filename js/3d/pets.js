@@ -1,7 +1,7 @@
 /* 寵物（台灣原生動物）：第一批三隻，還沒放進遊戲，先在 tools/pet-preview.html 看造型。
      bear     小黑熊：胸前 V 字白紋
-     magpie   藍鵲寶寶：紅嘴、長尾巴
-     pangolin 小穿山甲：背上一片片鱗甲、尖尖的鼻子
+     magpie   小藍鵲：紅嘴、長尾巴（台灣藍鵲：黑色的頭和胸口、後腦沒有白斑、肚子是藍的；後腦有白斑的是外來種紅嘴藍鵲）
+     pangolin 小穿山甲：背上一片片鱗甲（從額頭包到尾巴尖）、長長的鼻子、長尾巴
    造型規則（docs/RPG玩法規劃-2026-11-23.md 第六節）：頭和身體都是簡單圓形、臉頰不外凸；
    眼睛只有圓點加一個亮點；不穿衣服、不拿東西；一隻只有一個最好認的特徵；一隻最多三種主色。
    stage：0 寶寶、1 少年、2 成年（只有體型和特徵變大）。正面朝 +z，腳底在 y=0。 */
@@ -10,7 +10,7 @@ import { Soft, joint, on, blink } from './soft.js';
 
 export const PETS = [
   { id: 'bear', name: '小黑熊', sign: '胸前 V 字白紋' },
-  { id: 'magpie', name: '藍鵲寶寶', sign: '紅嘴、長尾巴' },
+  { id: 'magpie', name: '小藍鵲', sign: '紅嘴、長尾巴' },
   { id: 'pangolin', name: '小穿山甲', sign: '背上的鱗甲' },
 ];
 const INK = '#23202e';
@@ -64,14 +64,14 @@ function bear(g, st) {
   return { body, head, eyes, neck: 1.12, anim: () => {} };
 }
 
-/* ---------- 藍鵲寶寶 ---------- */
+/* ---------- 小藍鵲 ---------- */
 function magpie(g, st) {
-  const BLUE = '#3f86dd', BLUE_D = '#2a63b4', NIGHT = '#2d3050', BELLY = '#dcebfa', RED = '#ea4a35';
+  const BLUE = '#3f86dd', BLUE_D = '#2a63b4', NIGHT = '#2d3050', BELLY = '#86b9f0', RED = '#ea4a35';
   const body = new THREE.Group(), head = new THREE.Group();
   g.add(body, head);
   const s = new Soft();
   s.ball(0.4, BLUE, { p: [0, 0.46, 0], s: [0.98, 1.02, 0.95] });
-  s.ball(0.3, BELLY, { p: [0, 0.4, 0.165], s: [1.0, 1.02, 0.82], line: false });
+  s.ball(0.27, BELLY, { p: [0, 0.34, 0.18], s: [1.0, 0.95, 0.8], line: false });      // 肚子：淺一點的藍（不是白的）
   for (const k of [-1, 1]) {
     s.capsule(0.032, 0.06, RED, { p: [k * 0.14, 0.07, 0.04] });
     for (const a of [-0.5, 0, 0.5]) s.capsule(0.03, 0.09, RED, { p: [k * 0.14 + Math.sin(a) * 0.06, 0.03, 0.1], r: [Math.PI / 2, 0, -a], seg: 8 });
@@ -80,17 +80,17 @@ function magpie(g, st) {
   const wings = [-1, 1].map((k) => joint(body, [k * 0.37, 0.62, 0], (j) => {
     j.ball(0.2, BLUE_D, { p: [k * 0.02, -0.15, 0.02], s: [0.4, 1.02, 0.85], r: [0, 0, k * 0.2] });
   }));
-  // 長尾巴：三根，末端白色，往右上翹起來（正面也看得到）
-  const L = 0.74 + st * 0.1;
-  const tail = joint(body, [0.1, 0.3, -0.3], (j) => {
-    for (const [x, len, z] of [[0, L, 0], [0.13, L * 0.8, 0.02], [-0.13, L * 0.8, 0.02]]) {
-      j.capsule(0.085, len, x ? BLUE : BLUE_D, { p: [x, len / 2 + 0.06, z], s: [1, 1, 0.45], r: [0, 0, -x * 0.9] });
-      j.ball(0.095, '#ffffff', { p: [x * (1 + len * 0.55), len + 0.07, z], s: [1, 1.1, 0.52] });
+  // 長尾巴：從屁股往正後方伸出去、微微往上，三根稍微張開，末端白色（側面、斜前方最好認）
+  const L = 0.78 + st * 0.12, SPREAD = 0.3;
+  const tail = joint(body, [0, 0.32, -0.3], (j) => {
+    for (const [k, len] of [[0, L], [1, L * 0.82], [-1, L * 0.82]]) {
+      const a = k * SPREAD, tip = len + 0.07;
+      j.capsule(0.085, len, k ? BLUE : BLUE_D, { p: [-Math.sin(a) * (len / 2 + 0.06), Math.cos(a) * (len / 2 + 0.06), 0], s: [1, 1, 0.45], r: [0, 0, a] });
+      j.ball(0.095, '#ffffff', { p: [-Math.sin(a) * tip, Math.cos(a) * tip, 0], s: [1, 1.1, 0.52] });
     }
-  }, [-0.1, 0, -0.95]);
+  }, [-1.2, 0, 0]);
   const h = new Soft(), H = [0, 0, 0], R = [0.47, 0.45, 0.46];
   h.ball(0.46, NIGHT, { s: [1.02, 0.98, 1] });
-  h.ball(0.2, BELLY, { p: [0, 0.35, -0.16], s: [1, 0.62, 1], line: false });
   h.cone(0.115, 0.2, RED, { p: [0, -0.1, 0.5], r: [Math.PI / 2 + 0.05, 0, 0], s: [1.15, 1, 0.85] });
   for (const [x, r] of [[0, 0.16], [0.05, 0.36]]) h.capsule(0.026, 0.1, NIGHT, { p: [x - 0.02, 0.47, 0.02], r: [0, 0, -r], seg: 8 });
   head.add(h.build());
@@ -99,7 +99,7 @@ function magpie(g, st) {
     const e = new Soft(); e.ball(0.108, '#ffd85c', { p: a.p, r: a.r, s: [0.96, 1.08, 0.2], line: false }); head.add(e.build());
     return dot(head, on(H, R, k * 0.5, 0.0, 0.004), 0.088);
   });
-  return { body, head, eyes, neck: 1.1, anim: (t) => { const f = Math.sin(t * 2.2) * 0.05; wings[0].rotation.z = -f; wings[1].rotation.z = f; tail.rotation.z = -0.95 + Math.sin(t * 1.4) * 0.06; } };
+  return { body, head, eyes, neck: 1.1, anim: (t) => { const f = Math.sin(t * 2.2) * 0.05; wings[0].rotation.z = -f; wings[1].rotation.z = f; tail.rotation.x = -1.2 + Math.sin(t * 1.4) * 0.05; } };
 }
 
 /* ---------- 小穿山甲 ---------- */
@@ -111,39 +111,41 @@ function pangolin(g, st) {
   const scale = (s, C, R, yaw, pit, r, dark) => { const a = on(C, R, yaw, pit, 0.012); s.ball(r, dark ? SCALE_D : SCALE, { p: a.p, r: a.r, s: [1, 1.18, 0.26], seg: 14 }); };
   const s = new Soft(), B = [0, 0.43, 0], BR = [0.41, 0.42, 0.38];
   s.ball(0.41, SKIN, { p: B, s: [1, 1.02, 0.92] });
+  // 鱗甲從背後包到肩膀和身體兩側，前面只留一條淺色的肚子
   for (let row = 0; row < 4; row++) {
-    const pit = 0.75 - row * 0.45, n = 6 + (row === 1 || row === 2 ? 1 : 0);
-    for (let i = 0; i < n; i++) scale(s, B, BR, 1.0 + (Math.PI * 2 - 2.0) * ((i + (row % 2 ? 0.25 : 0.5)) / n), pit, 0.16 + st * 0.006, row % 2);
+    const pit = 0.8 - row * 0.45, n = 7 + (row === 1 || row === 2 ? 1 : 0);
+    for (let i = 0; i < n; i++) scale(s, B, BR, 0.82 + (Math.PI * 2 - 1.64) * ((i + (row % 2 ? 0.25 : 0.5)) / n), pit, 0.185 + st * 0.008, row % 2);
   }
-  for (const k of [-1, 1]) s.ball(0.12, SKIN, { p: [k * 0.36, 0.44, 0.18], s: [0.75, 1.2, 0.85], r: [0, 0, k * 0.35] });
+  for (const k of [-1, 1]) s.ball(0.12, SCALE, { p: [k * 0.36, 0.44, 0.18], s: [0.75, 1.2, 0.85], r: [0, 0, k * 0.35] });   // 前腳外側也是鱗甲的顏色
   for (const k of [-1, 1]) s.ball(0.15, SKIN, { p: [k * 0.2, 0.1, 0.15], s: [1, 0.66, 1.2] });
   body.add(s.build());
-  // 粗尾巴：繞到右前方，上面也有鱗甲
+  // 長尾巴：從背後繞到右前方，越來越細、尾端尖尖的，上面也有鱗甲
   const tail = joint(body, [0, 0.16, -0.3], (j) => {
-    const N = 5 + st;
+    const N = 11 + st * 2;
     for (let i = 0; i < N; i++) {
-      const u = i / (N - 1), a = u * 1.5, r = 0.2 * (1 - u * 0.62);
-      j.ball(r, i % 2 ? SCALE_D : SCALE, { p: [Math.sin(a) * (0.5 + st * 0.07), -0.02 + u * 0.02, 0.36 - Math.cos(a) * 0.42], s: [1, 0.86, 1] });
+      const u = i / (N - 1), a = u * 1.95, r = 0.2 * (1 - u * 0.8);
+      j.ball(r, Math.floor(i / 2) % 2 ? SCALE_D : SCALE, { p: [Math.sin(a) * (0.56 + st * 0.07), -0.03 + u * 0.06, 0.38 - Math.cos(a) * 0.46], s: [1, 0.86, 1] });
     }
   });
   const h = new Soft(), H = [0, 0, 0], R = [0.48, 0.45, 0.46];
   h.ball(0.46, SKIN, { s: [1.03, 0.97, 1] });
-  // 頭頂到後腦：一整頂鱗片帽（先鋪一層底，再一排一排疊上鱗片）
-  const CR = [0.487, 0.458, 0.472];
-  h.add(new THREE.SphereGeometry(0.47, 34, 18, 0, Math.PI * 2, 0, 1.62), SCALE_D, { s: [1.036, 0.975, 1.005], r: [-0.62, 0, 0] });
+  // 頭頂到後腦：一整頂鱗片帽（先鋪一層底，再一排一排疊上鱗片；額頭留白，才不會像瀏海）
+  const CR = [0.487, 0.458, 0.472], TILT = 0.66;
+  h.add(new THREE.SphereGeometry(0.47, 34, 18, 0, Math.PI * 2, 0, 1.36), SCALE_D, { s: [1.036, 0.975, 1.005], r: [-TILT, 0, 0] });
   for (let row = 0; row < 5; row++) {
     const th = 0.22 + row * 0.33, n = [4, 8, 11, 13, 14][row];
     for (let i = 0; i < n; i++) {
-      // 鱗片排在帽子自己的座標裡（帽子往後仰 0.62），再轉成頭的座標
+      // 鱗片排在帽子自己的座標裡（帽子往後仰 TILT），再轉成頭的座標
       const az = ((i + (row % 2 ? 0.5 : 0)) / n) * Math.PI * 2;
-      const v = new THREE.Vector3(Math.sin(th) * Math.sin(az), Math.cos(th), Math.sin(th) * Math.cos(az)).applyAxisAngle(new THREE.Vector3(1, 0, 0), -0.62);
-      scale(h, H, CR, Math.atan2(v.x, v.z), Math.asin(v.y), 0.115, (row + i) % 2);
+      const v = new THREE.Vector3(Math.sin(th) * Math.sin(az), Math.cos(th), Math.sin(th) * Math.cos(az)).applyAxisAngle(new THREE.Vector3(1, 0, 0), -TILT);
+      if (row === 4 && v.z > -0.25) continue;   // 最下面一排只留在後腦，兩頰不垂下來（不然像頭髮）
+      scale(h, H, CR, Math.atan2(v.x, v.z), Math.asin(v.y), 0.125, (row + i) % 2);
     }
   }
-  // 短短圓圓的吻部、粉紅鼻頭
-  h.ball(0.17, SKIN, { p: [0, -0.14, 0.43], s: [0.95, 0.78, 0.95] });
-  h.ball(0.055, PINK, { p: [0, -0.115, 0.59], s: [1.2, 0.85, 0.7], line: false });
-  h.torus(0.05, 0.01, INK, { p: [0, -0.185, 0.575], r: [0.35, 0, Math.PI + 0.35], arc: Math.PI - 0.7, line: false, ts: 6, rs: 14 });
+  // 往前伸的長鼻子、粉紅鼻頭（側面看得出是尖嘴的動物）
+  h.ball(0.15, SKIN, { p: [0, -0.15, 0.5], s: [0.9, 0.74, 1.6] });
+  h.ball(0.05, PINK, { p: [0, -0.13, 0.735], s: [1.2, 0.85, 0.7], line: false });
+  h.torus(0.045, 0.009, INK, { p: [0, -0.21, 0.66], r: [0.35, 0, Math.PI + 0.35], arc: Math.PI - 0.7, line: false, ts: 6, rs: 14 });
   for (const k of [-1, 1]) h.ball(0.085, SKIN, { p: [k * 0.47, 0.0, 0.1], s: [0.45, 1, 0.9] });
   blush(h, H, R, '#f5b6a0');
   head.add(h.build());
