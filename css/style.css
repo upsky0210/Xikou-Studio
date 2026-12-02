@@ -242,6 +242,11 @@ body.has-panel .maptools { display: none; }
 .maptip { position: fixed; left: 50%; bottom: calc(22px + var(--safe-b)); transform: translateX(-50%); margin: 0; padding: 8px 20px; white-space: nowrap;
   background: var(--frame); color: #fff; border-radius: 999px; font-weight: 900; font-size: 16px; box-shadow: 0 5px 0 rgba(0, 0, 0, .25); animation: bob 2.4s ease-in-out infinite; pointer-events: none !important; }
 @keyframes bob { 50% { transform: translate(-50%, -6px); } }
+#saveWarn { position: fixed; left: 50%; bottom: calc(14px + var(--safe-b)); transform: translateX(-50%); z-index: 45; display: flex; gap: 10px; align-items: center;
+  width: max-content; max-width: calc(100% - 28px); padding: 10px 16px; border-radius: 14px; background: #ffe9ec; color: #8a1c1c; border: 3px solid #b42318;
+  font-size: 15px; font-weight: 700; line-height: 1.4; box-shadow: 0 6px 0 rgba(26, 34, 70, .25); }
+#saveWarn svg { flex: none; width: 22px; height: 22px; }
+#saveWarn b { display: block; font-size: 16px; font-weight: 900; }
 .toast { position: fixed; left: 50%; top: calc(var(--hud-h) + 18px + var(--safe-t)); transform: translateX(-50%); z-index: 40; padding: 10px 22px; max-width: calc(100% - 32px);
   background: linear-gradient(#fff6c8, #ffe27a); border: 3px solid var(--frame); border-radius: 18px; font-weight: 900; box-shadow: 0 5px 0 var(--gold-3); animation: toast 4s ease forwards; pointer-events: none; }
 @keyframes toast { 0% { opacity: 0; transform: translate(-50%, -16px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -10px); } }

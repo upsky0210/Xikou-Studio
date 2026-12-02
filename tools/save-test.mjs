@@ -18,7 +18,7 @@ const clock = { t: 1_800_000_000_000 };
 function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store = {}, failGet = false, noBoot = false } = {}) {
   const ls = { ...store };
   const writes = [];
-  const net = { reads: 0, fail: failGet, noBoot };   // noBoot＝連 Firebase 的程式都載不到（開站時完全沒網路）
+  const net = { reads: 0, fail: failGet, noBoot, deny: false };   // deny＝被資料庫規則拒絕（permission-denied）   // noBoot＝連 Firebase 的程式都載不到（開站時完全沒網路）
   const handlers = {}, winHandlers = {};
   const snapOf = () => { const d = cloud.doc; return { exists: () => !!d, data: () => d }; };
   let current = email ? { uid: 'u1', email, displayName: '小明' } : null;
@@ -34,8 +34,9 @@ function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store =
     fs: {
       getFirestore: () => ({}),
       doc: (_, c, id) => c + '/' + id,
-      getDoc: async () => { if (net.fail) throw new Error('offline'); net.reads++; return snapOf(); },
+      getDoc: async () => { if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); if (net.fail) throw new Error('offline'); net.reads++; return snapOf(); },
       runTransaction: async (_, fn) => {
+        if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' });
         if (net.fail) throw new Error('offline');
         let pending = null;
         const out = await fn({
@@ -440,5 +441,42 @@ const inCloud = (t) => JSON.parse(t.cloud.doc.json);
   }
   assert.equal(await got(mk(null), mk(null)), undefined);
   console.log('18 ok 錯題複習的紀錄會合併');
+}
+// 19. 雲端規則把讀寫都擋掉（2026-12-02 學生進度不見的原因）：登出不能刪掉這台的進度，規則修好後補存回去
+{
+  const cloud = { doc: null };
+  const t = setup({ cloud, store: cached(st({ mn6: { 'mn6-01': level(7), 'mn6-02': level(5) } })) });
+  t.net.deny = true;
+  const seen = [];
+  t.Save.onProblem = (p) => seen.push(p);
+  await t.Save.init();
+  const s = await t.Save.load(); await tick();
+  assert.equal(s.books.mn6.exp, 120);                          // 讀不到雲端：先用這台的副本
+  assert.equal(t.Save.problem, 'denied');
+  assert.deepEqual(seen, ['denied']);
+  // 登入後什麼都沒做就登出：以前會直接刪掉副本（這就是進度不見的原因），現在要擋下來
+  assert.equal(await t.Save.signOut(), 'unsaved');
+  assert.ok(t.Save.user);
+  // 仍要登出：副本留在這台
+  assert.equal(await t.Save.signOut(true), 'ok');
+  assert.equal(t.Save.user, null);
+  assert.ok('xk-cloud-u1' in t.ls);
+  assert.ok(!('xk-user' in t.ls));
+  assert.equal(cloud.doc, null);
+  // 規則修好了，同一個人在這台再登入：副本補存上雲端
+  const t2 = setup({ cloud, store: { ...t.ls } });
+  await t2.Save.init();
+  const s2 = await t2.Save.load(); await tick();
+  assert.equal(s2.books.mn6.exp, 120);
+  assert.equal(inCloud(t2).books.mn6.exp, 120);
+  assert.equal(t2.Save.problem, null);
+  assert.equal(await t2.Save.signOut(), 'ok');
+  assert.ok(!('xk-cloud-u1' in t2.ls));                        // 存好了才清掉
+  // 讀不到雲端、但這台也沒有任何進度：照常登出，不用問
+  const t3 = setup({ cloud: { doc: null } });
+  t3.net.deny = true;
+  await t3.Save.init(); await t3.Save.load(); await tick();
+  assert.equal(await t3.Save.signOut(), 'ok');
+  console.log('19 ok 雲端規則擋住讀寫：登出不刪進度，修好後補存');
 }
 console.log('存檔測試全部通過');

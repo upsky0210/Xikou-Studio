@@ -16,6 +16,12 @@
    Firebase 的程式從 gstatic 載入（只有要登入的人才下載，約 420 KB）。設定碼本來就是公開的，安全靠資料庫規則。
    寫入次數有限（免費方案每天 2 萬次），所以不是每答一題就寫：最多每 15 秒寫一次，過關、切到背景、登出時馬上寫。
 
+   2026-12-02 修正（雲端規則從 11/10 起一直沒發布，所有讀寫都被拒絕，學生登出後進度就不見了）：
+   - 這台裝置有「還沒確定存上雲端」的進度時，登出前會先試著存；存不上去，登出會被擋下來問一次，
+     就算仍要登出，這台的副本也會留著，下次在這台用同一個帳號登入就會補存（以前會直接刪掉）。
+   - 開站時讀不到雲端（沒網路或被拒絕），這台的副本只要有進度就算「還沒存」（以前當成已經存好）。
+   - 被資料庫規則拒絕（permission-denied）時，Save.problem 會變成 'denied'，畫面要明白告訴學生（以前看起來像沒網路）。
+
    進度格式（v1）：
    {
      v: 1,
@@ -125,6 +131,16 @@
   let dirty = false, timer = 0, pushing = null;
   let synced = 0;           // 上次和雲端對過的時間
   let onChange = null;      // 雲端有別台裝置的新進度時通知畫面
+  let problem = null;       // 雲端存檔的問題：null 沒問題、'offline' 連不上、'denied' 被資料庫規則拒絕
+  let onProblem = null;
+  function setProblem(e) {
+    const p = !e ? null : e.code === 'permission-denied' ? 'denied' : 'offline';
+    if (p === problem) return;
+    problem = p;
+    if (onProblem) { try { onProblem(p); } catch (x) { console.warn(x); } }
+  }
+  // 這份進度裡有沒有答對過的題目（沒有的話，沒存上雲端也沒有損失）
+  const hasProgress = (s) => !!s && Object.values(s.books || {}).some((b) => Object.values((b && b.levels) || {}).some((l) => (l.q || []).some((x) => x && x.ok)));
 
   function boot() {
     if (fb) return Promise.resolve(fb);
@@ -215,6 +231,7 @@
       return s;
     }).then((s) => {
       synced = Date.now();
+      setProblem(null);
       if (user !== u || !memory) return true;                // 這段時間已經登出了
       const m = merge(memory, s);                            // memory 在等待時可能又多答了幾題，再合一次
       if (!same(m, memory)) {
@@ -225,6 +242,7 @@
       return true;
     }, (e) => {
       console.warn('雲端存檔失敗，稍後再試', e);
+      setProblem(e);
       if (had) dirty = true;
       if (dirty && !timer) timer = setTimeout(push, WAIT * 2);
       return false;
@@ -264,6 +282,8 @@
     get user() { return user; },
     get guest() { return ls.get(GUEST) === '1'; },
     set onChange(f) { onChange = f; },   // f(進度)：雲端有別台裝置的新進度，已經併進來了
+    get problem() { return problem; },   // 雲端存檔的問題：null、'offline'、'denied'
+    set onProblem(f) { onProblem = f; }, // f(問題)：問題出現或解除時通知畫面
     useGuest() { ls.set(GUEST, '1'); },
     leaveGuest() { ls.del(GUEST); },
 
@@ -308,11 +328,13 @@
       }
     },
 
-    /* 登出：先把進度存上雲端，再清掉這台裝置上這個人的資料。force＝沒存成功也要登出。 */
+    /* 登出：先把進度存上雲端，再清掉這台裝置上這個人的資料。
+       沒存成功就回傳 'unsaved'（畫面問過）；force＝仍要登出，這時這台的副本留著，下次在這台用同一個帳號登入會補存。 */
     async signOut(force) {
-      if (user && dirty && !(await timeout(push(), 8000).catch(() => false)) && !force) return 'unsaved';
+      const saved = !(user && dirty) || await timeout(push(), 8000).catch(() => false);
+      if (!saved && !force) return 'unsaved';
       if (fb) await fb.A.signOut(fb.auth).catch(() => {});
-      if (user) ls.del(CACHE + user.uid);
+      if (user && saved) ls.del(CACHE + user.uid);
       ls.del(LAST);
       user = null; memory = null; dirty = false;
       return 'ok';
@@ -331,17 +353,18 @@
             const s = valid(json(d.json));
             if (s) cloud = { at: d.at || 0, s };
           }
-        } catch (e) { console.warn('讀不到雲端進度，先用這台裝置的副本', e); }
+        } catch (e) { console.warn('讀不到雲端進度，先用這台裝置的副本', e); setProblem(e); }
       }
       // 雲端和這台的副本合在一起（這台可能有上次離線玩的、雲端可能有別台裝置玩的）
       const s = cloud && local ? merge(cloud.s, local.s) : cloud ? cloud.s : local ? local.s : empty();
       // 這台裝置的訪客進度不在這裡併（見 guestLeft / takeGuest）
-      // 雲端沒有、或合併後比雲端多：補存上去
-      dirty = cloudOk && (!cloud || !same(s, cloud.s));
-      if (cloudOk) synced = Date.now();
+      // 雲端沒有、或合併後比雲端多：補存上去。讀不到雲端時，這台的副本有進度就算「還沒存」
+      dirty = cloudOk ? !cloud || !same(s, cloud.s) : hasProgress(s);
+      if (cloudOk) { synced = Date.now(); setProblem(null); }
       memory = s;
       ls.set(CACHE + user.uid, JSON.stringify({ at: Date.now(), s }));
-      if (dirty) push();
+      if (dirty && cloudOk) push();
+      else if (dirty && !timer) timer = setTimeout(push, WAIT * 2);   // 讀不到雲端：過一下再試
       return s;
     },
 

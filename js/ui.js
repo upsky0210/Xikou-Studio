@@ -1177,7 +1177,8 @@
         if (!confirm(`要登出 ${Save.user.email} 嗎？\n進度已經存在雲端，下次登入就會回來。`)) return;
         let r = await Save.signOut();
         if (r === 'unsaved') {
-          if (!confirm('網路好像不通，最近幾題的進度還沒存到雲端。\n現在登出，這幾題要重做。仍要登出嗎？')) return;
+          if (!confirm((Save.problem === 'denied' ? '雲端存檔失敗（被資料庫擋下來），進度還沒存到雲端。' : '網路好像不通，進度還沒存到雲端。')
+            + '\n建議先不要登出，告訴老師。\n\n仍要登出的話，進度會留在這台裝置，下次在這台用同一個帳號登入，就會補存到雲端。')) return;
           r = await Save.signOut(true);
         }
         location.hash = '#/';
@@ -1187,6 +1188,13 @@
       ab.innerHTML = `${ICON.hero} 登入學校帳號（進度存到雲端）`;
       ab.onclick = () => { closeMenu(); openLogin(); };
     }
+  }
+
+  function showProblem(p) {
+    let el = $('#saveWarn');
+    if (p !== 'denied') { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'saveWarn'; el.setAttribute('role', 'alert'); document.body.appendChild(el); }
+    el.innerHTML = `${ICON.lock}<span><b>雲端存檔失敗</b>進度先存在這台裝置。請先不要登出，並告訴老師。</span>`;
   }
 
   /* 登入後，這台裝置上還留著沒登入時玩的進度：先問是不是本人玩的，不自動併進帳號
@@ -1224,6 +1232,9 @@
     await checkGuest();      // 整頁跳轉登入回來時，才會在這裡遇到
     // 同一個帳號在別台裝置玩過：存檔層已經把那邊的進度併進來，這裡換上新的進度。
     // 正在闖關或看結算就不打斷（下次換畫面就會看到）；在首頁或地圖就重畫。
+    // 雲端存檔被資料庫規則擋下來：一直顯示提醒，直到存成功
+    Save.onProblem = showProblem;
+    showProblem(Save.problem);
     Save.onChange = (s) => {
       state = s;
       if (run || /^#\/[pr]\//.test(location.hash)) return;
