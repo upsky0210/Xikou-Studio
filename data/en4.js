@@ -39,7 +39,6 @@ const EN4 = {
    "z": 0,
    "name": "字彙與聽力",
    "lesson": "Unit 1",
-   "draft": true,
    "intro": "七種飲料的英文：coffee、cola、lemonade、tea、bubble tea、hot chocolate、soy milk，還有故事裡的 water、juice、milk tea。",
    "q": [
     [
@@ -170,7 +169,6 @@ const EN4 = {
    "z": 0,
    "name": "句型與文法",
    "lesson": "Unit 1",
-   "draft": true,
    "intro": "Do you like cola? Yes, I do. / No, I don't. Does he like tea? Yes, he does. / No, he doesn't. He likes coffee. do 和 does 後面用原形動詞。",
    "q": [
     [
@@ -305,7 +303,6 @@ const EN4 = {
    "z": 0,
    "name": "發音與閱讀",
    "lesson": "Unit 1",
-   "draft": true,
    "intro": "e_e、ea、ee 都念長音 e（Eve、tea、tree）；讀飲料的營養標示，找出細節（Find Details）。",
    "q": [
     [
@@ -441,7 +438,6 @@ const EN4 = {
    "z": 1,
    "name": "字彙與聽力",
    "lesson": "Unit 2",
-   "draft": true,
    "intro": "七種水果的英文：apples、bananas、grapes、guavas、oranges、papayas、pineapples。",
    "q": [
     [
@@ -572,7 +568,6 @@ const EN4 = {
    "z": 1,
    "name": "句型與文法",
    "lesson": "Unit 2",
-   "draft": true,
    "intro": "How many apples do you need? I need two apples. How many oranges does she need? She needs seven oranges. how many 後面的名詞用複數。",
    "q": [
     [
@@ -707,7 +702,6 @@ const EN4 = {
    "z": 1,
    "name": "發音與閱讀",
    "lesson": "Unit 2",
-   "draft": true,
    "intro": "i_e、ie、igh 都念長音 i（bite、pie、light）；讀短文時在腦中想像畫面（Visualize），找出誰吃水果吃得聰明。",
    "q": [
     [
@@ -843,7 +837,6 @@ const EN4 = {
    "z": 1,
    "name": "綜合複習",
    "lesson": "Review 1",
-   "draft": true,
    "intro": "Unit 1～2 一起複習：飲料、水果、問喜不喜歡和需要幾個，再照順序讀懂對話（Sequence）。",
    "q": [
     [
@@ -975,7 +968,6 @@ const EN4 = {
    "z": 2,
    "name": "字彙與聽力",
    "lesson": "Unit 3",
-   "draft": true,
    "intro": "星期一到星期日：Monday、Tuesday、Wednesday、Thursday、Friday、Saturday、Sunday。",
    "q": [
     [
@@ -1106,7 +1098,6 @@ const EN4 = {
    "z": 2,
    "name": "句型與文法",
    "lesson": "Unit 3",
-   "draft": true,
    "intro": "What day is today? It's Sunday. Is it Monday today? Yes, it is. / No, it isn't. It's Tuesday. 星期和人名、地名都要大寫。",
    "q": [
     [
@@ -1221,7 +1212,6 @@ const EN4 = {
    "z": 2,
    "name": "發音與閱讀",
    "lesson": "Unit 3",
-   "draft": true,
    "intro": "o_e、oa、ow 都念長音 o（hole、goat、snow）；讀一週的打掃計畫，做筆記（Take Notes）。",
    "q": [
     [
@@ -1357,7 +1347,6 @@ const EN4 = {
    "z": 3,
    "name": "字彙與聽力",
    "lesson": "Unit 4",
-   "draft": true,
    "intro": "八個科目的英文：art、Chinese、English、math、music、PE、science、social studies。",
    "q": [
     [
@@ -1488,7 +1477,6 @@ const EN4 = {
    "z": 3,
    "name": "句型與文法",
    "lesson": "Unit 4",
-   "draft": true,
    "intro": "What's your favorite subject? My favorite subject is English. What's his favorite subject? His favorite subject is science. 分清楚 my、your、his、her、our、their。",
    "q": [
     [
@@ -1620,7 +1608,6 @@ const EN4 = {
    "z": 3,
    "name": "發音與閱讀",
    "lesson": "Unit 4",
-   "draft": true,
    "intro": "u_e 有兩種念法（cute、Luke），ue、ui 念 [u]（glue、fruit）；比較兩個人喜歡的科目（Compare and Contrast）。",
    "q": [
     [
@@ -1756,7 +1743,6 @@ const EN4 = {
    "z": 3,
    "name": "綜合複習",
    "lesson": "Review 2",
-   "draft": true,
    "intro": "Unit 3～4 一起複習：星期、科目、問今天星期幾和最喜歡的科目，再比較兩封信裡的人（Compare and Contrast）。",
    "q": [
     [
