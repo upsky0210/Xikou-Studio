@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>存檔檢查</title>
+<link href="../fonts/noto-sans-tc.css" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 18px 16px 40px; background: #fdf6e3; color: #1a2246; font-family: 'Noto Sans TC', sans-serif; font-size: 16px; line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 24px; font-weight: 900; } p { margin: 0 0 10px; }
+  section { margin: 0 0 14px; padding: 12px 16px; background: #fff; border: 3px solid #1a2246; border-radius: 16px; }
+  h2 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
+  .ok { color: #13803d; font-weight: 900; } .no { color: #b42318; font-weight: 900; } .dim { color: #5a6182; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; } td, th { border-bottom: 1px solid #e3dccb; padding: 3px 6px; text-align: left; }
+  button { font: inherit; font-weight: 900; padding: 8px 18px; border: 3px solid #1a2246; border-radius: 99px; background: #ffd34d; cursor: pointer; }
+  textarea { width: 100%; height: 150px; font: 13px/1.4 monospace; box-sizing: border-box; }
+</style></head>
+<body><main>
+<!-- 存檔檢查（只讀，不會改任何進度）：看這台裝置、這個瀏覽器裡存了哪些練功王國的進度，登入著的話也讀雲端那一份。
+     要在「學生玩的那台裝置、同一個瀏覽器」打開才看得到那台的資料。 -->
+<h1>練功王國・存檔檢查</h1>
+<p>這一頁<b>只看不改</b>。要在學生玩的那台裝置、同一個瀏覽器打開。看完按最下面「複製結果」傳給 Claude。</p>
+<div id="out"><p>檢查中…</p></div>
+<p><button id="copy" type="button">複製結果</button> <span id="copied" class="dim"></span></p>
+<textarea id="txt" readonly></textarea>
+</main>
+<script type="module">
+const out = document.getElementById('out'), lines = [];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const html = [];
+const sec = (title, body) => { html.push(`<section><h2>${esc(title)}</h2>${body}</section>`); };
+const log = (s) => lines.push(s);
+const when = (ms) => (ms ? new Date(ms).toLocaleString('zh-TW', { hour12: false }) : '—');
+const json = (s) => { try { return JSON.parse(s); } catch { return null; } };
+
+// 一份進度的摘要：每本書 過關 / 答對 / EXP / 徽章
+function sum(st) {
+  if (!st || !st.books) return { rows: [], total: '（空的）' };
+  const rows = [];
+  let all = 0;
+  for (const [id, b] of Object.entries(st.books)) {
+    const lv = Object.values(b.levels || {});
+    const done = lv.filter((l) => l.done).length, ok = lv.reduce((a, l) => a + (l.q || []).filter((q) => q && q.ok).length, 0);
+    const exp = lv.reduce((a, l) => a + (l.q || []).filter((q) => q && q.first === true).length * 10, 0), badge = Object.keys(b.badges || {}).length;
+    const last = Math.max(0, ...lv.map((l) => l.doneAt || 0));
+    if (!ok && !done) continue;
+    all += ok;
+    rows.push({ id, done, ok, exp, badge, last });
+  }
+  return { rows, total: all ? `共答對 ${all} 題` : '（沒有答對過的題目）', reset: st.reset };
+}
+function table(s) {
+  if (!s.rows.length) return `<p class="dim">${esc(s.total)}</p>`;
+  return `<table><tr><th>書</th><th>過關</th><th>答對</th><th>EXP</th><th>徽章</th><th>最後過關</th></tr>${s.rows.map((r) =>
+    `<tr><td>${r.id}</td><td>${r.done}</td><td>${r.ok}</td><td>${r.exp}</td><td>${r.badge}</td><td>${when(r.last)}</td></tr>`).join('')}</table>
+    <p class="dim">${esc(s.total)}${s.reset ? `；曾在 ${when(s.reset)} 清除進度` : ''}</p>`;
+}
+const text = (s) => s.rows.map((r) => `${r.id} 過關${r.done} 答對${r.ok} EXP${r.exp} 徽章${r.badge} 最後${when(r.last)}`).join('；') || s.total;
+
+log('時間 ' + when(Date.now()) + '｜' + navigator.userAgent);
+let storageOk = true;
+try { localStorage.setItem('xk-check', '1'); localStorage.removeItem('xk-check'); } catch { storageOk = false; }
+let persisted = null;
+try { persisted = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch { /* 略過 */ }
+sec('這台裝置', `<p>瀏覽器儲存空間：${storageOk ? '<span class="ok">可以用</span>' : '<span class="no">不能用（無痕或被擋）</span>'}${persisted === null ? '' : `；${persisted ? '不會被自動清掉' : '空間不夠時可能被清掉'}`}</p><p class="dim">${esc(navigator.userAgent)}</p>`);
+log('儲存空間 ' + (storageOk ? '可以用' : '不能用') + '｜persisted=' + persisted);
+
+const keys = storageOk ? Object.keys(localStorage).filter((k) => k.startsWith('xk-')).sort() : [];
+log('這台的鍵：' + (keys.join(', ') || '（沒有）'));
+
+// 1. 沒登入時玩的進度
+const guest = storageOk ? json(localStorage.getItem('xk-practice-v1')) : null;
+const gs = sum(guest);
+sec('1. 沒登入（訪客）時玩的進度', guest ? table(gs) : '<p class="no">這台裝置沒有訪客進度。</p>');
+log('訪客進度：' + (guest ? text(gs) : '沒有'));
+const no = storageOk ? json(localStorage.getItem('xk-guest-no')) : null;
+if (Array.isArray(no) && no.length) { html.push(`<p>⚠ 有帳號回答過「訪客進度不是我玩的」（${no.length} 個）。</p>`); log('答過不是我的：' + no.join(',')); }
+
+// 2. 登入後留在這台的副本
+const last = storageOk ? json(localStorage.getItem('xk-user')) : null;
+const caches = keys.filter((k) => k.startsWith('xk-cloud-'));
+let cbody = last ? `<p>上次登入：<b>${esc(last.name || '')}</b> ${esc(last.email || '')}</p>` : '<p class="dim">這台沒有「上次登入」的紀錄（沒登入過，或已經登出）。</p>';
+for (const k of caches) { const c = json(localStorage.getItem(k)); const s = sum(c && c.s); cbody += `<p>副本（存於 ${when(c && c.at)}）：</p>` + table(s); log(`副本 ${k.slice(9, 15)}… 存於${when(c && c.at)}：${text(s)}`); }
+if (!caches.length) cbody += '<p class="dim">沒有登入後的副本（登出時會清掉）。</p>';
+sec('2. 登入後留在這台的副本', cbody);
+log('上次登入：' + (last ? last.email : '沒有'));
+
+// 3. 雲端那一份（這個瀏覽器還登入著才讀得到）
+let cloudBody = '';
+try {
+  const src = await (await fetch('../js/save.js', { cache: 'no-cache' })).text();
+  const CONFIG = Function('return ' + src.match(/const CONFIG = (\{[\s\S]*?\});/)[1])();
+  const FB = src.match(/const FB = '([^']+)'/)[1];
+  const [app, A, F] = await Promise.all([import(FB + 'firebase-app.js'), import(FB + 'firebase-auth.js'), import(FB + 'firebase-firestore-lite.js')]);
+  const a = app.initializeApp(CONFIG), auth = A.getAuth(a);
+  await auth.authStateReady();
+  const u = auth.currentUser;
+  if (!u) { cloudBody = '<p class="dim">這個瀏覽器現在沒有登入，讀不到雲端。要看雲端，請先回練功王國登入，再打開這一頁。</p>'; log('雲端：沒有登入，沒讀'); }
+  else {
+    cloudBody = `<p>登入中：<b>${esc(u.displayName || '')}</b> ${esc(u.email || '')}</p>`;
+    try {
+      const snap = await F.getDoc(F.doc(F.getFirestore(a), 'progress', u.uid));
+      if (!snap.exists()) { cloudBody += '<p class="no">雲端沒有這個帳號的進度（從來沒存上去過）。</p>'; log('雲端 ' + u.email + '：沒有資料'); }
+      else {
+        const d = snap.data(), s = sum(json(d.json));
+        cloudBody += `<p>雲端最後寫入：${when(d.at)}</p>` + table(s);
+        log('雲端 ' + u.email + ' 最後寫入' + when(d.at) + '：' + text(s));
+      }
+    } catch (e) { cloudBody += `<p class="no">讀雲端失敗：${esc(e.code || e.message)}</p>`; log('雲端讀取失敗：' + (e.code || e.message)); }
+  }
+} catch (e) { cloudBody = `<p class="no">連不上登入服務：${esc(e.message)}</p>`; log('連不上登入服務：' + e.message); }
+sec('3. 雲端那一份', cloudBody);
+
+out.innerHTML = html.join('');
+document.getElementById('txt').value = lines.join('\n');
+document.getElementById('copy').onclick = async () => {
+  const t = document.getElementById('txt');
+  try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
+  document.getElementById('copied').textContent = '已複製';
+};
+</script>
+</body></html>
