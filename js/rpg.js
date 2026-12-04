@@ -7,7 +7,9 @@
    2026-12-04 加「寵物小屋」（點首頁的寵物卡）：成年後每 100 星光多一顆星、每顆星解鎖一個動作；
    一本書全部精熟，寵物變閃亮版（金色光圈＋閃光）。
    同一天再加「長大的路」：少年時在寵物小屋選森林守護者或星空守護者，成年後長成那個樣子（img/pet/<id>-2-<路>.webp）；
-   成年以前可以改，成年以後就定了。選了哪條路也只存這台裝置（xk-rpg-path，每隻寵物各記各的）。 */
+   成年以前可以改，成年以後就定了。選了哪條路也只存這台裝置（xk-rpg-path，每隻寵物各記各的）。
+   試玩開關：網址再加 &try=1（例如 ?rpg=1&try=1）時，寵物小屋最下面多一排按鈕，可以直接變寶寶／少年／成年、多一顆星、閃亮版。
+   只是在畫面上加減星光（存在這台裝置的 xk-rpg-try），不會改到作答紀錄；網址沒有 try=1 時一律照真的進度。 */
 (function () {
   const PET_KEY = 'xk-rpg-pet';
   const PETS = [
@@ -44,7 +46,17 @@
   let mem = null;
   const pet = () => PETS.find((p) => p.id === (petId() || mem)) || null;
   // 過了任何一關就孵出來（從作答紀錄看，換裝置也一樣）
-  const hatched = (state) => Object.values(state.books || {}).some((b) => Object.values(b.levels || {}).some((l) => l.done));
+  const realHatched = (state) => Object.values(state.books || {}).some((b) => Object.values(b.levels || {}).some((l) => l.done));
+
+  /* ---------- 試玩開關（網址有 try=1 才有作用） ---------- */
+  const TRY = /[?&]try=1(&|$)/.test(location.search), TRY_KEY = 'xk-rpg-try';
+  function tryGet() { if (!TRY) return null; try { const v = JSON.parse(localStorage.getItem(TRY_KEY) || 'null'); return v && typeof v === 'object' ? v : null; } catch { return null; } }
+  function trySet(v) { try { if (v) localStorage.setItem(TRY_KEY, JSON.stringify(v)); else localStorage.removeItem(TRY_KEY); } catch { /* 沒關係 */ } }
+  const hatched = (state) => realHatched(state) || !!tryGet();
+  // 寵物用的星光合計：真的星光＋試玩開關加減的
+  const starNow = (state) => Math.max(0, Engine.starTotal(state) + ((tryGet() || {}).bonus || 0));
+  const growthOf = (state) => Engine.growth(starNow(state), Engine.STARTER_STEPS);
+  const rankNow = (state) => Engine.rankOf(starNow(state), Engine.STARTER_STEPS[1]);
   const img = (p, stage) => `img/pet/${p.id}-${stage}.webp`;
   function paths() { try { const v = JSON.parse(localStorage.getItem(PATH_KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } }
   const pathOf = (p) => PATHS.find((w) => w.id === paths()[p.id]) || null;
@@ -68,7 +80,7 @@
     }
     return changed;
   }
-  const shiny = () => shinyBooks().length > 0;
+  const shiny = () => shinyBooks().length > 0 || !!(tryGet() || {}).shiny;
   const stars = (n) => n <= 5 ? '★'.repeat(n) : `★×${n}`;
   const unlocked = (rank, adult) => MOVES.filter((m) => m.at === 0 || (adult && rank >= m.at));
 
@@ -79,16 +91,16 @@
     const p = pet();
     if (!p) return `<button class="pet-chip pick" id="rpgPet" type="button"><img src="img/pet/bear-egg.webp" alt=""><span><small>試玩</small><b>選一顆寵物蛋</b></span></button>`;
     if (!hatched(state)) return `<button class="pet-chip" id="rpgPet" type="button"><img src="${img(p, 'egg')}" alt=""><span><small>你的寵物蛋</small><b>${esc(p.name)}的蛋</b><em>過一關就會孵出來</em></span></button>`;
-    const g = Engine.starterGrowth(state), r = Engine.starterRank(state);
+    const g = growthOf(state), r = rankNow(state);
     const bar = g.next ? `<i class="pet-bar"><i style="width:${Math.min(100, (g.got / g.next) * 100)}%"></i></i><em>${ICON_STAR} ${g.got}／${g.next} 星光</em>`
       : `<i class="pet-bar gold"><i style="width:${(r.into / r.need) * 100}%"></i></i><em>${ICON_STAR} 再 ${r.need - r.into} 星光多一顆星</em>`;
-    return `<button class="pet-chip${shiny() ? ' shiny' : ''}" id="rpgPet" type="button"><img src="${petImg(p, g.stage)}" alt=""><span><small>你的寵物・${g.stage === 2 && pathOf(p) ? esc(pathOf(p).name) : STAGE[g.stage]}${shiny() ? '・閃亮版' : ''}${g.stage >= 1 && !pathOf(p) ? '・<i class="pet-new">選長大的路</i>' : ''}</small><b>${esc(p.name)}${r.rank ? ` <i class="pet-stars">${stars(r.rank)}</i>` : ''}</b>${bar}</span></button>`;
+    return `<button class="pet-chip${shiny() ? ' shiny' : ''}" id="rpgPet" type="button"><img src="${petImg(p, g.stage)}" alt=""><span><small>你的寵物・${g.stage === 2 && pathOf(p) ? esc(pathOf(p).name) : STAGE[g.stage]}${shiny() ? '・閃亮版' : ''}${g.stage >= 1 && !pathOf(p) ? '・<i class="pet-new">選長大的路</i>' : ''}${tryGet() ? '・<i class="pet-new">試玩中</i>' : ''}</small><b>${esc(p.name)}${r.rank ? ` <i class="pet-stars">${stars(r.rank)}</i>` : ''}</b>${bar}</span></button>`;
   }
   function bindHome(root, rerender) {
     const b = root.querySelector('#rpgPet');
     if (!b) return;
     const st = lastState;
-    b.onclick = () => (pet() && st && hatched(st) ? openRoom(st, rerender) : openPick(rerender));
+    b.onclick = () => (pet() && st && (hatched(st) || TRY) ? openRoom(st, rerender) : openPick(rerender));   // 試玩開關：蛋還沒孵也能進小屋
     if (st) refreshShiny(st).then((changed) => { if (changed && document.body.contains(b)) rerender(); });
   }
   function openPick(after) {
@@ -109,7 +121,7 @@
 
   /* ---------- 寵物小屋：看星星、表演動作、閃亮版 ---------- */
   function openRoom(state, after) {
-    const p = pet(), g = Engine.starterGrowth(state), r = Engine.starterRank(state), sb = shinyBooks();
+    const p = pet(), g = growthOf(state), r = rankNow(state), sb = shinyBooks();
     const can = unlocked(r.rank, r.adult);
     const prog = g.next
       ? `<p class="room-prog"><i class="pet-bar"><i style="width:${Math.min(100, (g.got / g.next) * 100)}%"></i></i><span>${ICON_STAR} ${g.got}／${g.next} 星光，再 ${g.next - g.got} 星光變${STAGE[g.stage + 1]}</span></p>
@@ -125,18 +137,21 @@
       : canPick ? `<div class="room-paths"><p><b>${g.stage === 1 ? '長大以後要變成哪一種？' : '選一條路，選了就不能改喔'}</b>${g.stage === 1 ? '<small>成年以前都可以改</small>' : ''}</p>
           <div>${PATHS.map((w) => `<button class="room-path${cur === w ? ' on' : ''}" data-path="${w.id}" type="button"><img src="img/pet/${p.id}-2-${w.id}.webp" alt=""><b>${esc(w.name)}</b><small>${esc(w.sign)}</small></button>`).join('')}</div></div>`
       : '';
-    const shinyLine = sb.length
-      ? `<p class="room-shiny on">${ICON_STAR} <span><b>閃亮版！</b>${sb.map((id) => esc(bookTitle(id))).join('、')}全部精熟</span></p>`
+    const shinyLine = shiny()
+      ? `<p class="room-shiny on">${ICON_STAR} <span><b>閃亮版！</b>${sb.length ? `${sb.map((id) => esc(bookTitle(id))).join('、')}全部精熟` : '（試玩開關）'}</span></p>`
       : `<p class="room-shiny">${ICON_STAR} <span>一本書<b>每一關都精熟</b>，寵物會變成<b>閃亮版</b>。</span></p>`;
     const modal = document.createElement('div');
     modal.className = 'modal';
     modal.innerHTML = `<section class="win pet-room"><div class="ribbon">${ICON_STAR} 寵物小屋</div>
-      <button class="room-stage${sb.length ? ' shiny' : ''}" id="roomPet" type="button" aria-label="點寵物表演"><img src="${petImg(p, g.stage)}" alt=""><span class="room-fx" aria-hidden="true"></span></button>
+      <button class="room-stage${shiny() ? ' shiny' : ''}" id="roomPet" type="button" aria-label="點寵物表演"><img src="${petImg(p, g.stage)}" alt=""><span class="room-fx" aria-hidden="true"></span></button>
       <h3 class="room-name">${esc(p.name)} <small>${g.stage === 2 && cur ? esc(cur.name) : STAGE[g.stage]}</small>${r.rank ? ` <i class="pet-stars">${stars(r.rank)}</i>` : ''}</h3>
       ${prog}
       ${pathBox}
       <div class="room-moves">${moves}</div>
       ${shinyLine}
+      ${TRY ? `<div class="room-try"><p><b>試玩開關</b><small>只改畫面，不會改到真的進度（真的星光 ${Engine.starTotal(state)}）</small></p>
+        <div>${[['0', '變寶寶'], ['160', '變少年'], ['320', '變成年'], ['+100', '多一顆星'], ['shiny', shiny() ? '閃亮版：關' : '閃亮版：開'], ['off', '回到真的進度']]
+          .map(([k, t]) => `<button class="btn" data-try="${k}" type="button">${t}</button>`).join('')}</div></div>` : ''}
       <div class="row"><button class="btn" id="roomSwap" type="button">換一隻</button><button class="btn gold" id="roomClose" type="button">關閉</button></div></section>`;
     document.body.appendChild(modal);
     const stage = modal.querySelector('#roomPet'), fxEl = modal.querySelector('.room-fx');
@@ -155,6 +170,19 @@
       b.onclick = () => {
         if (g.stage === 2 && !confirm(`確定要讓${p.name}變成${PATHS.find((w) => w.id === b.dataset.path).name}嗎？選了就不能改。`)) return;
         setPath(p, b.dataset.path); close(); after(); openRoom(state, after);
+      };
+    });
+    modal.querySelectorAll('[data-try]').forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.try, real = Engine.starTotal(state), v = tryGet() || { bonus: 0, shiny: false };
+        if (k === 'off') trySet(null);
+        else {
+          if (k === 'shiny') v.shiny = !v.shiny;
+          else if (k === '+100') v.bonus = starNow(state) + Engine.RANK_STEP - real;
+          else v.bonus = +k - real;
+          trySet(v);
+        }
+        close(); after(); if (k !== 'off' || realHatched(state)) openRoom(state, after);
       };
     });
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
@@ -182,7 +210,7 @@
     else if (hit) { /* 上面已經設好 */ }
     else if (mustHint) { say = '先看看這個線索！'; }
     else if (feedback) { mcls = 'hide'; say = '迷霧怪躲起來了，等一下再試'; }
-    const pi = p ? (st && hatched(st) ? petImg(p, Engine.starterGrowth(st).stage) : img(p, 'egg')) : '';
+    const pi = p ? (st && hatched(st) ? petImg(p, growthOf(st).stage) : img(p, 'egg')) : '';
     const wait = Math.max(0, run.lockUntil - Date.now());
     // 霧從角色這一邊往迷霧怪那邊散；剛剛散掉的那一層有爆開的動畫
     const gone = total - left;
@@ -201,10 +229,10 @@
   function resultHTML(run, state, book) {
     const p = pet();
     if (!p || run.rpg0 == null) return '';
-    const now = Engine.starTotal(state), gain = now - run.rpg0;
+    const now = starNow(state), gain = now - run.rpg0;
     if (!hatched(state)) return '';
-    const before = Engine.growth(run.rpg0, Engine.STARTER_STEPS), g = Engine.starterGrowth(state);
-    const rb = Engine.rankOf(run.rpg0, Engine.STARTER_STEPS[1]), r = Engine.starterRank(state);
+    const before = Engine.growth(run.rpg0, Engine.STARTER_STEPS), g = growthOf(state);
+    const rb = Engine.rankOf(run.rpg0, Engine.STARTER_STEPS[1]), r = rankNow(state);
     const newMove = r.adult && r.rank > rb.rank ? MOVES.find((m) => m.at === r.rank) : null;
     const born = !hatchedBefore(run);
     const nowShiny = !!book && !shinyBooks().includes(book.id) && Engine.bookComplete(state, book) && addShiny(book.id);
@@ -222,7 +250,7 @@
   // 開始一次闖關時呼叫：記下開始前的星光，結算時算差多少
   function mark(run, state) {
     if (run.rpg0 != null) return;
-    run.rpg0 = Engine.starTotal(state);
+    run.rpg0 = starNow(state);
     run.rpgHatched = hatched(state);
   }
 
