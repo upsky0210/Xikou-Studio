@@ -4,7 +4,9 @@
      pangolin 小穿山甲：背上一片片鱗甲（從額頭包到尾巴尖）、長長的鼻子、長尾巴
    造型規則（docs/RPG玩法規劃-2026-11-23.md 第六節）：頭和身體都是簡單圓形、臉頰不外凸；
    眼睛只有圓點加一個亮點；不穿衣服、不拿東西；一隻只有一個最好認的特徵；一隻最多三種主色。
-   stage：0 寶寶、1 少年、2 成年（只有體型和特徵變大）。正面朝 +z，腳底在 y=0。 */
+   stage：0 寶寶、1 少年、2 成年（只有體型和特徵變大）。正面朝 +z，腳底在 y=0。
+   path：成年的兩條路（2026-12-04 老師要做「少年時選一條長大的路」）。動物本身不改（老師同意的造型），
+     只在頭上加大自然的東西：forest 森林守護者＝葉子花冠和一朵小花；star 星空守護者＝額頭一顆金星、頭上飄三顆小星星。 */
 import { THREE, blobShadow } from './kit.js';
 import { Soft, joint, on, blink } from './soft.js';
 
@@ -154,11 +156,61 @@ function pangolin(g, st) {
 }
 
 const BUILD = { bear, magpie, pangolin };
+
+/* ---------- 成年的兩條路 ---------- */
+export const PATHS = [
+  { id: 'forest', name: '森林守護者', sign: '頭上有葉子花冠' },
+  { id: 'star', name: '星空守護者', sign: '額頭有一顆金星' },
+];
+// 每隻的頭大概多大（裝飾貼著頭的表面）
+const HEAD_R = { bear: [0.53, 0.48, 0.49], magpie: [0.47, 0.45, 0.46], pangolin: [0.48, 0.45, 0.46] };
+function starGeo(rOut, depth) {
+  const sh = new THREE.Shape();
+  for (let i = 0; i < 10; i++) {
+    const a = Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? rOut * 0.45 : rOut;
+    if (i) sh.lineTo(Math.cos(a) * r, Math.sin(a) * r); else sh.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: depth * 0.5, bevelSize: rOut * 0.12, bevelSegments: 2 });
+  g.translate(0, 0, -depth / 2);
+  return g;
+}
+const DECOR = {
+  forest(head, id) {
+    const R = HEAD_R[id], s = new Soft(), GREEN = ['#4caf50', '#7cc96a'];
+    // 一圈葉子：從左耳上方到右耳上方，像花冠（後面不繞，背面看起來比較乾淨）
+    const YAWS = [-1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2];
+    YAWS.forEach((yaw, i) => {
+      const a = on([0, 0, 0], R, yaw, 0.62, 0.03);
+      s.ball(0.14, GREEN[i % 2], { p: a.p, r: [a.r[0] - 0.55, a.r[1], (i % 2 ? 0.3 : -0.3)], s: [0.6, 1.3, 0.26], seg: 16 });
+    });
+    // 一朵小花（粉紅花瓣、黃色花心）
+    const f = on([0, 0, 0], R, 0.5, 0.7, 0.1);
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2;
+      s.ball(0.075, '#ff7fa8', { p: [f.p[0] + Math.cos(a) * 0.085, f.p[1] + Math.sin(a) * 0.085, f.p[2] + 0.01], r: f.r, s: [1, 1, 0.5], seg: 12 });
+    }
+    s.ball(0.06, '#ffd23f', { p: [f.p[0], f.p[1], f.p[2] + 0.05], seg: 12 });
+    head.add(s.build());
+  },
+  star(head, id) {
+    const R = HEAD_R[id], s = new Soft(), GOLD = '#ffc928';
+    const a = on([0, 0, 0], R, 0, 0.42, 0.015);
+    s.add(starGeo(0.15, 0.045), GOLD, { p: a.p, r: a.r });
+    head.add(s.build());
+    // 頭上飄著三顆小星星（不受光，看起來會發亮）
+    const f = new Soft();
+    for (const [x, y, z, r, tw] of [[-0.42, 0.56, 0.12, 0.09, 0.3], [0, 0.72, 0.04, 0.11, 0], [0.42, 0.56, 0.12, 0.09, -0.3]]) {
+      f.add(starGeo(r, 0.02), '#ffe066', { p: [x, y, z], r: [0, 0, tw], shine: true });
+    }
+    head.add(f.build());
+  },
+};
 // 各階段：整隻的大小、頭的大小、身體的大小（越大頭身比例越修長一點）
 const STAGE = [{ all: 0.78, head: 1.0, body: 0.86 }, { all: 0.95, head: 0.96, body: 1.0 }, { all: 1.12, head: 0.92, body: 1.12 }];
 
-export function buildPet(id, stage = 0) {
+export function buildPet(id, stage = 0, path = null) {
   const st = STAGE[stage], inner = new THREE.Group(), m = BUILD[id](inner, stage);
+  if (path && DECOR[path]) DECOR[path](m.head, id);
   m.body.scale.setScalar(st.body);
   m.head.scale.setScalar(st.head);
   const y0 = 0.6 * st.body + 0.4 * st.head * (m.neck / 1.12);

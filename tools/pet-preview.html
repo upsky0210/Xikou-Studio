@@ -22,7 +22,7 @@
 </main>
 <script type="module">
 import { THREE } from '../js/3d/kit.js';
-import { PETS, buildPet, buildEgg } from '../js/3d/pets.js';
+import { PETS, PATHS, buildPet, buildEgg } from '../js/3d/pets.js';
 const still = new URLSearchParams(location.search).get('still') === '1';
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(380, 380, false);
@@ -44,6 +44,7 @@ for (const p of PETS) {
   const add = (cap, make, yaw) => { const f = document.createElement('figure'); f.innerHTML = `<canvas></canvas><figcaption>${cap}</figcaption>`; row.append(f); view(f.firstChild, make, yaw); };
   add('蛋', () => buildEgg(p.id), 0);
   ['寶寶', '少年', '成年'].forEach((c, i) => add(c, () => buildPet(p.id, i), 0.22));
+  PATHS.forEach((w) => add(`成年・${w.name}`, () => buildPet(p.id, 2, w.id), 0.22));
   add('側面', () => buildPet(p.id, 1), 1.35);
   add('背面', () => buildPet(p.id, 1), Math.PI - 0.4);
   const f = document.createElement('figure');
