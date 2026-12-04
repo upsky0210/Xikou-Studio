@@ -832,7 +832,7 @@
         </div>
         <p class="banner">${ICON.bulb}<span>${r.practice ? '這是馬上訂正，不算進複習次數。明天打開「錯題複習」，再練一次才記得牢。'
           : miss.length ? `答錯的 ${miss.length} 題，明天會再出現。` : '這次每一題都一選就對！'}</span></p>
-        ${RPG ? RPG.resultHTML(r, state) : ''}
+        ${RPG ? RPG.resultHTML(r, state, book) : ''}
         <div class="row"><a class="btn${left && !r.practice ? '' : ' gold big'}" href="#/b/${book.id}">${ICON.back} 回到地圖</a>
           ${left && !r.practice ? `<button class="btn gold big" id="moreFix" type="button">${ICON.sword} 再練 ${Math.min(left, Engine.REVIEW_MAX)} 題</button>` : ''}</div>
       </section></div>`;
@@ -913,7 +913,7 @@
           ${res.star ? (res.newlyStar ? `<p class="banner">${ICON.trophy}<span>第一次就答對 ${res.firstNow} 題，這一關精熟了！</span></p>` : '')
             : `<p class="banner">${ICON.bulb}<span>這次第一次就答對 ${res.firstNow} 題。再練一次，第一次就答對 <b>${res.need} 題以上</b>就是精熟；這一區每一關都精熟，才拿得到徽章。</span></p>`}
           <div class="lvrow">${levelHTML(totalExp(), 'big')}</div>
-          ${RPG ? RPG.resultHTML(r, state) : ''}
+          ${RPG ? RPG.resultHTML(r, state, book) : ''}
           ${Engine.levelOf(totalExp()).lv > (res.lvBefore || 0) && res.lvBefore ? `<p class="banner lvup">${ICON.star}<span>升級了！${esc(heroName())}升到 <b>Lv.${Engine.levelOf(totalExp()).lv}</b>！</span></p>` : ''}
           ${r.review ? `<p class="banner">${ICON.jewel}<span>複習模式：EXP 以第一次闖關為準。</span></p>` : ''}
           ${res.badge !== null ? `<div class="badge-get">${medalHTML(book, Engine.zoneInfo(book, res.badge), 'big')}

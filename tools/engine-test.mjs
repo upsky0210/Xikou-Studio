@@ -270,6 +270,15 @@ assert.equal(E.masterNeed(7), 5);
   assert.equal(E.starterGrowth(s).stage, 0);
   assert.equal(E.growth(E.STARTER_STEPS[1], E.STARTER_STEPS).stage, 2);
   assert.equal(E.growth(999, E.STARTER_STEPS).next, null);
-  console.log('11 ok  星光：答對、學會、精熟、徽章；不能重刷；寵物門檻');
+  // 成年以後每 100 星光多一顆星；整本書全部精熟＝閃亮版
+  assert.deepEqual({ ...E.rankOf(319, 320) }, { adult: false, rank: 0, into: 0, need: 100 });
+  assert.deepEqual({ ...E.rankOf(320, 320) }, { adult: true, rank: 0, into: 0, need: 100 });
+  assert.deepEqual({ ...E.rankOf(425, 320) }, { adult: true, rank: 1, into: 5, need: 100 });
+  assert.equal(E.starterRank(s).adult, false);
+  assert.equal(E.bookComplete(s, book), false);
+  play(s, book.levels[2], [0, 0, 0, 0, 0, 0, 0]);                       // 最後一關也精熟
+  assert.equal(E.bookComplete(s, book), true);
+  assert.equal(E.starTotal(s), E.stars(s, book).max);                    // 全部精熟＝滿分
+  console.log('11 ok  星光：答對、學會、精熟、徽章；不能重刷；寵物門檻；成年後升星；整本精熟');
 }
 console.log('規則測試全部通過');

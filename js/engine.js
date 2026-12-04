@@ -349,10 +349,24 @@
   }
   const bookPetGrowth = (state, book) => { const s = stars(state, book); return growth(s.got, GROW.map((r) => Math.ceil(s.max * r))); };
   const starterGrowth = (state) => growth(starTotal(state), STARTER_STEPS);
+  /* 成年以後繼續升星（2026-12-04 老師決定，學生回饋「成年後就沒有下文」）：成年門檻之後每 100 星光多一顆星，
+     星星多了解鎖新動作（js/rpg.js 的 MOVES）。回傳 { adult, rank 幾顆星, into 這顆星累積了多少, need 一顆星要多少 } */
+  const RANK_STEP = 100;
+  function rankOf(got, adultAt) {
+    if (got < adultAt) return { adult: false, rank: 0, into: 0, need: RANK_STEP };
+    const over = got - adultAt;
+    return { adult: true, rank: Math.floor(over / RANK_STEP), into: over % RANK_STEP, need: RANK_STEP };
+  }
+  const starterRank = (state) => rankOf(starTotal(state), STARTER_STEPS[1]);
+  // 一本書全部精熟（有題目的每一區都精熟）：寵物變閃亮版。要有題目資料
+  function bookComplete(state, book) {
+    const zs = [...new Set(book.levels.filter(playable).map((l) => l.z))];
+    return zs.length > 0 && zs.every((z) => islandComplete(state, book, z));
+  }
 
   window.Engine = {
     EXP_PER_Q, HINTS_PER_Q, LOCK_MS, REVIEW_DAYS, REVIEW_MAX,
-    STAR, STARTER_STEPS, stars, starTotal, growth, bookPetGrowth, starterGrowth,
+    STAR, STARTER_STEPS, RANK_STEP, stars, starTotal, growth, bookPetGrowth, starterGrowth, rankOf, starterRank, bookComplete,
     reviewCount, reviewList, startReview, missed,
     shuffle, view, playable, startRun, enterQuestion, answer, needHint, position, masterNeed, revealHint, next, finish,
     zoneInfo, regularZones, islandLevels, islandComplete, syncBadges, levelSummary, recalcExp, levelOf,

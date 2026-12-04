@@ -102,7 +102,66 @@
 .banner.pet-banner.up { background: #fff4c9; border-color: var(--gold-2); }
 .banner.pet-banner.up img { animation: rpg-pop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
 
+/* ---------- 成年後的星星、閃亮版、寵物小屋（2026-12-04） ---------- */
+.pet-stars { font-style: normal; font-size: .8em; color: var(--gold-2); letter-spacing: 1px; }
+.pet-bar.gold i { background: linear-gradient(90deg, #ffe27a, #f5b301); }
+/* 閃亮版：金色光圈，慢慢一閃一閃（不改寵物本身的顏色，才認得出是哪一種動物） */
+img.shiny, .shiny > img { filter: drop-shadow(0 0 4px #fff2a8) drop-shadow(0 0 12px #ffb800); animation: rpg-shine 2.6s ease-in-out infinite; }
+.rpg-team img.pet.shiny { animation: rpg-bob 2.4s ease-in-out infinite, rpg-shine 2.6s ease-in-out infinite; }
+.pet-chip.shiny { background: linear-gradient(#fffbe6, #fff0b8); }
+.pet-chip.shiny img { background: radial-gradient(circle, #fff7cf 30%, #ffe07a); }
+@keyframes rpg-shine { 50% { filter: drop-shadow(0 0 5px #fff6c4) drop-shadow(0 0 14px #ffb800) brightness(1.08); } }
+
+.modal > .win.pet-room { max-width: 460px; text-align: center; }
+.room-stage { position: relative; display: block; width: 190px; height: 190px; margin: 0 auto 4px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: radial-gradient(circle at 50% 60%, #ffffff 0 35%, #dff1ff 36% 62%, #c3e3ff 63%); box-shadow: inset 0 -8px 0 rgba(38, 49, 95, .1); }
+.room-stage.shiny { background: radial-gradient(circle at 50% 60%, #fffef4 0 35%, #fff2b8 36% 62%, #ffdf73 63%); }
+/* 閃亮版的小屋：四周有閃光一閃一閃 */
+.room-stage.shiny::before, .room-stage.shiny::after { content: '✦'; position: absolute; z-index: 1; color: #ffb800; font-size: 30px; text-shadow: 0 0 6px #fff; animation: rpg-twinkle 1.8s ease-in-out infinite; }
+.room-stage.shiny::before { top: 8%; left: 10%; }
+.room-stage.shiny::after { bottom: 14%; right: 6%; font-size: 24px; animation-delay: .9s; }
+@keyframes rpg-twinkle { 0%, 100% { transform: scale(.4) rotate(0); opacity: .2; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+.room-stage img { width: 86%; height: 86%; margin-top: 4%; object-fit: contain; }
+.room-fx { position: absolute; inset: 0; pointer-events: none; }
+.room-fx i { position: absolute; bottom: 40%; left: 50%; font-style: normal; font-size: 26px; color: #ff5c8a; animation: rpg-float 1.4s ease-out both; }
+.room-fx i:nth-child(2) { left: 28%; animation-delay: .15s; } .room-fx i:nth-child(3) { left: 70%; animation-delay: .3s; }
+.room-fx i:nth-child(4) { left: 15%; animation-delay: .45s; } .room-fx i:nth-child(5) { left: 82%; animation-delay: .6s; }
+.do-rain .room-fx i { color: var(--gold); top: -10%; bottom: auto; animation-name: rpg-fall; }
+.room-name { margin: 2px 0 4px; font-size: 22px; font-weight: 900; }
+.room-name small { font-size: 14px; color: var(--ink-2); }
+.room-prog { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.room-prog .pet-bar { width: 220px; height: 10px; }
+.room-prog span { display: inline-flex; align-items: center; gap: 4px; }
+.room-prog svg, .room-shiny svg { color: var(--gold-2); flex: none; }
+.room-note { margin: 0 0 6px; font-size: 13px; color: var(--ink-2); }
+.room-moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.room-move { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 6px 4px; border: 3px solid var(--frame); border-radius: 14px;
+  background: #fff; box-shadow: 0 3px 0 var(--frame); font: inherit; color: var(--ink); cursor: pointer; line-height: 1.2; }
+.room-move b { font-size: 15px; font-weight: 900; }
+.room-move small { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.room-move:active { transform: translateY(3px); box-shadow: 0 0 0 var(--frame); }
+.room-move.locked { background: #eef0f6; border-color: #b9bfd3; box-shadow: 0 3px 0 #b9bfd3; color: #8a90a8; cursor: default; }
+.room-shiny { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 12px; padding: 6px 10px; border-radius: 12px; background: #f3f5fb; font-size: 14px; font-weight: 700; }
+.room-shiny.on { background: #fff4c9; }
+.pet-room .row { display: flex; gap: 10px; justify-content: center; }
+
+/* 動作 */
+.do-hop img { animation: rpg-m-hop .8s ease; }
+.do-spin img { animation: rpg-m-spin .9s ease-in-out; }
+.do-dance img { animation: rpg-m-dance 1.2s ease-in-out; }
+.do-flip img { animation: rpg-m-flip 1s ease-in-out; }
+.do-heart img { animation: rpg-m-hop .8s ease 2; }
+.do-rain img { animation: rpg-m-hop .6s ease 3; }
+.room-stage.shiny.do-hop img, .room-stage.shiny.do-spin img, .room-stage.shiny.do-dance img, .room-stage.shiny.do-flip img, .room-stage.shiny.do-heart img, .room-stage.shiny.do-rain img {
+  filter: drop-shadow(0 0 3px #fff2a8) drop-shadow(0 0 8px #ffc93c); }
+@keyframes rpg-m-hop { 0%, 100% { transform: none; } 30% { transform: translateY(-26px) scale(1.04, .96); } 55% { transform: translateY(0) scale(1.08, .9); } 75% { transform: translateY(-8px); } }
+@keyframes rpg-m-spin { 0% { transform: none; } 100% { transform: rotateY(360deg); } }
+@keyframes rpg-m-dance { 0%, 100% { transform: none; } 20% { transform: rotate(-12deg) translateX(-8px); } 40% { transform: rotate(12deg) translateX(8px); } 60% { transform: rotate(-12deg) translateX(-8px); } 80% { transform: rotate(10deg) translateX(6px); } }
+@keyframes rpg-m-flip { 0% { transform: none; } 35% { transform: translateY(-40px) rotate(-180deg); } 70% { transform: translateY(-10px) rotate(-360deg); } 100% { transform: rotate(-360deg); } }
+@keyframes rpg-float { from { transform: translateY(0) scale(.5); opacity: 0; } 20% { opacity: 1; transform: translateY(-10px) scale(1.1); } to { transform: translateY(-90px) scale(.9); opacity: 0; } }
+@keyframes rpg-fall { from { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(170px) rotate(200deg); opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .rpg-strip, .rpg-strip *, .pet-banner img { animation: none !important; transition: none !important; }
+  .rpg-strip, .rpg-strip *, .pet-banner img, img.shiny, .pet-room * { animation: none !important; transition: none !important; }
   .rpg-shot { display: none; }
 }
