@@ -10,6 +10,7 @@
 (function () {
   const $ = (sel, el = document) => el.querySelector(sel);
   const app = $('#app'), fx = $('#fx');
+  const RPG = window.Rpg || null;      // RPG 試玩（網址加 ?rpg=1 才有，js/rpg.js）
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   // 課本書名兩字一組、組內不斷行：放不下時斷成「六上／國語」，不會變成「六上國／語」
   const pairs = (s) => (String(s).match(/.{1,2}/gu) || []).map((p) => `<span class="nw">${esc(p)}</span>`).join('');
@@ -401,6 +402,7 @@
           <h1 class="logotype" data-text="溪口練功王國">溪口練功王國</h1>
           <p class="tagline">選你的教材，展開你的冒險</p>
           <button class="hero-chip" id="heroChip" type="button"><img src="${heroImg()}" alt=""><span><small>你的夥伴</small><b>${esc(heroName())}</b>${levelHTML(totalExp())}</span><em>${ICON.hero} 換角色</em></button>
+          ${RPG ? RPG.homeHTML(state) : ''}
           ${Save.user ? '' : `<button class="login-chip" id="homeLogin" type="button">${G_ICON}<span><b>登入學校帳號</b><small>現在沒登入，進度只存在這台裝置</small></span></button>
           <button class="home-guest" id="homeGuest" type="button">${ICON.hero}<span>訪客（免帳號）直接玩</span></button>`}
         </div>
@@ -411,6 +413,7 @@
         <button class="credits-chip" id="creditsBtn" type="button" aria-label="製作資訊">${ICON.star}<b>CREDITS</b></button>
       </section>`;
     $('#heroChip').onclick = () => openHeroPick();
+    if (RPG) RPG.bindHome(app, renderHome);
     $('#creditsBtn').onclick = openCredits;
     // 沒登入的人：首頁就看得到登入的入口，不用去選單找
     if ($('#homeLogin')) $('#homeLogin').onclick = () => openLogin();
@@ -663,6 +666,7 @@
     }
     const nextLeft = run.ok.filter((x) => !x).length;
     const no = book.levels.indexOf(level) + 1;
+    if (RPG) RPG.mark(run, state);
     const bookExp = state.books[book.id] ? state.books[book.id].exp : 0;
     app.innerHTML = `
       <div class="play" style="${accVars(t.color)}">
@@ -671,6 +675,7 @@
           <div class="qtitle"><img src="${t.img}" alt=""><span><small>${esc(zi.name)} · 第 ${no} 關${it ? ' · 錯題複習' : run.review ? ' · 複習' : ''}</small><b>${esc(level.name)}</b></span></div>
           ${it ? fixDots(i) : gemsHTML(book, level, i, run.order)}
           <span class="pill exp" id="qExpPill" title="這本書的 EXP"><i class="ico gold" aria-hidden="true">${ICON.jewel}</i><b id="qExp">${bookExp}</b><small>EXP</small></span>
+          ${RPG ? RPG.battleHTML(run, state, feedback, mustHint, heroImg()) : ''}
         </div>
         <section class="win qcard">
           <div class="ribbon">第 ${Engine.position(run)} 題</div>
@@ -827,6 +832,7 @@
         </div>
         <p class="banner">${ICON.bulb}<span>${r.practice ? '這是馬上訂正，不算進複習次數。明天打開「錯題複習」，再練一次才記得牢。'
           : miss.length ? `答錯的 ${miss.length} 題，明天會再出現。` : '這次每一題都一選就對！'}</span></p>
+        ${RPG ? RPG.resultHTML(r, state) : ''}
         <div class="row"><a class="btn${left && !r.practice ? '' : ' gold big'}" href="#/b/${book.id}">${ICON.back} 回到地圖</a>
           ${left && !r.practice ? `<button class="btn gold big" id="moreFix" type="button">${ICON.sword} 再練 ${Math.min(left, Engine.REVIEW_MAX)} 題</button>` : ''}</div>
       </section></div>`;
@@ -907,6 +913,7 @@
           ${res.star ? (res.newlyStar ? `<p class="banner">${ICON.trophy}<span>第一次就答對 ${res.firstNow} 題，這一關精熟了！</span></p>` : '')
             : `<p class="banner">${ICON.bulb}<span>這次第一次就答對 ${res.firstNow} 題。再練一次，第一次就答對 <b>${res.need} 題以上</b>就是精熟；這一區每一關都精熟，才拿得到徽章。</span></p>`}
           <div class="lvrow">${levelHTML(totalExp(), 'big')}</div>
+          ${RPG ? RPG.resultHTML(r, state) : ''}
           ${Engine.levelOf(totalExp()).lv > (res.lvBefore || 0) && res.lvBefore ? `<p class="banner lvup">${ICON.star}<span>升級了！${esc(heroName())}升到 <b>Lv.${Engine.levelOf(totalExp()).lv}</b>！</span></p>` : ''}
           ${r.review ? `<p class="banner">${ICON.jewel}<span>複習模式：EXP 以第一次闖關為準。</span></p>` : ''}
           ${res.badge !== null ? `<div class="badge-get">${medalHTML(book, Engine.zoneInfo(book, res.badge), 'big')}

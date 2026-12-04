@@ -312,8 +312,47 @@
     return { lv, into: left, need };
   }
 
+  /* 星光（寵物長大用，RPG 試玩 ?rpg=1；規則見 docs/RPG玩法規劃-2026-11-23.md 第六、八節）。
+     全部從作答紀錄算出來，存檔不多存東西，兩台裝置合併也不會互相蓋掉；同一題不能重刷。
+       第一次就答對 2、重試後答對 1、錯題複習到「學會」再 1、一關精熟 5、一枚徽章 20。
+     書的寵物：拿到這本書滿分的 40% 變少年、80% 變成年。
+     起始寵物：吃全部書的星光合計，門檻是「一本書平均滿分（約 400）」的 40%、80%，
+     不跟著開了幾本書變動，所以只會長大、不會退回去。 */
+  const STAR = { first: 2, retry: 1, learned: 1, star: 5, badge: 20 };
+  const GROW = [0.4, 0.8];
+  const STARTER_STEPS = [160, 320];
+  function starsOfBookState(b) {
+    let n = 0;
+    if (!b) return 0;
+    for (const l of Object.values(b.levels || {})) {
+      for (const q of l.q || []) {
+        if (q.first === true) n += STAR.first;
+        else if (q.ok) n += STAR.retry + (q.fix && q.fix.n >= REVIEW_DAYS.length ? STAR.learned : 0);
+      }
+      if (isMastered(l, (l.q || []).length)) n += STAR.star;
+    }
+    return n + Object.keys(b.badges || {}).length * STAR.badge;
+  }
+  // 這本書的星光：{ got 拿到的, max 滿分 }（max 要有題目資料）
+  function stars(state, book) {
+    const levels = book.levels.filter(playable);
+    const zones = new Set(levels.map((l) => l.z));
+    const max = levels.reduce((a, l) => a + l.q.length * STAR.first + STAR.star, 0) + zones.size * STAR.badge;
+    return { got: starsOfBookState(state.books[book.id]), max };
+  }
+  // 全部書的星光合計（只看存檔，不用載入題目）
+  const starTotal = (state) => Object.values(state.books || {}).reduce((a, b) => a + starsOfBookState(b), 0);
+  // 寵物長到哪一階段：0 寶寶、1 少年、2 成年。steps＝兩個門檻；next＝下一個門檻（成年了就是 null）
+  function growth(got, steps) {
+    const stage = got >= steps[1] ? 2 : got >= steps[0] ? 1 : 0;
+    return { stage, got, next: stage < 2 ? steps[stage] : null };
+  }
+  const bookPetGrowth = (state, book) => { const s = stars(state, book); return growth(s.got, GROW.map((r) => Math.ceil(s.max * r))); };
+  const starterGrowth = (state) => growth(starTotal(state), STARTER_STEPS);
+
   window.Engine = {
     EXP_PER_Q, HINTS_PER_Q, LOCK_MS, REVIEW_DAYS, REVIEW_MAX,
+    STAR, STARTER_STEPS, stars, starTotal, growth, bookPetGrowth, starterGrowth,
     reviewCount, reviewList, startReview, missed,
     shuffle, view, playable, startRun, enterQuestion, answer, needHint, position, masterNeed, revealHint, next, finish,
     zoneInfo, regularZones, islandLevels, islandComplete, syncBadges, levelSummary, recalcExp, levelOf,

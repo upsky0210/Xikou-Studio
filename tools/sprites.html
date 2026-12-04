@@ -8,6 +8,10 @@
 import { THREE, Kit } from '../js/3d/kit.js';
 import { buildLandmark, LANDMARK_KEYS, C } from '../js/3d/landmarks.js';
 import { buildHero } from '../js/3d/hero.js';
+import { PETS, buildPet, buildEgg } from '../js/3d/pets.js';
+// ?only=pets 只畫寵物（render-sprites.mjs --only pets）；不給就全部重畫
+const ONLY = new URLSearchParams(location.search).get('only');
+const want = (k) => !ONLY || ONLY === k;
 
 const TOP = { mine: '#b5a58e', mill: '#e9c75a', oasis: '#f0dca4', arena: '#ddc68d', palace: '#83d46c', garden: '#73cb62', mountain: '#a3b08f', maze: '#6db35b', castle: '#95d05a', weather: '#9bc46a', forge: '#cfc3ad', volcano: '#a3b08f', magnet: '#95d05a' };
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -115,7 +119,7 @@ function downscale(src, w) {
 const log = [];
 try {
   // 1. 每個地方的小圖（透明背景）
-  for (const key of [...LANDMARK_KEYS, 'generic']) {
+  if (want('zones')) for (const key of [...LANDMARK_KEYS, 'generic']) {
     const scene = new THREE.Scene();
     lights(scene);
     const { g } = token(key);
@@ -126,7 +130,7 @@ try {
     log.push(key);
   }
   // 2. 小勇者（首頁、結算畫面、選角色用）：每隻一張；img/hero.webp 是預設（貓劍士）
-  for (const kind of ['cat', 'rabbit']) {
+  if (want('heroes')) for (const kind of ['cat', 'rabbit']) {
     const scene = new THREE.Scene();
     lights(scene);
     const h = buildHero(kind);
@@ -140,7 +144,7 @@ try {
     if (kind === 'cat') await send('img/hero.webp', img, 'image/webp', 0.9);
   }
   // 3. App 圖示：天空底＋王城（iPad 主畫面、PWA）
-  {
+  if (want('icons')) {
     const scene = new THREE.Scene();
     scene.background = sky();
     lights(scene);
@@ -155,6 +159,22 @@ try {
     frame(g, cam, 0.42, 0.42, 1.05);
     const small = shot(scene, cam, 256, 256);
     await send('icons/icon-32.png', downscale(small, 32), 'image/png');
+  }
+  // 4. 寵物（RPG 試玩 ?rpg=1）：img/pet/<id>-0.webp～-2.webp（寶寶、少年、成年）、<id>-egg.webp；每張都把整隻裝滿畫面（小圖示才看得清楚）
+  if (want('pets')) for (const p of PETS) {
+    const items = [['egg', () => buildEgg(p.id)], ...[0, 1, 2].map((st) => [String(st), () => buildPet(p.id, st)])];
+    for (const [name, make] of items) {
+      const scene = new THREE.Scene();
+      lights(scene);
+      const m = make();
+      m.group.rotation.y = 0.3;
+      m.animate(0.4);
+      scene.add(m.group);
+      const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
+      frame(m.group, cam, 0, 0.16, 1.06);
+      await send(`img/pet/${p.id}-${name}.webp`, shot(scene, cam, 320, 320), 'image/webp', 0.9);
+      log.push(p.id + '-' + name);
+    }
   }
   await fetch('/done', { method: 'POST', body: JSON.stringify({ ok: true, log }) });
 } catch (e) {

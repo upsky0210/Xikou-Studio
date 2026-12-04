@@ -3,6 +3,7 @@
 // 做法：開一個只在本機的小伺服器，用 Edge（無畫面模式）開 tools/sprites.html，
 //       頁面畫好一張就 POST 回來存檔，全部畫完就關掉。改了 js/3d/ 裡的模型，再跑一次就好。
 // 找不到 Edge 時，用 --browser 指定瀏覽器路徑（Chrome 也可以）。
+// 只畫一部分：--only zones｜heroes｜icons｜pets（例如只改了寵物：node tools/render-sprites.mjs --only pets）
 import http from 'node:http';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
@@ -13,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argBrowser = process.argv.indexOf('--browser');
+const argOnly = process.argv.indexOf('--only');
+const ONLY = argOnly > 0 ? process.argv[argOnly + 1] : '';
 const BROWSER = argBrowser > 0 ? process.argv[argBrowser + 1] : [
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
@@ -72,7 +75,7 @@ const server = http.createServer(async (req, res) => {
 server.listen(0, '127.0.0.1', async () => {
   const { port } = server.address();
   profile = path.join(os.tmpdir(), 'xk-sprites-' + port);
-  browser = spawn(BROWSER, ['--headless=new', '--no-first-run', '--no-default-browser-check', `--user-data-dir=${profile}`, '--window-size=800,800', `http://127.0.0.1:${port}/tools/sprites.html`], { stdio: 'ignore' });
+  browser = spawn(BROWSER, ['--headless=new', '--no-first-run', '--no-default-browser-check', `--user-data-dir=${profile}`, '--window-size=800,800', `http://127.0.0.1:${port}/tools/sprites.html${ONLY ? '?only=' + encodeURIComponent(ONLY) : ''}`], { stdio: 'ignore' });
   browser.on('error', (e) => finish(1, '開不了瀏覽器：' + e.message));
 });
 setTimeout(() => finish(1, '等太久（60 秒），可能是瀏覽器不能跑 WebGL'), 60000);

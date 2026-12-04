@@ -247,4 +247,29 @@ assert.equal(E.masterNeed(7), 5);
   assert.equal(E.startReview('tt', list().due).level.q.length, E.REVIEW_MAX);
   console.log('10 ok  錯題複習：隔天、再過 3 天、學會；不動 EXP 和精熟');
 }
+{
+  // 11. 星光：第一次就答對 2、重試答對 1、學會再 1、精熟 5、徽章 20；故意先答錯不會比較多；寵物只長大不退步
+  const s = fresh();
+  assert.equal(E.starTotal(s), 0);
+  assert.deepEqual({ ...E.stars(s, book) }, { got: 0, max: 3 * (7 * 2 + 5) + 2 * 20 });
+  play(s, book.levels[0], [0, 0, 0, 0, 0, 0, 0]);                       // L1 全部第一次就答對＝精熟
+  assert.equal(E.starTotal(s), 7 * 2 + 5);
+  play(s, book.levels[1], [1, 1, 1, 1, 1, 1, 1]);                       // L2 全部先錯再對：沒精熟
+  assert.equal(E.starTotal(s), 19 + 7);
+  const ups = s.books.tt.levels.L2.q;
+  ups.forEach((q) => { q.fix = { n: E.REVIEW_DAYS.length, at: clock.t }; });   // 全部複習到學會
+  assert.equal(E.starTotal(s), 19 + 7 * 2);                              // 學會以後和第一次就答對一樣多，不會更多
+  play(s, book.levels[1], [0, 0, 0, 0, 0, 0, 0]);                       // 再練一次拿到精熟＋第 0 區徽章
+  assert.equal(s.books.tt.badges[0] > 0, true);
+  assert.equal(E.starTotal(s), 19 + 14 + 5 + 20);
+  play(s, book.levels[1], [0, 0, 0, 0, 0, 0, 0]);                       // 重刷不會再加
+  assert.equal(E.starTotal(s), 58);
+  assert.equal(E.stars(s, book).got, 58);
+  const g = E.bookPetGrowth(s, book);                                    // 滿分 97：40%＝39、80%＝78
+  assert.deepEqual({ ...g }, { stage: 1, got: 58, next: 78 });
+  assert.equal(E.starterGrowth(s).stage, 0);
+  assert.equal(E.growth(E.STARTER_STEPS[1], E.STARTER_STEPS).stage, 2);
+  assert.equal(E.growth(999, E.STARTER_STEPS).next, null);
+  console.log('11 ok  星光：答對、學會、精熟、徽章；不能重刷；寵物門檻');
+}
 console.log('規則測試全部通過');
