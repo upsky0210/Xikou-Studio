@@ -71,17 +71,24 @@
     // 強力一擊：第一次就答對（拿到 EXP；複習時是這一次第一次就選對）。接著上次沒做完、這題之前答錯過的，算普通攻擊
     const i = run.index, first = run.tries[i] === true && (!!(feedback && feedback.gained) || !!run.review);
     const combo = streak(run);
+    const hit = !!(feedback && feedback.ok);
     let fx = '', say = '', mcls = '';
-    if (left === 0) { mcls = 'leave'; say = '霧都散了！迷霧怪開心的離開了'; }
-    else if (feedback && feedback.ok) { mcls = first ? 'hit big' : 'hit'; fx = first ? '強力一擊！' : '吹散一層霧'; }
+    if (hit) { mcls = first ? 'hit big' : 'hit'; fx = first ? '強力一擊！' : '吹散一層霧'; }
+    if (left === 0) { mcls += ' leave'; say = '霧都散了！迷霧怪走了'; }
+    else if (hit) { /* 上面已經設好 */ }
     else if (mustHint) { say = '先看看這個線索！'; }
     else if (feedback) { mcls = 'hide'; say = '迷霧怪躲起來了，等一下再試'; }
     const pi = p ? (st && hatched(st) ? img(p, Engine.starterGrowth(st).stage) : img(p, 'egg')) : '';
     const wait = Math.max(0, run.lockUntil - Date.now());
-    const fog = run.ok.map((ok) => `<i class="${ok ? 'gone' : ''}"></i>`).join('');
-    return `<div class="rpg-strip${run.review && run.fix ? ' small' : ''}" style="--lock:${wait}ms">
+    // 霧從角色這一邊往迷霧怪那邊散；剛剛散掉的那一層有爆開的動畫
+    const gone = total - left;
+    const fog = run.ok.map((_, k) => `<i class="${k < gone ? 'gone' : ''}${hit && k === gone - 1 ? ' pop' : ''}"></i>`).join('');
+    const cap = say ? `<small class="rpg-say">${esc(say)}</small>`
+      : combo >= 2 ? `<small class="rpg-combo">連擊 ${combo}！</small>` : `<small>霧還有 ${left} 層</small>`;
+    return `<div class="rpg-strip${run.review && run.fix ? ' small' : ''}${hit ? ' attack' : ''}${hit && first ? ' strong' : ''}" style="--lock:${wait}ms">
       <span class="rpg-team"><img class="hero" src="${heroSrc}" alt="">${pi ? `<img class="pet" src="${pi}" alt="">` : ''}</span>
-      <span class="rpg-fog" role="img" aria-label="迷霧還有 ${left} 層，共 ${total} 層"><span class="rpg-layers">${fog}</span>${say ? `<small class="rpg-say">${esc(say)}</small>` : `<small>${combo >= 2 ? `連擊 ${combo}` : left ? `霧還有 ${left} 層` : '霧散了'}</small>`}</span>
+      ${hit ? `<span class="rpg-shot" aria-hidden="true">${ICON_STAR}</span>` : ''}
+      <span class="rpg-fog" role="img" aria-label="迷霧還有 ${left} 層，共 ${total} 層"><span class="rpg-layers">${fog}</span>${cap}</span>
       <span class="rpg-mon ${mcls}">${MONSTER}${fx ? `<span class="rpg-fx">${esc(fx)}</span>` : ''}</span>
     </div>`;
   }
