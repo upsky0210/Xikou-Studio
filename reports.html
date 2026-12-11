@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>題目回報｜溪口練功王國（老師用）</title>
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link href="fonts/noto-sans-tc.css" rel="stylesheet">
+<style>
+  /* 老師看學生回報「這題怪怪的」的頁面（2026-12-11）。只有老師帳號（skps.tp.edu.tw）讀得到，規則見 firestore.rules。 */
+  :root { --ink: #1f2a48; --ink-2: #4f5b78; --line: #d8dcea; --blue: #2f55d4; --red: #d9534f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Noto Sans TC', system-ui, sans-serif; color: var(--ink); background: #f4f6fb; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 2px solid var(--line); }
+  header h1 { margin: 0; font-size: 22px; }
+  header .who { margin-left: auto; font-size: 14px; color: var(--ink-2); }
+  main { max-width: 960px; margin: 0 auto; padding: 18px 16px 60px; }
+  button { font: inherit; font-weight: 700; padding: 8px 16px; border: 2px solid var(--blue); border-radius: 10px; background: #fff; color: var(--blue); cursor: pointer; }
+  button.main { background: var(--blue); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .note { padding: 12px 16px; border-radius: 12px; background: #fff; border: 2px solid var(--line); line-height: 1.7; }
+  .note.err { border-color: var(--red); }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+  .filters select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 2px solid var(--line); }
+  .card { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 0 0 12px; }
+  .card h2 { margin: 0 0 6px; font-size: 17px; }
+  .card h2 small { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+  .reasons { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .reasons span { padding: 2px 10px; border-radius: 99px; background: #fff0ef; color: #8a1f1b; font-size: 14px; font-weight: 700; }
+  .q { margin: 6px 0; padding: 8px 12px; border-left: 4px solid var(--line); background: #fafbfe; white-space: pre-wrap; }
+  .q b { color: var(--ink-2); font-weight: 700; }
+  .changed { color: #8a5a00; font-size: 14px; font-weight: 700; }
+  .meta { font-size: 13px; color: var(--ink-2); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .row a { color: var(--blue); font-weight: 700; }
+</style>
+</head>
+<body>
+<header><h1>題目回報（老師用）</h1><span class="who" id="who"></span></header>
+<main id="app"><p class="note">載入中…</p></main>
+<script src="js/books.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/save.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

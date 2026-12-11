@@ -6,11 +6,14 @@
      #/b/mn6/z/0        地圖上選了第 0 區（打開區域面板）
      #/p/mn6/mn6-01     這一關的說明 → 闖關
      #/r/mn6            這本書的錯題複習
+     #/d/6a             六上教材的每日修練場（網址加 ?beta=1 才有）
    3D 地圖在 js/3d/world.js（window.World）；裝置跑不動 3D 或在選單關掉時，改用平面地圖（mode-flat）。 */
 (function () {
   const $ = (sel, el = document) => el.querySelector(sel);
   const app = $('#app'), fx = $('#fx');
   const RPG = window.Rpg || null;      // RPG 試玩（網址加 ?rpg=1 才有，js/rpg.js）
+  // 試用中的新功能（2026-12-11：題目回報「這題怪怪的」、每日修練場）：網址加 ?beta=1 才看得到，老師檢閱過再打開給大家
+  const BETA = /[?&]beta=1(&|$)/.test(location.search);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   // 課本書名兩字一組、組內不斷行：放不下時斷成「六上／國語」，不會變成「六上國／語」
   const pairs = (s) => (String(s).match(/.{1,2}/gu) || []).map((p) => `<span class="nw">${esc(p)}</span>`).join('');
@@ -49,6 +52,7 @@
     speaker: svg('M3 9h4l5-4.5v15L7 15H3zm12.5-1.8a6 6 0 0 1 0 9.6l-1.4-1.5a4 4 0 0 0 0-6.6zm2.6-2.9a10 10 0 0 1 0 15.4l-1.4-1.5a8 8 0 0 0 0-12.4z'),
     redo: svg('M12 3.2a8.8 8.8 0 1 1-8.5 11.1l3-.8A5.7 5.7 0 1 0 8 8.1l2.4 2.4H2.6V2.7l3.2 3.2A8.8 8.8 0 0 1 12 3.2z'),
     star: svg('M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2l-6.2 3.7 1.6-7L2 9.2l7.1-.6z'),
+    flag: svg('M4.5 2h2.4v20H4.5zm3.6 1.2h12.4l-2.9 4.6 2.9 4.6H8.1z'),
   };
 
   /* ---------- 英語聽力：用瀏覽器內建的英語語音朗讀（不錄音、不上網） ----------
@@ -203,7 +207,7 @@
   function updateTop(book) {
     let exp = 0, badges = 0;
     for (const b of Object.values(state.books)) { exp += b.exp || 0; badges += Object.keys(b.badges || {}).length; }
-    const bookExp = book ? (state.books[book.id] ? state.books[book.id].exp || 0 : 0) : exp;
+    const bookExp = book ? (state.books[book.id] ? state.books[book.id].exp || 0 : 0) : Engine.totalExp(state);   // 首頁：加上每日修練場的 EXP
     $('#expNum').textContent = bookExp;
     const pill = $('#expNum').closest('.pill');
     if (pill) pill.title = book ? '這本書的 EXP' : '全部的書加起來的 EXP';
@@ -213,8 +217,8 @@
     document.title = book ? book.subj + book.sem + '・' + book.pub + '｜溪口練功王國' : '溪口練功王國';
   }
 
-  /* ---------- 等級（全部的書 EXP 加起來，規則在 engine.js 的 levelOf） ---------- */
-  const totalExp = () => Object.values(state.books).reduce((a, b) => a + (b.exp || 0), 0);
+  /* ---------- 等級（全部的書 EXP 加起來，再加上每日修練場的；規則在 engine.js 的 levelOf、totalExp） ---------- */
+  const totalExp = () => Engine.totalExp(state);
   function levelHTML(total, cls = '') {
     const { lv, into, need } = Engine.levelOf(total);
     return `<span class="lvl ${cls}" title="全部的書加起來 ${total} EXP，再 ${need - into} EXP 升到 Lv.${lv + 1}">
@@ -376,10 +380,19 @@
       <section class="title-screen shelf-page">
         <div class="shelf-head"><a class="pill" href="#/">${ICON.back}<b>換教材</b></a>
           <h1>${esc(shelf.title)}</h1><p class="tagline">選一本課本，展開你的冒險</p></div>
+        ${BETA ? dailyCard(shelf) : ''}
         <div class="shelf">${books}</div>
         <p class="title-foot">${Save.user ? `進度存在雲端（${esc(Save.user.name)}）` : '進度只存在這台裝置'}</p>
       </section>`;
     titleWorld(list[0].id);
+  }
+  // 每日修練場的入口：首頁教材卡上的小標籤、教材頁最上面的大按鈕
+  const dailyTag = (sh) => `<span class="due daily-tag">${Engine.dailyDone(state, sh.id) ? `${ICON.check} 今日修練完成` : `${ICON.sword} 今日修練場`}</span>`;
+  function dailyCard(sh) {
+    const done = Engine.dailyDone(state, sh.id);
+    return `<a class="daily-card${done ? ' done' : ''}" href="#/d/${sh.id}"><span class="ico gold">${done ? ICON.check : ICON.sword}</span>
+      <span><b>今日修練場${done ? '　今天做完了！' : ''}</b><small>${done ? '還可以再練一場，題目會換（不另外加 EXP）'
+        : `5 科混合 ${Engine.DAILY_Q} 題，弱的科目多練一點 · 做完 +${Engine.DAILY_EXP} EXP`}</small></span>${ICON.go}</a>`;
   }
 
   function renderHome() {
@@ -393,7 +406,7 @@
         <span class="pages"></span>
         <span class="cover"><small>${last === sh ? '上次打開' : sum.length + ' 本課本'}</small><b>${pairs(sh.title)}</b>
           <img class="art" src="img/zone/${sh.art}.webp" alt="">
-          <span class="prog">${dueTag(total('due'))}<em>${SUBJ.join('、')}</em><em>已過關 ${total('done')} 關 · ${total('exp')} EXP</em></span></span></a>`;
+          <span class="prog">${dueTag(total('due'))}${BETA ? dailyTag(sh) : ''}<em>${SUBJ.join('、')}</em><em>已過關 ${total('done')} 關 · ${total('exp') + Engine.dailyExp(state, sh.id)} EXP</em></span></span></a>`;
     }).join('');
     app.innerHTML = `
       <section class="title-screen">
@@ -637,9 +650,10 @@
   function renderQuestion(book, feedback, picked) {
     setMode('play');
     const q = run.current, i = run.index;
-    const it = run.fix && run.fix[i];              // 錯題複習：這一題原本在哪一關、第幾題
+    const it = run.fix && run.fix[i];              // 錯題複習、每日修練場：這一題原本在哪一關、第幾題
     const level = it ? it.level : run.level, qi = it ? it.i : i;
-    const zi = Engine.zoneInfo(book, level.z), t = terrainOf(zi);
+    const bk = (it && it.book) || book;            // 每日修練場的題目來自好幾本書
+    const zi = Engine.zoneInfo(bk, level.z), t = terrainOf(zi);
     const solved = run.ok[i];
     const wrong = run.wrongPicks[i];
     const shown = run.shown[i];
@@ -665,21 +679,24 @@
       fb = `<div class="fb no"><b>再想想看。</b><span class="sub">${wait ? `<span id="waitTxt">等 ${Engine.LOCK_MS / 1000} 秒才能再選。</span>` : ''}${shown < Engine.HINTS_PER_Q ? '卡住的話，可以打開提示。' : '把提示再讀一次，回頭看看題目的條件。'}</span>${wait ? `<span class="lockbar" aria-hidden="true"><i style="animation-duration:${wait}ms"></i></span>` : ''}</div>`;
     }
     const nextLeft = run.ok.filter((x) => !x).length;
-    const no = book.levels.indexOf(level) + 1;
+    const no = bk.levels.indexOf(level) + 1;
     if (RPG) RPG.mark(run, state);
-    const bookExp = state.books[book.id] ? state.books[book.id].exp : 0;
+    const bookExp = run.daily ? Engine.totalExp(state) : state.books[book.id] ? state.books[book.id].exp : 0;
+    const qkey = bk.id + '/' + level.id + '/' + qi;
+    // 題目回報（?beta=1）：看到詳解以後才有，只有登入學校帳號的人看得到
+    const flag = BETA && Save.user ? `<button class="btn flag" id="flagBtn" type="button"${reported.has(qkey) ? ' disabled' : ''}>${reported.has(qkey) ? `${ICON.check} 已回報，謝謝你` : `${ICON.flag} 這題怪怪的`}</button>` : '';
     app.innerHTML = `
       <div class="play" style="${accVars(t.color)}">
         <div class="qbar">
           <button class="btn" id="quit" type="button">${ICON.back} 離開</button>
-          <div class="qtitle"><img src="${t.img}" alt=""><span><small>${esc(zi.name)} · 第 ${no} 關${it ? ' · 錯題複習' : run.review ? ' · 複習' : ''}</small><b>${esc(level.name)}</b></span></div>
-          ${it ? fixDots(i) : gemsHTML(book, level, i, run.order)}
-          <span class="pill exp" id="qExpPill" title="這本書的 EXP"><i class="ico gold" aria-hidden="true">${ICON.jewel}</i><b id="qExp">${bookExp}</b><small>EXP</small></span>
+          <div class="qtitle"><img src="${t.img}" alt=""><span><small>${run.daily ? esc(bk.subj) + ' · ' : ''}${esc(zi.name)} · 第 ${no} 關${run.daily ? ' · 每日修練場' : it ? ' · 錯題複習' : run.review ? ' · 複習' : ''}</small><b>${esc(level.name)}</b></span></div>
+          ${run.daily ? '' : it ? fixDots(i) : gemsHTML(book, level, i, run.order)}
+          <span class="pill exp" id="qExpPill" title="${run.daily ? '全部的 EXP' : '這本書的 EXP'}"><i class="ico gold" aria-hidden="true">${ICON.jewel}</i><b id="qExp">${bookExp}</b><small>EXP</small></span>
           ${RPG ? RPG.battleHTML(run, state, feedback, mustHint, heroImg()) : ''}
         </div>
         <section class="win qcard">
           <div class="ribbon">第 ${Engine.position(run)} 題</div>
-          <div class="qhd">${qTagOf(book, qi) ? `<span class="tag lit">${esc(qTagOf(book, qi))}</span>` : ''}${level.draft ? '<span class="tag draft">草稿・待抽驗</span>' : ''}<span class="qcount">${run.ok.filter(Boolean).length}／${run.ok.length} 題答對</span></div>
+          <div class="qhd">${qTagOf(bk, qi) ? `<span class="tag lit">${esc(qTagOf(bk, qi))}</span>` : ''}${level.draft ? '<span class="tag draft">草稿・待抽驗</span>' : ''}<span class="qcount">${run.ok.filter(Boolean).length}／${run.ok.length} 題答對</span></div>
           ${isListen(q.attach) ? listenHTML(q.attach, q, solved, (run.plays || {})[i] || 0, !!(run.scriptShown || {})[i]) : attachHTML(q.attach)}
           <p class="stem">${rich(q.stem)}</p>
           <div class="opts${short ? ' two' : ''}">${opts}</div>
@@ -689,7 +706,7 @@
             ${hints ? `<ol>${hints}</ol>` : ''}
             ${!solved && shown < Engine.HINTS_PER_Q ? hintButton(shown, mustHint) : ''}
           </div>
-          ${solved ? `<div class="nextrow"><button class="btn gold big" id="next" type="button">${nextLeft ? '下一題' : '看結算'} ${ICON.go}</button></div>` : ''}
+          ${solved ? `<div class="nextrow">${flag}<button class="btn gold big" id="next" type="button">${nextLeft ? '下一題' : '看結算'} ${ICON.go}</button></div>` : ''}
         </section>
       </div>`;
 
@@ -701,7 +718,7 @@
         if (res.blocked) return;
         persist();
         renderQuestion(book, res, text);
-        updateTop(book);
+        updateTop(run && run.daily ? null : book);
         if (res.gained) flyExp(rect, '+' + res.gained);
         if (res.ok) setTimeout(() => showBelow($('.explain') || $('.fb.ok')), 150);
       };
@@ -745,6 +762,8 @@
       const items = app.querySelectorAll('.hints li');
       if (items.length) showBelow(items[items.length - 1]);
     };
+    const fl = $('#flagBtn');
+    if (fl) fl.onclick = () => openReport({ book: bk, level, qi, q, key: qkey, mode: run.daily ? 'daily' : it ? 'fix' : run.review ? 'review' : 'play' });
     const nb = $('#next');
     if (nb) nb.onclick = () => {
       Say.stop();
@@ -753,7 +772,7 @@
     };
     $('#quit').onclick = () => {
       Say.stop();
-      const back = run.fix && !run.practice ? '#/r/' + book.id : '#/b/' + book.id + '/z/' + level.z;
+      const back = run.daily ? '#/d/' + run.daily : run.fix && !run.practice ? '#/r/' + book.id : '#/b/' + book.id + '/z/' + level.z;
       run = null;
       if (location.hash === back) route(); else location.hash = back;
     };
@@ -767,6 +786,7 @@
   }
   // 複習時答對一題，告訴學生接下來什麼時候再練
   function fixNote(r, i) {
+    if (r.daily) return r.tries[i] ? '一選就對！' : '重試答對，把詳解再讀一遍';
     if (r.practice) return '訂正完成，這一題之後會出現在錯題複習';
     if (!r.tries[i]) return '明天再練一次';
     if (r.fix[i].learnedNow) return '一選就對，這一題學會了！';
@@ -881,6 +901,7 @@
   }
 
   function finishRun(book) {
+    if (run.daily) return finishDailyRun();
     if (run.fix) { Save.save(state, { now: true }); return renderFixResult(book); }
     const before = totalExp() - (run.expGained || 0);   // EXP 是每答對一題就加，所以扣回這次拿的
     const res = Engine.finish(state, run, book);
@@ -932,6 +953,130 @@
     run = null;
     window.scrollTo(0, 0);
     if (res.star) confetti(res.badge !== null ? 140 : 80);      // 彩帶留給精熟
+  }
+
+  /* ---------- 題目回報「這題怪怪的」（2026-12-11，?beta=1） ----------
+     5 個原因按鈕，不能打字；送到雲端的 reports（Save.report），老師在 reports.html 看。不送學生的名字和帳號。 */
+  const REASONS = [['answer', '答案好像不對'], ['two', '有兩個答案都對'], ['unclear', '題目看不懂'], ['display', '圖或字顯示不正常'], ['scope', '課本沒教過']];
+  const reported = new Set();     // 這次打開網站後回報過的題目（同一題不重複送）
+  function openReport(x) {
+    document.querySelectorAll('body > .modal').forEach((m) => m.remove());
+    const modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.innerHTML = `<section class="win report" role="dialog" aria-label="回報這一題"><div class="ribbon">${ICON.flag} 這題怪怪的？</div>
+      <p class="report-lead">哪裡怪怪的？選一個，老師會看到。</p>
+      <div class="reasons">${REASONS.map(([k, t]) => `<button class="btn" type="button" data-r="${k}">${t}</button>`).join('')}</div>
+      <button class="btn wide" type="button" id="rpClose">取消</button></section>`;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', async (e) => {
+      if (e.target === modal || e.target.closest('#rpClose')) { modal.remove(); return; }
+      const b = e.target.closest('[data-r]');
+      if (!b || b.disabled) return;
+      modal.querySelectorAll('button').forEach((k) => { k.disabled = true; });
+      b.textContent = '送出中…';
+      try {
+        await Save.report({ book: x.book.id, title: String(x.book.subj + x.book.sem), level: x.level.id, q: x.qi,
+          stem: plain(x.q.stem).slice(0, 300), answer: plain(x.q.answer).slice(0, 150), reason: b.dataset.r, mode: x.mode });
+        reported.add(x.key);
+        modal.remove();
+        toast(`${ICON.check} 謝謝你！老師會看到這一題`);
+        const f = $('#flagBtn');
+        if (f) { f.disabled = true; f.innerHTML = `${ICON.check} 已回報，謝謝你`; }
+      } catch (err) {
+        console.warn('回報沒送出去', err);
+        modal.remove();
+        toast(`${ICON.close} 沒有送出去${err && err.code === 'no-user' ? '：要先登入學校帳號' : '，等一下再試一次'}`);
+      }
+    });
+    $('[data-r]', modal).focus();
+  }
+
+  /* ---------- 每日修練場（2026-12-11，?beta=1；規則在 engine.js「每日修練場」） ---------- */
+  let dailyNow = null;            // 修練場頁面排好的題目：按「開始」就用這一份，和畫面上寫的題數一樣
+  async function renderDaily(shelf, seq) {
+    const books = await Promise.all(shelfBooks(shelf.id).map((b) => Loader.loadBook(b.id)));
+    if (seq !== undefined && seq !== routeSeq) return;
+    setMode('title');
+    updateTop(null);
+    const plan = dailyNow = { shelf, books, ...Engine.dailyPlan(state, books) };
+    const done = Engine.dailyDone(state, shelf.id), n = plan.items.length;
+    const bySubj = new Map(plan.subjects.map((x) => [x.book.id, x]));
+    const anyUpto = books.some((b) => Engine.dailyUpto(state, b.id));
+    const rows = books.map((b) => {
+      const x = bySubj.get(b.id), acc = Engine.accuracy(state, b.id), up = Engine.dailyUpto(state, b.id);
+      return `<li><span class="dsub"><b>${esc(b.subj)}</b><small>${acc.n ? `第一次答對 ${Math.round(acc.ok / acc.n * 100)}%` : '還沒作答'}</small></span>
+        <label class="dupto"><span>教到</span><select data-book="${esc(b.id)}" aria-label="${esc(b.subj)}：學校教到哪裡">
+          <option value="0">全部單元</option>${Engine.regularZones(b).map((zi) => `<option value="${zi.no}"${up === zi.no ? ' selected' : ''}>單元${CN[zi.no - 1] || zi.no}</option>`).join('')}</select></label>
+        <b class="dn${x && x.n ? '' : ' none'}">${x && x.n ? x.n + ' 題' : x ? '0 題' : '還沒過關'}</b></li>`;
+    }).join('');
+    app.innerHTML = `
+      <div class="modal"><section class="win brief fixbook daily">
+        <div class="ribbon">${ICON.sword} 今日修練場</div>
+        <h2>${esc(shelf.title)}</h2>
+        <div class="stats three">
+          <div class="hot"><small>今天的題目</small><b>${n}</b><span>題</span></div>
+          <div><small>今天</small><b>${done ? ICON.check : '—'}</b><span>${done ? '做完了' : '還沒做'}</span></div>
+          <div><small>修練場累計</small><b>${Engine.dailyExp(state, shelf.id)}</b><span>EXP</span></div>
+        </div>
+        <ul class="fixlist dlist">${rows}</ul>
+        ${!n ? `<p class="banner">${ICON.lock}<span>還沒有過關的關${anyUpto ? '（或是「教到」選得太前面）' : ''}。先去闖關，過了關的題目才會出現在修練場。</span></p>`
+          : done ? `<p class="banner">${ICON.check}<span>今天的修練做完了！再練一場題目會換，但不另外加 EXP。</span></p>`
+          : !anyUpto ? `<p class="banner">${ICON.bulb}<span>還沒選「學校教到哪裡」，先從全部過關的關出題。可以在每一科右邊選。</span></p>` : ''}
+        <ul class="rules">
+          <li><span class="ico shield">${ICON.sword}</span>第一次答對比例比較低的科目，出比較多題（6、5、4、3、2 題）。</li>
+          <li><span class="ico jade">${ICON.redo}</span>只出已經過關的題目，避開最近 ${Engine.DAILY_AVOID} 天練過的。</li>
+          <li><span class="ico gold">${ICON.jewel}</span>一天做完第一場 +${Engine.DAILY_EXP} EXP；中途離開不算。不影響精熟、徽章和錯題複習。</li>
+        </ul>
+        <div class="row"><a class="btn" href="#/s/${shelf.id}">${ICON.back} 回到${esc(shelf.title)}</a>
+          ${n ? `<button class="btn gold big" id="startDaily" type="button">${ICON.sword} ${done ? '再練一場' : '開始修練'} ${n} 題</button>` : ''}</div>
+      </section></div>`;
+    titleWorld(books[0].id);
+    app.querySelectorAll('.dupto select').forEach((sel) => {
+      sel.onchange = () => { Engine.setDailyUpto(state, sel.dataset.book, +sel.value); persist(); renderDaily(shelf); };
+    });
+    const sb = $('#startDaily');
+    if (sb) sb.onclick = () => {
+      run = Engine.startDaily(shelf.id, plan.items);
+      Engine.enterQuestion(run);
+      renderQuestion(plan.books[0]);
+      window.scrollTo(0, 0);
+    };
+  }
+  function finishDailyRun() {
+    const lvBefore = Engine.levelOf(totalExp()).lv;
+    const res = Engine.finishDaily(state, run);
+    Save.save(state, { now: true });
+    updateTop(null);
+    renderDailyResult(res, lvBefore);
+  }
+  function renderDailyResult(res, lvBefore) {
+    setMode('play');
+    const r = run, right = r.tries.filter((x) => x === true).length, total = r.ok.length;
+    const shelf = window.SHELVES.find((x) => x.id === r.daily);
+    const books = new Map(r.fix.map((it) => [it.book.id, it.book]));
+    const lv = Engine.levelOf(totalExp()).lv;
+    app.innerHTML = `
+      <div class="play"><section class="win result">
+        <div class="ribbon${res.first ? ' gold' : ''}">${ICON.sword} ${res.first ? '今日修練完成！' : '再練一場完成！'}</div>
+        <div class="hero-wrap">${res.first ? '<div class="rays" aria-hidden="true"></div>' : ''}<img class="hero-img" src="${heroImg()}" alt=""></div>
+        <h2>每日修練場 · ${esc(shelf ? shelf.title : '')}</h2>
+        <div class="stats three">
+          <div class="hot"><small>這次獲得</small><b>+${res.gained}</b><span>EXP</span></div>
+          <div><small>一選就對</small><b>${right}／${total}</b><span>題</span></div>
+          <div><small>提示使用</small><b>${r.hintsUsed}</b><span>次</span></div>
+        </div>
+        <ul class="fixlist">${Object.entries(res.bySubject).map(([id, [n, ok]]) => `<li><span>${esc(books.get(id).subj)}</span><b>一選就對 ${ok}／${n} 題</b></li>`).join('')}</ul>
+        <p class="banner">${ICON.bulb}<span>${res.first ? `今天的修練完成了！明天再來，題目會換，比較弱的科目會多練一點。` : '今天已經做過了，這一場不另外加 EXP。'}</span></p>
+        <div class="lvrow">${levelHTML(totalExp(), 'big')}</div>
+        ${lv > lvBefore ? `<p class="banner lvup">${ICON.star}<span>升級了！${esc(heroName())}升到 <b>Lv.${lv}</b>！</span></p>` : ''}
+        <div class="row"><a class="btn${res.first ? ' gold big' : ''}" href="#/s/${r.daily}">${ICON.back} 回到${esc(shelf ? shelf.title : '教材')}</a>
+          ${shelf ? `<button class="btn${res.first ? '' : ' gold big'}" id="againDaily" type="button">${ICON.sword} 再練一場</button>` : ''}</div>
+      </section></div>`;
+    run = null;
+    const ag = $('#againDaily');
+    if (ag) ag.onclick = () => renderDaily(shelf);     // 網址還是 #/d/…，用連結的話不會換頁
+    window.scrollTo(0, 0);
+    if (res.first) confetti(80);
   }
 
   /* ---------- 徽章冊 ---------- */
@@ -987,6 +1132,10 @@
       if (parts[0] === 's') {
         const sh = window.SHELVES.find((x) => x.id === parts[1]);
         if (sh) return renderShelf(sh);
+      }
+      if (parts[0] === 'd' && parts[1] && BETA) {
+        const sh = window.SHELVES.find((x) => x.id === parts[1]);
+        if (sh) return renderDaily(sh, seq);
       }
       if (parts[0] === 'r' && parts[1]) {
         const book = await Loader.loadBook(parts[1]);

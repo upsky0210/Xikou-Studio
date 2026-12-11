@@ -12,7 +12,7 @@
    - 徽章：一個區域（＝一個單元）「資料裡有題目的關」全部精熟就頒發；已經拿到的徽章不會收回。
      （目前質數礦坑只有 2 關資料；之後補關卡，這裡自然就變成整區的判定，不用改程式。）
      程式裡的變數還叫 island／badges，是 P1 留下的名字，意思就是「區域」和「徽章」。
-   - 等級（2026-11-22）：全部的書 EXP 加起來算一個等級，跟著角色走。從 Lv.1 開始，
+   - 等級（2026-11-22）：全部的書 EXP 加起來（2026-12-11 起再加上每日修練場的 EXP，見 totalExp）算一個等級，跟著角色走。從 Lv.1 開始，
      升到 Lv.2 要 50 EXP，之後每一級多要 20（50、70、90…），累計是 50、120、210、320、450…。
      等級只是顯示，不影響答題規則；EXP 沒有扣，所以等級不會掉。
    - 錯題複習（2026-11-23）：第一次答錯、後來答對的題目，隔天可以複習；一選就對，再過 3 天複習第二次，
@@ -21,6 +21,9 @@
      改規則以前就學會的題目（照當時的規則練對 2 次）仍然算學會，不會跑回複習清單，見 REVIEW_OLD。
      複習不加 EXP、不改 first，所以不影響精熟和徽章。每題的紀錄在存檔的 q[i].fix＝{ n：練對幾次, at：上次的時間 }；
      加這條規則以前的錯題沒有 fix，直接算可以複習。
+   - 每日修練場（2026-12-11，網址加 ?beta=1 才看得到，規則在檔案後面「每日修練場」那一段）：
+     一款教材（一個年級的 5 本書）每天一場 20 題，只從已經過關的關出題，第一次答對比例低的科目出比較多題；
+     一天第一次做完 +20 EXP（算進等級，不算進任何一本書）；不加星光、不動 first，所以不影響精熟、徽章、錯題複習。
 
    題目位置陣列：[題幹, 正解, [干擾項×3], [提示×3], 詳解, 附件?] */
 (function () {
@@ -135,7 +138,7 @@
     if (firstTry) run.tries[run.index] = ok;
     let gained = 0;
     if (run.fix) {
-      if (firstTry && !run.practice) markFix(state, run, ok);
+      if (firstTry && !run.practice && !run.daily) markFix(state, run, ok);   // 每日修練場不記進錯題複習
     } else {
       const qState = levelState(state, run.bookId, run.level).q[run.index];
       if (qState.first === null) {
@@ -311,6 +314,130 @@
     return run.tries.map((t, i) => t !== false ? null : run.fix ? run.fix[i] : { level: run.level, i }).filter(Boolean);
   }
 
+  /* ---------- 每日修練場（2026-12-11，借鏡任務書第 1 項；老師決定：一天 20 題、做完固定給 EXP、只出過關的關） ----------
+     - 一款教材（SHELVES 的一個年級）每天一場。題數照科目的「第一次答對比例」分：最弱的科目 6 題，再來 5、4、3、2。
+       比例加了先驗：（答對＋3）÷（作答＋5），答得少的科目大約算 60%，不會一開始就被當成最弱。
+       答題數＝地圖上每題第一次作答（first 不是 null），加上修練場紀錄裡的作答。
+     - 只出「已經過關」的關，不會搶走地圖上「第一次就答對」的 EXP 和精熟。沒有過關的科目不出，題數照比例分給其他科；
+       某一科的題目不夠，多的題數給下一個還有題目的科目（弱的先）。全部加起來不到 20 題就出全部。
+     - 避開最近 3 天（DAILY_AVOID）修練場出過的題目；不夠才用練過的。
+     - 學生可以選每一科「學校教到第幾單元」（upto），只出那些單元的關；沒選＝全部（王城總複習只有選「全部」時才出）。
+     - 一天第一次做完：記一筆紀錄、+20 EXP（DAILY_EXP）。同一天再練一場，題目會換，但不另外記、不加 EXP。
+       做到一半離開不記。答錯不進錯題複習、看提示不記進原本的題目。
+     存檔：state.daily = {
+       runs: { '6a:20434': { at: 做完的時間, q: ['mn6/mn6-01/3', …] 出過的題目, r: { mn6: [作答數, 第一次答對數], … } } },
+       upto: { mn6: { z: 3, at: 設定的時間 } }        // 教到第 3 單元；z＝0 是全部
+     }
+     key 是「教材:台灣時間第幾天」。超過 DAILY_KEEP 天的紀錄只留 at（EXP 照算，題目和答對數不留，存檔才不會越來越大）。 */
+  const DAILY_Q = 20, DAILY_W = [6, 5, 4, 3, 2], DAILY_EXP = 20, DAILY_AVOID = 3, DAILY_KEEP = 14;
+  const today = () => dayOf(Date.now());
+  const dailyRuns = (state) => (state.daily && state.daily.runs) || {};
+  const qKey = (bookId, levelId, i) => bookId + '/' + levelId + '/' + i;
+  const runDay = (key) => +String(key).split(':')[1];
+  // 這款教材今天做完了沒
+  const dailyDone = (state, shelfId) => !!dailyRuns(state)[shelfId + ':' + today()];
+  // 修練場拿到的 EXP（shelfId 沒給就是全部教材）
+  const dailyExp = (state, shelfId) => Object.keys(dailyRuns(state)).filter((k) => !shelfId || k.split(':')[0] === shelfId).length * DAILY_EXP;
+  // 全部的 EXP：每本書的 EXP 加上修練場的（等級用這個）
+  const totalExp = (state) => Object.values(state.books || {}).reduce((a, b) => a + (b.exp || 0), 0) + dailyExp(state);
+  // 這一科的第一次答對比例：{ n 作答數, ok 第一次答對數, rate 加了先驗的比例 }
+  function accuracy(state, bookId) {
+    let n = 0, ok = 0;
+    const b = state.books[bookId];
+    for (const l of Object.values((b && b.levels) || {})) {
+      for (const q of l.q || []) if (q && (q.first === true || q.first === false)) { n++; if (q.first) ok++; }
+    }
+    for (const run of Object.values(dailyRuns(state))) {
+      const r = run.r && run.r[bookId];
+      if (Array.isArray(r)) { n += r[0] || 0; ok += r[1] || 0; }
+    }
+    return { n, ok, rate: (ok + 3) / (n + 5) };
+  }
+  // 學校教到第幾單元（0＝沒選，全部）
+  const dailyUpto = (state, bookId) => { const u = state.daily && state.daily.upto && state.daily.upto[bookId]; return u ? u.z || 0 : 0; };
+  function setDailyUpto(state, bookId, z) {
+    state.daily = state.daily || {};
+    state.daily.upto = state.daily.upto || {};
+    state.daily.upto[bookId] = { z: Math.max(0, z | 0), at: Date.now() };
+  }
+  // 這一科可以出的題目：已經過關的關（在「教到第幾單元」以內）的每一題
+  function dailyPool(state, book) {
+    const b = state.books[book.id], upto = dailyUpto(state, book.id), out = [];
+    for (const level of book.levels) {
+      const l = b && b.levels[level.id];
+      if (!l || !l.done || !playable(level)) continue;
+      const zi = zoneInfo(book, level.z);
+      if (upto && (zi.final || zi.no > upto)) continue;
+      level.q.forEach((_, i) => out.push({ book, level, i, key: qKey(book.id, level.id, i) }));
+    }
+    return out;
+  }
+  // 照權重分 total 題（最大餘數法；餘數一樣時給前面＝比較弱的）
+  function apportion(w, total) {
+    const sum = w.reduce((a, x) => a + x, 0);
+    if (!sum) return w.map(() => 0);
+    const exact = w.map((x) => x * total / sum), out = exact.map(Math.floor);
+    let left = total - out.reduce((a, x) => a + x, 0);
+    const order = exact.map((x, k) => [x - Math.floor(x), k]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+    for (const [, k] of order) { if (left <= 0) break; out[k]++; left--; }
+    return out;
+  }
+  /* 排今天的題目。books＝這款教材的書（資料已載入，照書架順序）。
+     回傳 { items: [{ book, level, i, key }]（已洗牌）, subjects: [{ book, n 今天幾題, pool 可以出幾題, acc }]（弱的在前） } */
+  function dailyPlan(state, books, total = DAILY_Q) {
+    const day = today(), seen = new Set();
+    for (const [k, run] of Object.entries(dailyRuns(state))) {
+      if (day - runDay(k) <= DAILY_AVOID) for (const x of run.q || []) seen.add(x);
+    }
+    const subj = books.map((book, idx) => ({ book, idx, all: dailyPool(state, book), acc: accuracy(state, book.id) }))
+      .filter((c) => c.all.length)
+      .sort((a, b) => a.acc.rate - b.acc.rate || a.idx - b.idx);
+    const w = subj.map((_, k) => DAILY_W[Math.min(k, DAILY_W.length - 1)]);
+    const quota = apportion(w, total);
+    let extra = 0;
+    subj.forEach((c, k) => { c.n = Math.min(quota[k], c.all.length); extra += quota[k] - c.n; });
+    while (extra > 0) {
+      const c = subj.find((x) => x.n < x.all.length);
+      if (!c) break;
+      c.n++; extra--;
+    }
+    const items = [];
+    for (const c of subj) {
+      const fresh = shuffle(c.all.filter((x) => !seen.has(x.key))), old = shuffle(c.all.filter((x) => seen.has(x.key)));
+      items.push(...fresh.concat(old).slice(0, c.n));
+    }
+    return { items: shuffle(items), subjects: subj.map((c) => ({ book: c.book, n: c.n, pool: c.all.length, acc: c.acc })) };
+  }
+  // 開始修練：shelfId＝哪一款教材、items＝dailyPlan 排好的題目
+  function startDaily(shelfId, items) {
+    const pick = items.map((x) => ({ book: x.book, level: x.level, i: x.i, key: x.key }));
+    const q = pick.map((x) => x.level.q[x.i]), idx = q.map((_, k) => k);
+    return {
+      bookId: pick[0].book.id, level: { id: '', name: '每日修練場', z: pick[0].level.z, q }, fix: pick, daily: shelfId, practice: false, review: true,
+      ok: idx.map(() => false), order: idx, index: 0,
+      shown: idx.map(() => 0), wrongPicks: idx.map(() => []), shownAtWrong: idx.map(() => 0), tries: idx.map(() => null),
+      lockUntil: 0, expGained: 0, hintsUsed: 0, current: null,
+    };
+  }
+  /* 做完一場：今天第一次做完才記紀錄、加 EXP。回傳 { first 是不是今天第一場, gained, bySubject: { bookId: [題數, 第一次答對] } } */
+  function finishDaily(state, run) {
+    const r = {};
+    run.fix.forEach((it, k) => {
+      const id = it.book.id;
+      r[id] = r[id] || [0, 0];
+      r[id][0]++;
+      if (run.tries[k] === true) r[id][1]++;
+    });
+    const key = run.daily + ':' + today();
+    state.daily = state.daily || {};
+    const runs = state.daily.runs = state.daily.runs || {};
+    if (runs[key]) return { first: false, gained: 0, bySubject: r };
+    runs[key] = { at: Date.now(), q: run.fix.map((it) => it.key), r };
+    for (const [k, x] of Object.entries(runs)) if (today() - runDay(k) > DAILY_KEEP && (x.q || x.r)) runs[k] = { at: x.at };
+    run.expGained = DAILY_EXP;
+    return { first: true, gained: DAILY_EXP, bySubject: r };
+  }
+
   /* 等級：total＝全部的書 EXP 加起來。回傳 { lv, into, need }：
      into＝這一級已經累積多少、need＝這一級總共要多少（升到下一級） */
   const LV_BASE = 50, LV_STEP = 20;
@@ -376,6 +503,7 @@
     EXP_PER_Q, HINTS_PER_Q, LOCK_MS, REVIEW_DAYS, REVIEW_OLD, REVIEW_MAX,
     STAR, STARTER_STEPS, RANK_STEP, stars, starTotal, growth, bookPetGrowth, starterGrowth, rankOf, starterRank, bookComplete,
     reviewCount, reviewList, startReview, missed,
+    DAILY_Q, DAILY_EXP, DAILY_AVOID, dailyDone, dailyExp, totalExp, accuracy, dailyUpto, setDailyUpto, dailyPool, dailyPlan, startDaily, finishDaily,
     shuffle, view, playable, startRun, enterQuestion, answer, needHint, position, masterNeed, revealHint, next, finish,
     zoneInfo, regularZones, islandLevels, islandComplete, syncBadges, levelSummary, recalcExp, levelOf,
   };

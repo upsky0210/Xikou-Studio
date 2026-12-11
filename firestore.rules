@@ -1,13 +1,21 @@
 rules_version = '2';
 // 溪口練功王國的資料庫規則：貼到 Firebase 控制台 → Firestore Database → 規則（Rules）→ 發布
 // progress/{uid}：每人一份進度。只有學校帳號（學生 st.skps.tp.edu.tw、老師 skps.tp.edu.tw）能用，
-// 而且只能讀寫自己那一份；不能刪除。其他資料一律不能讀寫。
+// 而且只能讀寫自己那一份；不能刪除。
+// reports/{id}（2026-12-11 加）：學生按「這題怪怪的」的回報。學校帳號只能新增（不能讀、不能改），
+// 欄位和長度固定、不存學生的名字和帳號；只有老師帳號（skps.tp.edu.tw）能讀、能刪（老師回報頁 reports.html）。
+// 其他資料一律不能讀寫。
 service cloud.firestore {
   match /databases/{database}/documents {
     function school() {
       return request.auth != null
         && request.auth.token.email_verified == true
         && request.auth.token.email.matches('.*@(st[.])?skps[.]tp[.]edu[.]tw$');
+    }
+    function teacher() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@skps[.]tp[.]edu[.]tw$');
     }
     function mine(uid) {
       return school() && request.auth.uid == uid;
@@ -25,6 +33,25 @@ service cloud.firestore {
     match /progress/{uid} {
       allow read: if mine(uid);
       allow create, update: if mine(uid) && goodDoc();
+    }
+
+    function goodReport() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['book', 'title', 'level', 'q', 'stem', 'answer', 'reason', 'mode', 'at'])
+        && d.keys().hasAll(['book', 'title', 'level', 'q', 'stem', 'answer', 'reason', 'mode', 'at'])
+        && d.book is string && d.book.size() <= 12
+        && d.title is string && d.title.size() <= 20
+        && d.level is string && d.level.size() <= 30
+        && d.q is int && d.q >= 0 && d.q < 100
+        && d.stem is string && d.stem.size() <= 1000
+        && d.answer is string && d.answer.size() <= 500
+        && d.reason in ['answer', 'two', 'unclear', 'display', 'scope']
+        && d.mode in ['play', 'review', 'fix', 'daily']
+        && d.at == request.time;
+    }
+    match /reports/{id} {
+      allow create: if school() && goodReport();
+      allow read, delete: if teacher();
     }
   }
 }

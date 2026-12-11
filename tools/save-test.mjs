@@ -18,7 +18,7 @@ const clock = { t: 1_800_000_000_000 };
 function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store = {}, failGet = false, noBoot = false } = {}) {
   const ls = { ...store };
   const writes = [];
-  const net = { reads: 0, fail: failGet, noBoot, deny: false };   // deny＝被資料庫規則拒絕（permission-denied）   // noBoot＝連 Firebase 的程式都載不到（開站時完全沒網路）
+  const net = { reads: 0, fail: failGet, noBoot, deny: false, sent: [] };   // deny＝被資料庫規則拒絕（permission-denied）   // noBoot＝連 Firebase 的程式都載不到（開站時完全沒網路）
   const handlers = {}, winHandlers = {};
   const snapOf = () => { const d = cloud.doc; return { exists: () => !!d, data: () => d }; };
   let current = email ? { uid: 'u1', email, displayName: '小明' } : null;
@@ -47,6 +47,8 @@ function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store =
         return out;
       },
       serverTimestamp: () => 'TS',
+      collection: (_, c) => c,
+      addDoc: async (c, d) => { if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); net.sent.push({ c, d }); return { id: 'r' + net.sent.length }; },
     },
   };
   const timers = [];
@@ -478,5 +480,47 @@ const inCloud = (t) => JSON.parse(t.cloud.doc.json);
   await t3.Save.init(); await t3.Save.load(); await tick();
   assert.equal(await t3.Save.signOut(), 'ok');
   console.log('19 ok 雲端規則擋住讀寫：登出不刪進度，修好後補存');
+}
+// 20. 每日修練場（daily）：兩台裝置各做不同天的都留著；同一天同一款教材取先做完的；「教到第幾單元」取新設定的；和順序無關
+{
+  const mk = (daily) => st({ mn6: { 'mn6-01': level(5) } }, daily ? { daily } : {});
+  const got = async (a, b) => {
+    const t = setup({ cloud: { doc: { email: 'kid@st.skps.tp.edu.tw', name: '小明', json: JSON.stringify(a), at: 1, updatedAt: 'TS' } },
+      store: { 'xk-user': JSON.stringify({ uid: 'u1', email: 'kid@st.skps.tp.edu.tw', name: '小明' }), 'xk-cloud-u1': JSON.stringify({ at: 2, s: b }) } });
+    await t.Save.init();
+    const s = await t.Save.load();
+    await tick();
+    return plain(s).daily;
+  };
+  const A = { runs: { '6a:100': { at: 5000, q: ['mn6/mn6-01/0'], r: { mn6: [1, 1] } }, '6a:101': { at: 9000, q: [], r: {} } }, upto: { mn6: { z: 2, at: 100 } } };
+  const B = { runs: { '6a:101': { at: 8000, q: ['x'], r: { mn6: [1, 0] } }, '5a:101': { at: 8500 } }, upto: { mn6: { z: 3, at: 200 }, ck6: { z: 1, at: 50 } } };
+  const want = { runs: { '6a:100': A.runs['6a:100'], '6a:101': B.runs['6a:101'], '5a:101': { at: 8500 } }, upto: { mn6: { z: 3, at: 200 }, ck6: { z: 1, at: 50 } } };
+  assert.deepEqual(await got(mk(A), mk(B)), want);
+  assert.deepEqual(await got(mk(B), mk(A)), want);
+  assert.deepEqual(await got(mk(null), mk(A)), A);
+  assert.deepEqual(await got(mk(A), mk(null)), A);
+  assert.equal(await got(mk(null), mk(null)), undefined);                 // 兩邊都沒有：不會多出 daily 這一欄
+  // 同一筆、時間一樣，一邊已經精簡（只留 at）：取精簡的那一邊，兩個順序結果一樣
+  const C = { runs: { '6a:1': { at: 7 } } }, D = { runs: { '6a:1': { at: 7, q: ['a'], r: {} } } };
+  assert.deepEqual(await got(mk(C), mk(D)), C);
+  assert.deepEqual(await got(mk(D), mk(C)), C);
+  console.log('20 ok 每日修練場的紀錄會合併');
+}
+// 21. 題目回報：登入學校帳號才送得出去，送到 reports、加上伺服器時間；沒登入丟出 no-user；被規則擋下就丟出錯誤
+{
+  const t = setup();
+  await t.Save.init();
+  await t.Save.load();
+  const r = { book: 'mn6', title: '數學六上', level: 'mn6-01', q: 2, stem: '題目', answer: '答案', reason: 'answer', mode: 'play' };
+  assert.equal(await t.Save.report(r), true);
+  assert.deepEqual(plain(t.net.sent), [{ c: 'reports', d: { ...r, at: 'TS' } }]);
+  t.net.deny = true;
+  await assert.rejects(t.Save.report(r), (e) => e.code === 'permission-denied');
+  const g = setup({ email: null });
+  g.Save.useGuest();
+  await g.Save.init();
+  await assert.rejects(g.Save.report(r), (e) => e.code === 'no-user');
+  assert.equal(g.net.sent.length, 0);
+  console.log('21 ok 題目回報：登入才送、送到 reports');
 }
 console.log('存檔測試全部通過');

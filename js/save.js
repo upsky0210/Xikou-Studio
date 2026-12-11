@@ -38,6 +38,10 @@
            }
          }
        }
+     },
+     daily: {                                      // 每日修練場（2026-12-11，規則和欄位說明見 engine.js「每日修練場」）
+       runs: { "6a:20434": { at, q: [...], r: { mn6: [6, 4] } } },   // 一天一款教材一筆
+       upto: { mn6: { z: 3, at } }                 // 學校教到第幾單元
      }
    }
    雲端文件：{ email, name, json: 上面的進度（JSON 字串）, at: 這台裝置存檔的時間（毫秒）, updatedAt: 伺服器時間 } */
@@ -81,6 +85,9 @@
   const clone = (x) => JSON.parse(JSON.stringify(x));
   const keys = (a, b) => [...new Set([...Object.keys(a || {}), ...Object.keys(b || {})])];
   const early = (a, b) => (a && b ? Math.min(a, b) : a || b || 0);
+  // 內容一樣嗎（不管欄位順序）
+  const canon = (x) => JSON.stringify(x, (_, v) => (v && typeof v === 'object' && !Array.isArray(v)
+    ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v));
   const mergeFix = (x, y) => (!x ? y : !y ? x : x.at !== y.at ? (x.at > y.at ? x : y) : x.n <= y.n ? x : y);
   function mergeQ(x, y) {
     if (!x || !y) return clone(x || y);
@@ -110,6 +117,20 @@
     out.exp = n * EXP_PER_Q;
     return out;
   }
+  /* 每日修練場：同一天同一款教材兩邊都做完，算一筆（取先做完的那一筆；時間一樣取內容比較短的＝已經精簡過的）；
+     「教到第幾單元」取設定時間新的。兩邊都沒有就不加這一欄。 */
+  const smaller = (x, y) => { const a = canon(x), b = canon(y); return a.length !== b.length ? (a.length < b.length ? x : y) : a <= b ? x : y; };
+  const pickRun = (x, y) => (!x || !y ? x || y : x.at !== y.at ? (x.at < y.at ? x : y) : smaller(x, y));
+  const pickUpto = (x, y) => (!x || !y ? x || y : x.at !== y.at ? (x.at > y.at ? x : y) : smaller(x, y));
+  function mergeDaily(x, y) {
+    if (!x || !y) return x || y ? clone(x || y) : undefined;
+    const out = {}, runs = {}, upto = {};
+    for (const k of keys(x.runs, y.runs)) runs[k] = clone(pickRun((x.runs || {})[k], (y.runs || {})[k]));
+    for (const k of keys(x.upto, y.upto)) upto[k] = clone(pickUpto((x.upto || {})[k], (y.upto || {})[k]));
+    if (Object.keys(runs).length) out.runs = runs;
+    if (Object.keys(upto).length) out.upto = upto;
+    return out;
+  }
   function mergeBooks(a, b) {
     const out = {};
     for (const id of keys(a, b)) out[id] = mergeBook(a[id], b[id]);
@@ -118,11 +139,11 @@
   function merge(a, b) {
     const ra = a.reset || 0, rb = b.reset || 0;
     if (ra !== rb) return clone(ra > rb ? a : b);
-    return { ...b, ...a, books: mergeBooks(a.books, b.books) };
+    const out = { ...b, ...a, books: mergeBooks(a.books, b.books) };
+    const d = mergeDaily(a.daily, b.daily);
+    if (d) out.daily = d; else delete out.daily;
+    return out;
   }
-  // 內容一樣嗎（不管欄位順序）
-  const canon = (x) => JSON.stringify(x, (_, v) => (v && typeof v === 'object' && !Array.isArray(v)
-    ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v));
   const same = (a, b) => canon(a) === canon(b);
 
   let fb = null, booting = null;
@@ -306,6 +327,8 @@
       }
       const mine0 = memory || empty();
       const s = { ...mine0, books: mergeBooks(mine0.books, g.books) };
+      const d = mergeDaily(mine0.daily, g.daily);
+      if (d) s.daily = d;
       ls.del(KEY); ls.del(NOT_MINE);
       await this.save(s, { now: true });
       return s;
@@ -376,6 +399,27 @@
       dirty = true;
       if (opt.now) push();
       else if (!timer) timer = setTimeout(push, WAIT);
+    },
+
+    /* ---------- 題目回報（2026-12-11，借鏡任務書第 7 項；網址加 ?beta=1 才有按鈕） ----------
+       學生在詳解下面按「這題怪怪的」、選一個原因 → 存到 Firestore 的 reports（不存學生的名字和帳號）。
+       只有登入學校帳號才能送（訪客模式的 iPad 登出就清空，存在這台老師也看不到）。規則見 firestore.rules。
+       r＝{ book, title, level, q, stem, answer, reason, mode }。成功回傳 true；沒登入、沒網路、被規則拒絕就丟出錯誤。 */
+    async report(r) {
+      if (user && user.offline) await reconnect();
+      if (!user || !fb || user.offline) { const e = new Error('沒有登入'); e.code = 'no-user'; throw e; }
+      await timeout(fb.F.addDoc(fb.F.collection(fb.db, 'reports'), { ...r, at: fb.F.serverTimestamp() }), 10000);
+      return true;
+    },
+    /* 老師回報頁（reports.html）用：讀全部的回報（新的在前，最多 500 筆）、刪掉處理好的。只有老師帳號（skps.tp.edu.tw）讀得到。 */
+    async reports() {
+      await boot();
+      const F = fb.F, snap = await timeout(F.getDocs(F.query(F.collection(fb.db, 'reports'), F.orderBy('at', 'desc'), F.limit(500))), 15000);
+      return snap.docs.map((d) => { const x = d.data(); return { ...x, id: d.id, at: x.at && x.at.toMillis ? x.at.toMillis() : 0 }; });
+    },
+    async dropReports(ids) {
+      await boot();
+      await Promise.all(ids.map((id) => fb.F.deleteDoc(fb.F.doc(fb.db, 'reports', id))));
     },
 
     /* 清除進度。登入時要記下清除的時間（reset），不然合併時會被雲端或別台裝置的舊進度補回來。 */

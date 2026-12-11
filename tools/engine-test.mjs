@@ -297,4 +297,93 @@ assert.equal(E.masterNeed(7), 5);
   assert.equal(E.starTotal(s), E.stars(s, book).max);                    // 全部精熟＝滿分
   console.log('11 ok  星光：答對、學會、精熟、徽章；不能重刷；寵物門檻；成年後升星；整本精熟');
 }
+{
+  // 12. 每日修練場：弱的科目題數多（6、5、4、3、2）；只出過關的關；同一天再練不重複、不再加 EXP；不動 first、錯題複習
+  const DAY = 86400000;
+  const zones = ['一區', '二區', '三區', { name: '王城', final: true }];
+  const mk = (id) => ({ id, subj: id, zones, levels: [mkLevel(id + 'L1', 0), mkLevel(id + 'L2', 1), mkLevel(id + 'L3', 2), mkLevel(id + 'L4', 3)] });
+  const books = ['b1', 'b2', 'b3', 'b4', 'b5'].map(mk);
+  // 每本書 4 關都過關；okN＝28 題裡第一次就答對幾題（b1 最強、b5 最弱）
+  const mkState = (okN) => {
+    const st = fresh();
+    books.forEach((b, k) => {
+      let left = okN[k];
+      const levels = {};
+      for (const l of b.levels) levels[l.id] = { done: true, doneAt: 1, q: l.q.map(() => { const f = left-- > 0; return { first: f, ok: true, hints: 0 }; }) };
+      st.books[b.id] = { exp: okN[k] * 10, badges: {}, levels };
+    });
+    return st;
+  };
+  const s = mkState([28, 24, 20, 14, 7]);
+  const count = (items) => items.reduce((m, x) => ((m[x.book.id] = (m[x.book.id] || 0) + 1), m), {});
+  const p1 = E.dailyPlan(s, books);
+  assert.equal(p1.items.length, 20);
+  assert.deepEqual(p1.subjects.map((x) => x.book.id + ':' + x.n), ['b5:6', 'b4:5', 'b3:4', 'b2:3', 'b1:2']);
+  assert.deepEqual({ ...count(p1.items) }, { b5: 6, b4: 5, b3: 4, b2: 3, b1: 2 });
+  assert.equal(new Set(p1.items.map((x) => x.key)).size, 20);
+  assert.equal(E.accuracy(fresh(), 'b1').rate, 0.6);                    // 沒作答的科目約算 60%
+  // 做一場：第 1 題先答錯一次；不改 first、不進錯題複習、每本書的 EXP 不變；做完 +20
+  const before = JSON.stringify(s.books), exp0 = E.totalExp(s);
+  const runDaily = (items, wrongFirst) => {
+    const run = E.startDaily('6a', items);
+    E.enterQuestion(run);
+    for (let k = 0; ; k++) {
+      if (k === 0 && wrongFirst) { assert.equal(E.answer(s, run, '錯1').ok, false); wait(); }
+      assert.equal(E.answer(s, run, '對').gained, 0);
+      if (!E.next(run)) break;
+      E.enterQuestion(run);
+    }
+    return E.finishDaily(s, run);
+  };
+  assert.equal(E.dailyDone(s, '6a'), false);
+  const r1 = runDaily(p1.items, true);
+  assert.equal(r1.first, true);
+  assert.equal(r1.gained, E.DAILY_EXP);
+  assert.equal(E.dailyDone(s, '6a'), true);
+  assert.equal(E.dailyDone(s, '5a'), false);
+  assert.equal(E.totalExp(s), exp0 + 20);
+  assert.equal(E.dailyExp(s, '6a'), 20);
+  assert.equal(JSON.stringify(s.books), before);                         // first、ok、hints、fix 都沒動
+  const firstBook = p1.items[0].book.id;
+  assert.deepEqual([...r1.bySubject[firstBook]], [count(p1.items)[firstBook], count(p1.items)[firstBook] - 1]);
+  assert.equal(E.accuracy(s, 'b5').n, 28 + 6);                           // 修練場的作答也算進比例
+  // 同一天再練：題目和第一場不重複；做完不加 EXP、不多記一筆
+  const p2 = E.dailyPlan(s, books);
+  const seen1 = new Set(p1.items.map((x) => x.key));
+  assert.equal(p2.items.filter((x) => seen1.has(x.key)).length, 0);
+  const r2 = runDaily(p2.items, false);
+  assert.equal(r2.first, false);
+  assert.equal(r2.gained, 0);
+  assert.equal(E.totalExp(s), exp0 + 20);
+  assert.equal(Object.keys(s.daily.runs).length, 1);
+  // 沒過關的關不出；整本沒過關的科目不出，題數分給別科（7、6、4、3）
+  s.books.b1.levels.b1L2.done = false;
+  assert.ok(E.dailyPool(s, books[0]).every((x) => x.level.id !== 'b1L2'));
+  for (const l of Object.values(s.books.b1.levels)) l.done = false;
+  const p3 = E.dailyPlan(s, books);
+  assert.equal(p3.items.length, 20);
+  assert.equal(p3.subjects.length, 4);
+  assert.deepEqual(p3.subjects.map((x) => x.n), [7, 6, 4, 3]);
+  // 學校教到第 1 單元：只出第 1 單元的關，王城不出；選「全部」才出王城
+  E.setDailyUpto(s, 'b5', 1);
+  assert.equal(E.dailyUpto(s, 'b5'), 1);
+  assert.ok(E.dailyPool(s, books[4]).every((x) => x.level.id === 'b5L1'));
+  E.setDailyUpto(s, 'b5', 0);
+  assert.ok(E.dailyPool(s, books[4]).some((x) => x.level.id === 'b5L4'));
+  // 題目不夠 20 題：全部出；一題都沒有：空的
+  const small = mkState([0, 0, 0, 0, 0]);
+  for (const b of Object.values(small.books)) for (const [id, l] of Object.entries(b.levels)) if (id !== 'b3L1') l.done = false;
+  assert.equal(E.dailyPlan(small, books).items.length, 7);
+  assert.equal(E.dailyPlan(fresh(), books).items.length, 0);
+  // 3 天前練過的題目又可以出；15 天前的紀錄只留時間，EXP 照算
+  clock.t += 4 * DAY;
+  const p4 = E.dailyPlan(s, books);
+  assert.equal(p4.items.length, 20);
+  clock.t += 11 * DAY;
+  runDaily(E.dailyPlan(s, books).items, false);
+  const old = Object.entries(s.daily.runs).sort((a, b) => a[1].at - b[1].at)[0][1];
+  assert.deepEqual(Object.keys(old), ['at']);
+  assert.equal(E.dailyExp(s), 40);
+  console.log('12 ok  每日修練場：弱科多出題、只出過關的、不重複、一天一次 EXP、不動作答紀錄');
+}
 console.log('規則測試全部通過');
