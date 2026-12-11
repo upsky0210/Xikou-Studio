@@ -186,11 +186,11 @@ assert.equal(E.masterNeed(7), 5);
   assert.deepEqual(L(1430), [11, 30, 250]);
   console.log('9 ok  等級：50、120、210、320… 升級');
 }
-// 10. 錯題複習：隔天 → 再過 3 天 → 學會；答錯重來；不動 EXP、first、精熟
+// 10. 錯題複習：隔天 → 再過 3 天 → 再過 7 天 → 學會；答錯重來；不動 EXP、first、精熟；改規則前學會的仍算學會
 {
   const DAY = 86400000, L1 = book.levels[0], L2 = book.levels[1];
   clock.t = Math.floor(clock.t / DAY) * DAY + 2 * 3600000;               // 台灣時間上午 10 點
-  assert.deepEqual([...E.REVIEW_DAYS], [1, 3]);
+  assert.deepEqual([...E.REVIEW_DAYS], [1, 3, 7]);
   const s = fresh();
   play(s, L1, [1, 0, 2, 0, 0, 0, 0]);                                    // 第 1、3 題第一次答錯
   play(s, L2, [0, 0, 0, 0, 0, 0, 1]);
@@ -233,10 +233,17 @@ assert.equal(E.masterNeed(7), 5);
   assert.equal(ids(list().due), 'L1-2');
   clock.t += 2 * DAY;
   assert.equal(E.reviewCount(s, 'tt'), 3);
-  const r2 = go(list().due, {});
-  assert.equal([...r2.fix].filter((x) => x.learnedNow).length, 2);
+  const r2 = go(list().due, {});                                         // 第 4 天：L1-0、L2-6 第二次，L1-2 第一次
+  assert.equal([...r2.fix].filter((x) => x.learnedNow).length, 0);
+  assert.equal(list().learned.length, 0);
+  assert.equal(list().later.find((x) => x.i === 0).wait, 7);
+  assert.equal(list().later.find((x) => x.i === 2).wait, 3);
+  clock.t += 7 * DAY;
+  assert.equal(E.reviewCount(s, 'tt'), 3);
+  const r3 = go(list().due, {});                                         // 第 11 天：L1-0、L2-6 第三次＝學會
+  assert.equal([...r3.fix].filter((x) => x.learnedNow).length, 2);
   assert.equal(ids(list().learned), 'L1-0,L2-6');
-  assert.equal(list().later[0].n, 1);
+  assert.equal(list().later[0].n, 2);
   assert.equal(s.books.tt.exp, exp);
   assert.equal(rec(), before);
   assert.ok(!('' in s.books.tt.levels));                                 // 複習不會在存檔裡多出一關
@@ -245,7 +252,16 @@ assert.equal(E.masterNeed(7), 5);
   s.books.tt.levels.L2.q[0].ok = false;
   assert.equal(E.reviewCount(s, 'tt'), 6);
   assert.equal(E.startReview('tt', list().due).level.q.length, E.REVIEW_MAX);
-  console.log('10 ok  錯題複習：隔天、再過 3 天、學會；不動 EXP 和精熟');
+  // 改規則以前（REVIEW_OLD.before 之前）練對 2 次的：當時已經學會，仍算學會，星光也照算；之後才練對 2 次的還要第三次
+  const q0 = s.books.tt.levels.L2.q[1], q1 = s.books.tt.levels.L2.q[2], stars = E.starTotal(s);
+  q0.fix = { n: E.REVIEW_OLD.need, at: E.REVIEW_OLD.before - DAY };
+  q1.fix = { n: E.REVIEW_OLD.need, at: E.REVIEW_OLD.before + 60000 };
+  assert.ok(list().learned.some((x) => x.level.id === 'L2' && x.i === 1));
+  assert.ok(list().due.some((x) => x.level.id === 'L2' && x.i === 2));
+  assert.equal(E.starTotal(s), stars + E.STAR.learned);
+  q0.fix = { n: 1, at: E.REVIEW_OLD.before - DAY };                       // 舊的只練對 1 次：照新規則繼續練
+  assert.ok(list().due.some((x) => x.level.id === 'L2' && x.i === 1));
+  console.log('10 ok  錯題複習：隔天、再過 3 天、再過 7 天、學會；不動 EXP 和精熟；改規則前學會的不倒退');
 }
 {
   // 11. 星光：第一次就答對 2、重試答對 1、學會再 1、精熟 5、徽章 20；故意先答錯不會比較多；寵物只長大不退步

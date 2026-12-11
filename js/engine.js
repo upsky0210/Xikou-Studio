@@ -15,8 +15,10 @@
    - 等級（2026-11-22）：全部的書 EXP 加起來算一個等級，跟著角色走。從 Lv.1 開始，
      升到 Lv.2 要 50 EXP，之後每一級多要 20（50、70、90…），累計是 50、120、210、320、450…。
      等級只是顯示，不影響答題規則；EXP 沒有扣，所以等級不會掉。
-   - 錯題複習（2026-11-23）：第一次答錯、後來答對的題目，隔天可以複習；一選就對，再過 3 天複習第二次；
-     兩次都一選就對＝學會了。複習時答錯，從「隔天」重新開始。天數和次數只改下面的 REVIEW_DAYS。
+   - 錯題複習（2026-11-23）：第一次答錯、後來答對的題目，隔天可以複習；一選就對，再過 3 天複習第二次，
+     再過 7 天複習第三次（2026-12-11 從「隔天、3 天」改成「隔天、3 天、7 天」）；
+     每次都一選就對＝學會了。複習時答錯，從「隔天」重新開始。天數和次數只改下面的 REVIEW_DAYS。
+     改規則以前就學會的題目（照當時的規則練對 2 次）仍然算學會，不會跑回複習清單，見 REVIEW_OLD。
      複習不加 EXP、不改 first，所以不影響精熟和徽章。每題的紀錄在存檔的 q[i].fix＝{ n：練對幾次, at：上次的時間 }；
      加這條規則以前的錯題沒有 fix，直接算可以複習。
 
@@ -26,8 +28,12 @@
   const HINTS_PER_Q = 3;
   const LOCK_MS = 2000;             // 答錯後多久不能再選
   const MASTER_OF_7 = 5;            // 7 題裡第一次就答對幾題算精熟
-  // 錯題複習的間隔（天）。[1, 3]＝答錯後隔 1 天練第一次，練對後再隔 3 天練第二次；有幾個數字就要練對幾次。
-  const REVIEW_DAYS = [1, 3];
+  // 錯題複習的間隔（天）。[1, 3, 7]＝答錯後隔 1 天練第一次，練對後再隔 3 天練第二次、再隔 7 天練第三次；
+  // 有幾個數字就要練對幾次。
+  const REVIEW_DAYS = [1, 3, 7];
+  /* 改規則以前的紀錄：在 before 之前就練對 need 次的題目，照當時的規則已經學會了，仍然算學會。
+     以後再改 REVIEW_DAYS 的次數，把這裡換成改的時間和舊的次數（更早的舊紀錄次數一定更少，不受影響）。 */
+  const REVIEW_OLD = { before: 1797001200000, need: 2 };  // 台灣時間 2026-12-11 23:00，舊規則 [1, 3]
   const REVIEW_MAX = 5;             // 一次最多複習幾題
 
   // 這一關要第一次就答對幾題才算精熟
@@ -251,11 +257,13 @@
 
   /* ---------- 錯題複習 ---------- */
   const dayOf = (ms) => Math.floor((ms + 8 * 3600000) / 86400000);      // 台灣時間的第幾天：過了半夜就算隔天
+  // 這筆複習紀錄算不算學會了（包括改規則以前就學會的）
+  const learnedFix = (f) => !!f && (f.n >= REVIEW_DAYS.length || (f.n >= REVIEW_OLD.need && f.at < REVIEW_OLD.before));
   /* 這一題的複習狀況：null＝不是錯題；否則 { n, learned, wait }，wait＝還要等幾天（0＝今天可以練） */
   function fixOf(q) {
     if (!q || q.first !== false || !q.ok) return null;
     const n = q.fix ? q.fix.n : 0;
-    if (n >= REVIEW_DAYS.length) return { n, learned: true, wait: 0 };
+    if (learnedFix(q.fix)) return { n, learned: true, wait: 0 };
     const wait = q.fix ? Math.max(0, dayOf(q.fix.at) + REVIEW_DAYS[n] - dayOf(Date.now())) : 0;
     return { n, learned: false, wait };
   }
@@ -296,7 +304,7 @@
   function markFix(state, run, ok) {
     const it = run.fix[run.index], q = levelState(state, run.bookId, it.level).q[it.i];
     q.fix = { n: ok ? (q.fix ? q.fix.n : 0) + 1 : 0, at: Date.now() };
-    it.learnedNow = q.fix.n >= REVIEW_DAYS.length;
+    it.learnedNow = learnedFix(q.fix);
   }
   // 這次答錯過的題目（給「只練剛才錯的」）
   function missed(run) {
@@ -327,7 +335,7 @@
     for (const l of Object.values(b.levels || {})) {
       for (const q of l.q || []) {
         if (q.first === true) n += STAR.first;
-        else if (q.ok) n += STAR.retry + (q.fix && q.fix.n >= REVIEW_DAYS.length ? STAR.learned : 0);
+        else if (q.ok) n += STAR.retry + (learnedFix(q.fix) ? STAR.learned : 0);
       }
       if (isMastered(l, (l.q || []).length)) n += STAR.star;
     }
@@ -365,7 +373,7 @@
   }
 
   window.Engine = {
-    EXP_PER_Q, HINTS_PER_Q, LOCK_MS, REVIEW_DAYS, REVIEW_MAX,
+    EXP_PER_Q, HINTS_PER_Q, LOCK_MS, REVIEW_DAYS, REVIEW_OLD, REVIEW_MAX,
     STAR, STARTER_STEPS, RANK_STEP, stars, starTotal, growth, bookPetGrowth, starterGrowth, rankOf, starterRank, bookComplete,
     reviewCount, reviewList, startReview, missed,
     shuffle, view, playable, startRun, enterQuestion, answer, needHint, position, masterNeed, revealHint, next, finish,

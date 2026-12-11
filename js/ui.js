@@ -769,7 +769,9 @@
   function fixNote(r, i) {
     if (r.practice) return '訂正完成，這一題之後會出現在錯題複習';
     if (!r.tries[i]) return '明天再練一次';
-    return r.fix[i].learnedNow ? '一選就對，這一題學會了！' : `一選就對！${Engine.REVIEW_DAYS[r.fix[i].n + 1]} 天後再練一次就學會了`;
+    if (r.fix[i].learnedNow) return '一選就對，這一題學會了！';
+    const D = Engine.REVIEW_DAYS, n = r.fix[i].n + 1, left = D.length - n;   // n＝現在練對幾次、left＝還要練對幾次
+    return `一選就對！${D[n]} 天後再練一次${left > 1 ? `，還要再對 ${left} 次才學會` : '就學會了'}`;
   }
   function startFix(book, items, practice) {
     run = Engine.startReview(book.id, items, practice);
