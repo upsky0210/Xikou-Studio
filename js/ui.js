@@ -6,14 +6,12 @@
      #/b/mn6/z/0        地圖上選了第 0 區（打開區域面板）
      #/p/mn6/mn6-01     這一關的說明 → 闖關
      #/r/mn6            這本書的錯題複習
-     #/d/6a             六上教材的每日修練場（網址加 ?beta=1 才有）
+     #/d/6a             六上教材的每日修練場
    3D 地圖在 js/3d/world.js（window.World）；裝置跑不動 3D 或在選單關掉時，改用平面地圖（mode-flat）。 */
 (function () {
   const $ = (sel, el = document) => el.querySelector(sel);
   const app = $('#app'), fx = $('#fx');
   const RPG = window.Rpg || null;      // RPG 試玩（網址加 ?rpg=1 才有，js/rpg.js）
-  // 試用中的新功能（2026-12-11：題目回報「這題怪怪的」、每日修練場）：網址加 ?beta=1 才看得到，老師檢閱過再打開給大家
-  const BETA = /[?&]beta=1(&|$)/.test(location.search);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   // 課本書名兩字一組、組內不斷行：放不下時斷成「六上／國語」，不會變成「六上國／語」
   const pairs = (s) => (String(s).match(/.{1,2}/gu) || []).map((p) => `<span class="nw">${esc(p)}</span>`).join('');
@@ -380,7 +378,7 @@
       <section class="title-screen shelf-page">
         <div class="shelf-head"><a class="pill" href="#/">${ICON.back}<b>換教材</b></a>
           <h1>${esc(shelf.title)}</h1><p class="tagline">選一本課本，展開你的冒險</p></div>
-        ${BETA ? dailyCard(shelf) : ''}
+        ${dailyCard(shelf)}
         <div class="shelf">${books}</div>
         <p class="title-foot">${Save.user ? `進度存在雲端（${esc(Save.user.name)}）` : '進度只存在這台裝置'}</p>
       </section>`;
@@ -406,7 +404,7 @@
         <span class="pages"></span>
         <span class="cover"><small>${last === sh ? '上次打開' : sum.length + ' 本課本'}</small><b>${pairs(sh.title)}</b>
           <img class="art" src="img/zone/${sh.art}.webp" alt="">
-          <span class="prog">${dueTag(total('due'))}${BETA ? dailyTag(sh) : ''}<em>${SUBJ.join('、')}</em><em>已過關 ${total('done')} 關 · ${total('exp') + Engine.dailyExp(state, sh.id)} EXP</em></span></span></a>`;
+          <span class="prog">${dueTag(total('due'))}${dailyTag(sh)}<em>${SUBJ.join('、')}</em><em>已過關 ${total('done')} 關 · ${total('exp') + Engine.dailyExp(state, sh.id)} EXP</em></span></span></a>`;
     }).join('');
     app.innerHTML = `
       <section class="title-screen">
@@ -683,8 +681,8 @@
     if (RPG) RPG.mark(run, state);
     const bookExp = run.daily ? Engine.totalExp(state) : state.books[book.id] ? state.books[book.id].exp : 0;
     const qkey = bk.id + '/' + level.id + '/' + qi;
-    // 題目回報（?beta=1）：看到詳解以後才有，只有登入學校帳號的人看得到
-    const flag = BETA && Save.user ? `<button class="btn flag" id="flagBtn" type="button"${reported.has(qkey) ? ' disabled' : ''}>${reported.has(qkey) ? `${ICON.check} 已回報，謝謝你` : `${ICON.flag} 這題怪怪的`}</button>` : '';
+    // 題目回報：看到詳解以後才有，只有登入學校帳號的人看得到
+    const flag = Save.user ? `<button class="btn flag" id="flagBtn" type="button"${reported.has(qkey) ? ' disabled' : ''}>${reported.has(qkey) ? `${ICON.check} 已回報，謝謝你` : `${ICON.flag} 這題怪怪的`}</button>` : '';
     app.innerHTML = `
       <div class="play" style="${accVars(t.color)}">
         <div class="qbar">
@@ -955,7 +953,7 @@
     if (res.star) confetti(res.badge !== null ? 140 : 80);      // 彩帶留給精熟
   }
 
-  /* ---------- 題目回報「這題怪怪的」（2026-12-11，?beta=1） ----------
+  /* ---------- 題目回報「這題怪怪的」（2026-12-11 做好，2026-12-12 打開給大家） ----------
      5 個原因按鈕，不能打字；送到雲端的 reports（Save.report），老師在 reports.html 看。不送學生的名字和帳號。 */
   const REASONS = [['answer', '答案好像不對'], ['two', '有兩個答案都對'], ['unclear', '題目看不懂'], ['display', '圖或字顯示不正常'], ['scope', '課本沒教過']];
   const reported = new Set();     // 這次打開網站後回報過的題目（同一題不重複送）
@@ -991,7 +989,7 @@
     $('[data-r]', modal).focus();
   }
 
-  /* ---------- 每日修練場（2026-12-11，?beta=1；規則在 engine.js「每日修練場」） ---------- */
+  /* ---------- 每日修練場（2026-12-11 做好，2026-12-12 打開給大家；規則在 engine.js「每日修練場」） ---------- */
   let dailyNow = null;            // 修練場頁面排好的題目：按「開始」就用這一份，和畫面上寫的題數一樣
   async function renderDaily(shelf, seq) {
     const books = await Promise.all(shelfBooks(shelf.id).map((b) => Loader.loadBook(b.id)));
@@ -1133,7 +1131,7 @@
         const sh = window.SHELVES.find((x) => x.id === parts[1]);
         if (sh) return renderShelf(sh);
       }
-      if (parts[0] === 'd' && parts[1] && BETA) {
+      if (parts[0] === 'd' && parts[1]) {
         const sh = window.SHELVES.find((x) => x.id === parts[1]);
         if (sh) return renderDaily(sh, seq);
       }

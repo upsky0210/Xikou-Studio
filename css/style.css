@@ -672,7 +672,7 @@ body.mode-flat .zpanel { position: fixed; }
 .credits dd { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
 .credits dd a { color: var(--royal-2); }
 
-/* ---------- 試用中（?beta=1，2026-12-11）：每日修練場、題目回報 ---------- */
+/* ---------- 每日修練場、題目回報（2026-12-11 做好，2026-12-12 打開給大家） ---------- */
 .daily-card { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; width: min(560px, calc(100% - 24px)); margin: 4px auto 0; padding: 10px 16px 10px 12px;
   border: 3px solid var(--frame); border-radius: 18px; background: linear-gradient(#fff6d6, #ffe08a); color: var(--ink); text-decoration: none; box-shadow: 0 5px 0 rgba(26, 34, 70, .3); }
 .daily-card .ico { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
