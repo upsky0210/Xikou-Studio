@@ -40,6 +40,8 @@
 | `tools/assemble.mjs` | 把原始檔的題目組裝進資料檔 |
 | `tools/review-sheet.mjs` | 產生給老師抽驗用的 Markdown 清單 |
 | `tools/render-sprites.mjs`、`tools/sprites.html` | 把 3D 地標畫成 `img/zone/*.webp`、小勇者、App 圖示（要有 Edge 或 Chrome） |
+| `tools/smoke-test.mjs` | **自動試玩**：用 Edge 無畫面模式，手機和電腦各把網站從頭點一遍（含錯題複習、修練場、每本書、斷網），截圖在 `smoke-shots/`（不上傳）；`--all` 把每一題都答一遍 |
+| `tools/guess-test.mjs` | **選項露餡檢查**：不看懂題目、只靠考試技巧能猜對幾題（挑最長、挑最像別人的、絕對詞…），結果見 `docs/選項露餡檢查-2026-12-14.md` |
 
 ## 新增一本書
 
@@ -196,6 +198,13 @@ iPad 的描述檔（Web Clip）網址填 `https://upsky0210.github.io/Xikou-Stud
 
 `sw.js` 會先上網拿最新版，所以一般改程式不用動它。
 如果改了 `sw.js` 裡 `CORE` 的檔案清單，把 `VERSION` 加一。
+
+改了畫面（`js/ui.js`、`css/`、`index.html`）或題庫，推上去以前跑一次自動試玩，最後印「自動試玩全部通過」才算好：
+
+```bash
+node tools/smoke-test.mjs          # 約 1～2 分鐘
+node tools/smoke-test.mjs --all    # 再把每一題在手機畫面答一遍，約 10 分鐘（改了很多題目時）
+```
 
 ## 授權
 

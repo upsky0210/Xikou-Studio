@@ -175,6 +175,8 @@
 
   let state = null;       // 進度（Save.load 讀進來）
   let run = null;         // 目前這次闖關
+  // 自動試玩檢查（tools/smoke-test.mjs）用：只有被程式遙控的瀏覽器（navigator.webdriver）才有，學生的瀏覽器不會有
+  if (navigator.webdriver) window.__xk = { run: () => run, state: () => state };
   let lastResult = null;
   let world = null;       // window.World（3D 地圖），沒有就是 null（平面地圖）
   let bookSeen = {};      // 這次打開網站後，看過哪本書的地圖（第一次進地圖先看全景）
@@ -1057,7 +1059,7 @@
       <div class="play"><section class="win result">
         <div class="ribbon${res.first ? ' gold' : ''}">${ICON.sword} ${res.first ? '今日修練完成！' : '再練一場完成！'}</div>
         <div class="hero-wrap">${res.first ? '<div class="rays" aria-hidden="true"></div>' : ''}<img class="hero-img" src="${heroImg()}" alt=""></div>
-        <h2>每日修練場 · ${esc(shelf ? shelf.title : '')}</h2>
+        <h2><span class="nw">每日修練場</span> · <span class="nw">${esc(shelf ? shelf.title : '')}</span></h2>
         <div class="stats three">
           <div class="hot"><small>這次獲得</small><b>+${res.gained}</b><span>EXP</span></div>
           <div><small>一選就對</small><b>${right}／${total}</b><span>題</span></div>

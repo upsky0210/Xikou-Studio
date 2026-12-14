@@ -4,3 +4,6 @@
 
 # 內部文件（拆解別人網站的報告等）：只留在自己電腦，不公開
 /private/
+
+# 自動試玩檢查的截圖（node tools/smoke-test.mjs 產生）
+/smoke-shots/

@@ -207,6 +207,7 @@ a.book:active { transform: translateY(-2px) scale(.98); }
 .btn svg.g { width: 32px; height: 32px; padding: 4px; background: #fff; border-radius: 50%; border: 2px solid var(--frame); }
 .btn:disabled { opacity: .7; cursor: default; }
 .win.login .nw { white-space: nowrap; }
+.win h2 .nw { white-space: nowrap; }      /* 標題斷行時，一個詞不要拆開（例如「六上教材」不要變成「六上教／材」） */
 .login-tip { margin: 14px 0 0; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--ink-2); }
 .login-err { margin: 12px 0 0; padding: 8px 12px; border-radius: 12px; font-size: 15px; font-weight: 700; background: #ffe9ec; color: var(--ruby-3); border: 2px solid #f6b9c1; }
 .login-guest { margin-top: 12px; background: none; border: 0; padding: 8px; font-size: 14px; font-weight: 700; color: var(--ink-3); text-decoration: underline; cursor: pointer; }
