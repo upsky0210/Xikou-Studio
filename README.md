@@ -141,7 +141,7 @@ node tools/review-sheet.mjs drafts/抽驗清單-L07-L08.md drafts/questions-L07-
 - 同一個帳號可以同時開兩台裝置（學校 iPad 沒關、回家用電腦）：存檔是「逐關逐題合併」，不是整份蓋過去。每次寫入前先讀雲端那一份、合併再寫；回到分頁時隔一分鐘以上也會重新對一次，把別台裝置的進度併進畫面。合併規則：答對過就算答對、有一邊第一次就答對就算、提示次數取多的、過關和徽章有一邊有就有。
 - 「清除進度」會記下清除時間（`reset`），別台裝置上的舊進度不會把它補回來。
 - 兩台裝置各過了同一區的不同關時，合併後打開地圖會補發那一區的徽章（`Engine.syncBadges`）。
-- 改了 `js/save.js` 要跑 `node tools/save-test.mjs`（不連網路，用假的 Firebase 跑 21 種情境）。
+- 改了 `js/save.js` 要跑 `node tools/save-test.mjs`（不連網路，用假的 Firebase 跑 22 種情境）。
 
 ## 首頁書架和錯題複習（2026-11-23）
 
@@ -155,6 +155,13 @@ node tools/review-sheet.mjs drafts/抽驗清單-L07-L08.md drafts/questions-L07-
   規則在 `js/engine.js` 的「每日修練場」那一段（`DAILY_*`、`dailyPlan`、`finishDaily`），存檔的 `daily` 欄位和合併規則在 `js/save.js`。
 - 題目回報：詳解下面的「這題怪怪的」（登入學校帳號才有），送到 Firestore 的 `reports`；老師在 `reports.html` 用教師帳號看、處理完刪掉。
 - 規格和老師要檢閱的地方：`docs/每日修練場與題目回報-檢閱清單-2026-12-11.md`。原本藏在 `?beta=1`，2026-12-12 老師說拿掉，`js/ui.js` 已經沒有 `BETA` 開關。
+
+## 老師頁（2026-12-19）
+
+- `teacher.html`：教師帳號登入，看一個班每個人過幾關、檢查作業（單元＋期限）、最多人第一次就答錯的題目。`teacher.html?demo=1` 是假資料的示範畫面，不登入。
+- 班級從 Google Classroom 建立一次，名單存 Firestore `classes/{課程編號}`；平常打開不用再授權 Classroom。進度是老師帳號唯讀 `progress`。
+- 畫面 `js/teacher.js`、統計 `js/class-stats.js`、示範資料 `js/teacher-demo.js`、雲端讀寫在 `js/save.js` 的「老師頁」那一段。改了統計要跑 `node tools/teacher-test.mjs`。
+- 要先做的設定和發布規則：`docs/老師頁設定步驟-2026-12-19.md`。
 
 ## 3D 地圖
 

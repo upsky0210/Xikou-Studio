@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>全班進度｜溪口練功王國（老師用）</title>
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link href="fonts/noto-sans-tc.css" rel="stylesheet">
+<style>
+  /* 老師看全班進度的頁面（2026-12-19），程式在 js/teacher.js。只有老師帳號（skps.tp.edu.tw）讀得到，規則見 firestore.rules。 */
+  :root { --ink: #1f2a48; --ink-2: #4f5b78; --line: #d8dcea; --blue: #2f55d4; --red: #b3362f; --green: #1b7a43; --gold: #8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Noto Sans TC', system-ui, sans-serif; color: var(--ink); background: #f4f6fb; line-height: 1.6; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 20px; background: #fff; border-bottom: 2px solid var(--line); }
+  header h1 { margin: 0; font-size: 22px; }
+  header a { color: var(--blue); font-weight: 700; }
+  header .who { margin-left: auto; font-size: 14px; color: var(--ink-2); }
+  main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 60px; }
+  button, select, input[type=date] { font: inherit; min-height: 42px; border-radius: 10px; }
+  button { font-weight: 700; padding: 7px 14px; border: 2px solid var(--blue); background: #fff; color: var(--blue); cursor: pointer; }
+  button.main, button[aria-pressed=true] { background: var(--blue); color: #fff; }
+  button.danger { border-color: var(--red); color: var(--red); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #f2b632; outline-offset: 2px; }
+  select, input[type=date] { padding: 6px 10px; border: 2px solid var(--line); background: #fff; color: var(--ink); max-width: 100%; }
+  .note, .box { padding: 14px 16px; border-radius: 14px; background: #fff; border: 2px solid var(--line); margin: 0 0 14px; }
+  .note.err { border-color: var(--red); }
+  .note.demo { background: #fff8e2; border-color: #e6c35c; }
+  .box h2, .note h2 { margin: 0 0 8px; font-size: 18px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 12px; }
+  .bar label { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+  .bar input[type=checkbox] { width: 20px; height: 20px; flex: none; }
+  .bar .push { margin-left: auto; }
+  .sub { font-size: 14px; color: var(--ink-2); margin: 0 0 8px; }
+  .wrap { overflow: auto; max-height: 76vh; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 15px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; background: #fff; }
+  thead th { position: sticky; top: 0; z-index: 2; background: #eef1fa; }
+  thead tr + tr th { top: 38px; }
+  thead th.z { border-left: 1px solid var(--line); max-width: 0; overflow: hidden; text-overflow: ellipsis; height: 38px; font-size: 13px; }
+  th.name, td.name { position: sticky; left: 0; z-index: 1; text-align: left; border-right: 2px solid var(--line); }
+  thead th.name { z-index: 3; }
+  td.name button { border: 0; padding: 0; min-height: 30px; background: none; color: var(--ink); text-decoration: underline; text-decoration-color: #9aa5c4; text-underline-offset: 4px; }
+  td.name small { color: var(--ink-2); margin-left: 6px; font-weight: 400; }
+  tr.none td { color: var(--ink-2); background: #fafbfe; }
+  tr.detail td { text-align: left; white-space: normal; background: #fafbfe; }
+  .star { color: var(--gold); background: #fff3cf; font-weight: 700; }
+  .done { color: var(--green); background: #e6f6ec; font-weight: 700; }
+  .half { color: var(--ink-2); font-size: 13px; }
+  .key { display: inline-block; min-width: 26px; padding: 0 5px; border-radius: 6px; text-align: center; }
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 18px; margin: 4px 0 8px; padding: 0; list-style: none; font-size: 14px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .people { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .people li { padding: 3px 10px; border-radius: 8px; background: #fff0ef; }
+  .people.ok li { background: #e6f6ec; }
+  .people small { color: var(--ink-2); }
+  ol.miss { margin: 0; padding-left: 26px; }
+  ol.miss li { margin: 0 0 10px; }
+  ol.miss .q { display: block; }
+  ol.miss a { color: var(--blue); }
+  .courses { margin: 0; padding: 0; list-style: none; }
+  .courses li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .courses li span { flex: 1 1 220px; }
+</style>
+</head>
+<body>
+<header><h1>全班進度（老師用）</h1><a href="reports.html">題目回報</a><span class="who" id="who"></span></header>
+<main id="app"><p class="note">載入中…</p></main>
+<script src="js/books.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/class-stats.js"></script>
+<script src="js/save.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

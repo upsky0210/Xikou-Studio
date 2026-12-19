@@ -152,6 +152,7 @@
   let dirty = false, timer = 0, pushing = null;
   let synced = 0;           // 上次和雲端對過的時間
   let onChange = null;      // 雲端有別台裝置的新進度時通知畫面
+  let googleToken = '';     // 老師頁讀 Classroom 的通行證（見 signIn）
   let problem = null;       // 雲端存檔的問題：null 沒問題、'offline' 連不上、'denied' 被資料庫規則拒絕
   let onProblem = null;
   function setProblem(e) {
@@ -335,14 +336,19 @@
 
     /* 登入只用「另開分頁／視窗」。2026-12-18 拿掉「被擋就改成整頁跳轉」：網站在 github.io、登入頁在 firebaseapp.com，
        iPad 和新版 Chrome 不讓兩邊共用暫存資料，跳轉回來一定登不進去（會看到「由於缺少初始狀態，無法處理請求」）。
-       上一次還沒完成就再呼叫一次：Firebase 會取消上一次（auth/cancelled-popup-request）、關掉卡住的那個分頁。 */
-    async signIn() {
+       上一次還沒完成就再呼叫一次：Firebase 會取消上一次（auth/cancelled-popup-request）、關掉卡住的那個分頁。
+       scopes＝另外要的 Google 權限（老師頁讀 Classroom 用），拿到的通行證放在 Save.googleToken，只留在記憶體、約一小時過期。 */
+    async signIn(scopes) {
       await boot();
       const p = new fb.A.GoogleAuthProvider();
-      p.setCustomParameters({ prompt: 'select_account' });
+      p.setCustomParameters(scopes && user ? { login_hint: user.email } : { prompt: 'select_account' });
+      for (const s of scopes || []) p.addScope(s);
       const r = await fb.A.signInWithPopup(fb.auth, p);
-      return await accept(r.user);
+      const u = await accept(r.user);
+      if (scopes) { const c = fb.A.GoogleAuthProvider.credentialFromResult(r); googleToken = (c && c.accessToken) || ''; }
+      return u;
     },
+    get googleToken() { return googleToken; },
 
     /* 登出：先把進度存上雲端，再清掉這台裝置上這個人的資料。
        沒存成功就回傳 'unsaved'（畫面問過）；force＝仍要登出，這時這台的副本留著，下次在這台用同一個帳號登入會補存。 */
@@ -352,7 +358,7 @@
       if (fb) await fb.A.signOut(fb.auth).catch(() => {});
       if (user && saved) ls.del(CACHE + user.uid);
       ls.del(LAST);
-      user = null; memory = null; dirty = false;
+      user = null; memory = null; dirty = false; googleToken = '';
       return 'ok';
     },
 
@@ -413,6 +419,43 @@
     async dropReports(ids) {
       await boot();
       await Promise.all(ids.map((id) => fb.F.deleteDoc(fb.F.doc(fb.db, 'reports', id))));
+    },
+
+    /* ---------- 老師頁（teacher.html，2026-12-19） ----------
+       只有老師帳號（skps.tp.edu.tw）讀得到，規則見 firestore.rules 的 classes 和 progress。
+       班級＝Classroom 的一門課：{ id, name, section, by 誰建立的, members: [{ email, name }], at 更新時間 } */
+    async classes() {
+      await boot();
+      const snap = await timeout(fb.F.getDocs(fb.F.collection(fb.db, 'classes')), 15000);
+      return snap.docs.map((d) => { const x = d.data(); return { id: d.id, name: x.name, section: x.section, by: x.by, members: x.members || [], at: x.updatedAt && x.updatedAt.toMillis ? x.updatedAt.toMillis() : 0 }; });
+    },
+    async saveClass(c) {
+      await boot();
+      const members = c.members.map((m) => ({ email: m.email, name: m.name }));
+      await timeout(fb.F.setDoc(fb.F.doc(fb.db, 'classes', c.id), {
+        name: c.name, section: c.section || '', by: user.email, emails: members.map((m) => m.email), members, updatedAt: fb.F.serverTimestamp(),
+      }), 15000);
+    },
+    async dropClass(id) {
+      await boot();
+      await timeout(fb.F.deleteDoc(fb.F.doc(fb.db, 'classes', id)), 15000);
+    },
+    /* 這些帳號的進度：Map（帳號小寫 → { s 進度, at 最後存檔 }），沒登入玩過的人不在裡面。Firestore 一次最多查 30 個帳號。
+       同一個帳號有兩份（帳號刪掉重建過）時用比較新的那一份。 */
+    async progressOf(emails) {
+      await boot();
+      const F = fb.F, out = new Map(), jobs = [];
+      for (let i = 0; i < emails.length; i += 30) {
+        jobs.push(timeout(F.getDocs(F.query(F.collection(fb.db, COL), F.where('email', 'in', emails.slice(i, i + 30)))), 20000));
+      }
+      for (const snap of await Promise.all(jobs)) {
+        for (const d of snap.docs) {
+          const x = d.data(), k = String(x.email || '').toLowerCase(), s = valid(json(x.json)), old = out.get(k);
+          const at = x.updatedAt && x.updatedAt.toMillis ? x.updatedAt.toMillis() : x.at || 0;
+          if (s && (!old || at > old.at)) out.set(k, { s, at });
+        }
+      }
+      return out;
     },
 
     /* 清除進度。登入時要記下清除的時間（reset），不然合併時會被雲端或別台裝置的舊進度補回來。 */

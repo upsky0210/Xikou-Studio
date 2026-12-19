@@ -18,7 +18,7 @@ const clock = { t: 1_800_000_000_000 };
 function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store = {}, failGet = false, noBoot = false } = {}) {
   const ls = { ...store };
   const writes = [];
-  const net = { reads: 0, fail: failGet, noBoot, deny: false, sent: [] };   // deny＝被資料庫規則拒絕（permission-denied）   // noBoot＝連 Firebase 的程式都載不到（開站時完全沒網路）
+  const net = { reads: 0, fail: failGet, noBoot, deny: false, sent: [], queries: [], tables: {} };   // deny＝被資料庫規則拒絕（permission-denied）   // noBoot＝連 Firebase 的程式都載不到（開站時完全沒網路）
   const handlers = {}, winHandlers = {};
   const snapOf = () => { const d = cloud.doc; return { exists: () => !!d, data: () => d }; };
   let current = email ? { uid: 'u1', email, displayName: '小明' } : null;
@@ -27,8 +27,13 @@ function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store =
     auth: {
       getAuth: () => ({ authStateReady: async () => {}, get currentUser() { return current; } }),
       signOut: async () => { current = null; },
-      GoogleAuthProvider: class { setCustomParameters() {} },
-      signInWithPopup: async () => ({ user: { uid: 'u2', email: 'x@gmail.com' } }),
+      GoogleAuthProvider: class {
+        constructor() { this.scopes = []; }
+        setCustomParameters() {}
+        addScope(s) { this.scopes.push(s); }
+        static credentialFromResult(r) { return { accessToken: r.token }; }
+      },
+      signInWithPopup: async (_, p) => { net.scopes = p.scopes; return net.popup || { user: { uid: 'u2', email: 'x@gmail.com' } }; },
     },
     fs: {
       getFirestore: () => ({}),
@@ -47,6 +52,16 @@ function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store =
       },
       serverTimestamp: () => 'TS',
       collection: (_, c) => c,
+      where: (f, op, v) => ({ f, op, v }),
+      query: (c, w) => ({ c, w }),
+      getDocs: async (x) => {
+        if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' });
+        net.queries.push(x);
+        const all = net.tables[x.c || x] || [];
+        return { docs: all.filter((d) => !x.w || x.w.v.includes(d[x.w.f])).map((d) => ({ id: d.id, data: () => d })) };
+      },
+      setDoc: async (ref, d) => { net.sent.push({ ref, d }); },
+      deleteDoc: async (ref) => { net.sent.push({ ref, del: true }); },
       addDoc: async (c, d) => { if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); net.sent.push({ c, d }); return { id: 'r' + net.sent.length }; },
     },
   };
@@ -61,7 +76,7 @@ function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store =
     clearTimeout() {},
     console: { warn() {} },
     Date: { now: () => clock.t },
-    Promise, JSON, Error, Set, Object, Math,
+    Promise, JSON, Error, Set, Map, Object, Math,
   };
   ctx.window = ctx;
   vm.createContext(ctx);
@@ -521,5 +536,43 @@ const inCloud = (t) => JSON.parse(t.cloud.doc.json);
   await assert.rejects(g.Save.report(r), (e) => e.code === 'no-user');
   assert.equal(g.net.sent.length, 0);
   console.log('21 ok 題目回報：登入才送、送到 reports');
+}
+// 22. 老師頁：另外要 Classroom 權限時拿得到通行證、登出就清掉；進度一次查 30 個帳號、同帳號取新的；班級存檔的欄位和規則一致
+{
+  const t = setup({ email: 'teacher@skps.tp.edu.tw' });
+  await t.Save.init();
+  t.net.popup = { user: { uid: 'u1', email: 'teacher@skps.tp.edu.tw', displayName: '老師' }, token: 'tok' };
+  await t.Save.signIn();
+  assert.equal(t.Save.googleToken, '');                                    // 一般登入不要 Classroom 權限
+  assert.deepEqual(plain(t.net.scopes), []);
+  await t.Save.signIn(['a', 'b']);
+  assert.deepEqual(plain(t.net.scopes), ['a', 'b']);
+  assert.equal(t.Save.googleToken, 'tok');
+  const ts = (n) => ({ toMillis: () => n }), good = JSON.stringify(st({ mn6: { 'mn6-01': level(5) } }));
+  t.net.tables.progress = [
+    { id: 'old', email: 's1@x', json: JSON.stringify(st({})), updatedAt: ts(5) }, { id: 'new', email: 's1@x', json: good, updatedAt: ts(9) },
+    { id: 'bad', email: 's2@x', json: '壞掉', updatedAt: ts(9) }, { id: 'last', email: 's35@x', json: good, updatedAt: ts(3) },
+  ];
+  const got = await t.Save.progressOf(Array.from({ length: 35 }, (_, i) => `s${i + 1}@x`));
+  assert.deepEqual(t.net.queries.map((x) => x.w.v.length), [30, 5]);
+  assert.deepEqual([...got.keys()], ['s1@x', 's35@x']);
+  assert.equal(got.get('s1@x').at, 9);
+  assert.equal(got.get('s1@x').s.books.mn6.exp, 50);
+  assert.equal((await t.Save.progressOf([])).size, 0);
+  await t.Save.saveClass({ id: 'c1', name: '六年一班', members: [{ email: 's1@x', name: '甲', extra: 1 }] });
+  assert.deepEqual(plain(t.net.sent[0]), { ref: 'classes/c1', d: { name: '六年一班', section: '', by: 'teacher@skps.tp.edu.tw', emails: ['s1@x'], members: [{ email: 's1@x', name: '甲' }], updatedAt: 'TS' } });
+  const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+  const keysInRules = /function goodClass[\s\S]*?hasOnly\(\[([^\]]+)\]/.exec(rules)[1].match(/\w+/g);
+  assert.deepEqual(Object.keys(t.net.sent[0].d).sort(), keysInRules.sort());
+  t.net.tables.classes = [{ id: 'c1', ...t.net.sent[0].d, updatedAt: ts(7) }];
+  assert.deepEqual(plain(await t.Save.classes()), [{ id: 'c1', name: '六年一班', section: '', by: 'teacher@skps.tp.edu.tw', members: [{ email: 's1@x', name: '甲' }], at: 7 }]);
+  await t.Save.dropClass('c1');
+  assert.deepEqual(plain(t.net.sent[1]), { ref: 'classes/c1', del: true });
+  t.net.deny = true;
+  await assert.rejects(t.Save.classes(), (e) => e.code === 'permission-denied');
+  t.net.deny = false;
+  await t.Save.signOut(true);
+  assert.equal(t.Save.googleToken, '');
+  console.log('22 ok 老師頁：班級名單和全班進度');
 }
 console.log('存檔測試全部通過');
