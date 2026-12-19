@@ -44,7 +44,7 @@ q('L08-Q4', '字彙：星期的拼法',
   [['Wensday', '拼字錯誤', '照念的音拼，漏掉了不發音的 d 和中間的 e'],
    ['Wedensday', '拼字錯誤', '把 d 和 n 中間多寫了一個 e'],
    ['Wednsday', '拼字錯誤', '漏掉了 n 後面的 e']],
-  ['Wednesday 有一個字母寫出來卻不發音。', '先寫 Wed，再寫 nes。', '最後接上所有星期都有的結尾。'],
+  ['這個字裡有一個字母寫出來卻不發音。', '先寫 Wed，再寫 nes。', '最後接上所有星期都有的結尾。'],
   { concept: '星期三是 Wednesday：W-e-d-n-e-s-d-a-y。中間的 d 寫出來但不發音。',
     ref: 'Unit 3 Vocabulary（課本 p.53）' });
 
@@ -206,7 +206,7 @@ q('L10-Q5', '閱讀：做筆記（Take Notes）',
     ref: 'Unit 3 Reading（課本 pp.58–59）、Reading Skills：Take Notes' });
 
 q('L10-Q6', '閱讀：課本短文',
-  '這題問的是課本，不是上面 Max 的短文。課本 Reading「A Busy Week」裡，大家星期一和星期四打掃哪裡？', null,
+  '這題問的是課本的內容。課本 Reading「A Busy Week」裡，大家星期一和星期四打掃哪裡？', null,
   '臥室（bedroom）',
   [['浴室（bathroom）', '細節讀錯', '浴室是星期二和星期五打掃的'],
    ['客廳（living room）', '細節讀錯', '客廳是星期三和星期六打掃的'],

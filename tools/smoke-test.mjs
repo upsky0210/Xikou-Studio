@@ -1,6 +1,7 @@
 // 自動試玩檢查：用 Edge（無畫面模式）把網站從頭點一遍，手機和電腦兩種畫面各跑一次
 // 用法：node tools/smoke-test.mjs              （約 1～2 分鐘）
-//       node tools/smoke-test.mjs --all        （再加：手機畫面把每一本書的每一題都答一遍，檢查題目、圖、詳解排得下，約 10 分鐘）
+//       node tools/smoke-test.mjs --all        （再加：手機畫面把每一本書的每一題都答一遍，檢查題目、圖、三段提示、詳解排得下，要跑很久）
+//       node tools/smoke-test.mjs --books mn6,ck6 --only phone （只答這幾本書的每一題，不跑主流程；可以開 3～4 個視窗分組同時跑）
 //       node tools/smoke-test.mjs --only phone （只跑手機；desktop 只跑電腦）
 //       node tools/smoke-test.mjs --selftest （故意在首頁塞進太寬的區塊、壞掉的圖、太小的按鈕，確認檢查抓得到）
 //       找不到 Edge 時用 --browser 指定瀏覽器路徑（Chrome 也可以）
@@ -19,8 +20,9 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SHOTS = path.join(ROOT, 'smoke-shots');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ''; };
+const BOOKS = arg('--books').split(',').filter(Boolean);
+const SHOTS = path.join(ROOT, 'smoke-shots', ...(BOOKS.length ? ['books-' + BOOKS.join('-') + (arg('--only') ? '-' + arg('--only') : '')] : []));   // 分組同時跑時各放各的
 const ALL = process.argv.includes('--all');
 const SELFTEST = process.argv.includes('--selftest');
 const ONLY = arg('--only');
@@ -125,11 +127,14 @@ async function click(sel, label = sel) {
     const el = document.querySelector(${JSON.stringify(sel)});
     if (!el) return null;
     el.scrollIntoView({ block: 'center', inline: 'center' });
-    // 視窗彈出來的動畫還沒停，算出來的位置會偏：等位置連續三格沒變再按（最多等 1.5 秒）
+    // 視窗彈出來的動畫、打開提示後的平滑捲動還沒停，算出來的位置會偏：等位置連續三格沒變、
+    // 而且沒有被別的東西蓋住再按（最多等 1.5 秒，一直被蓋住才算問題）
+    const clear = () => { const r = el.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && el.contains(h); };
     const at = () => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width].map(Math.round).join(); };
     for (let last = at(), same = 0, end = performance.now() + 1500; same < 3 && performance.now() < end;) {
       await new Promise((ok) => setTimeout(ok, 30));
       const now = at(); same = now === last ? same + 1 : 0; last = now;
+      if (same >= 3 && !clear()) { el.scrollIntoView({ block: 'center', inline: 'center' }); same = 0; }
     }
     const r = el.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -206,6 +211,12 @@ async function playAll({ wrongFirst = false, shots = 2, deep = false, tag = '' }
       if (shots) await shot(tag + '答錯');
       await sleep(2100);
     }
+    if (deep) {     // 三段提示都打開來看（不影響第一次就答對）
+      await js(`for (let k = 0; k < 3; k++) document.querySelector('#hint')?.click()`);
+      const n = await js(`document.querySelectorAll('.hints li').length`);
+      if (n !== 3) report('提示打不開', `第 ${q + 1} 題只有 ${n} 段`);
+      await check({ noSmall: true });
+    }
     if (!(await answer(true))) return false;
     if (deep || q < shots) await check({ noSmall: deep });
     if (q < shots) await shot(tag + '答對-第' + (q + 1) + '題');
@@ -237,6 +248,7 @@ async function tour() {
   step = '首頁';
   await waitFor(`!document.querySelector('.modal') && document.querySelectorAll('a.book.set').length === window.SHELVES.length`, '首頁的教材');
   await check(); await shot('首頁');
+  if (BOOKS.length) return;      // 只答指定的書：到首頁就好
   if (SELFTEST) {
     step = '自我測試（故意弄壞）';
     const before = problems.length;
@@ -393,23 +405,32 @@ async function tour() {
 
 // --all：每一本書的每一題都答一遍（手機畫面），答對後檢查題目、選項、詳解、圖
 async function everyQuestion() {
-  const books = await js(`Promise.all(window.BOOKS.filter((b) => b.shelf).map(async (e) => { const b = await window.Loader.loadBook(e.id); return { id: b.id, lv: b.levels.filter((l) => window.Engine.playable(l)).map((l) => l.id) }; }))`);
-  let n = 0;
+  const books = await js(`Promise.all(window.BOOKS.filter((b) => b.shelf && (!${JSON.stringify(BOOKS)}.length || ${JSON.stringify(BOOKS)}.includes(b.id))).map(async (e) => { const b = await window.Loader.loadBook(e.id); return { id: b.id, lv: b.levels.filter((l) => window.Engine.playable(l)).map((l) => l.id) }; }))`);
+  const lost = BOOKS.filter((id) => !books.some((b) => b.id === id));
+  if (lost.length) report('書架上沒有這本書', lost.join('、'));
+  let n = 0, want = 0;
   for (const b of books) {
     console.log(`  ${b.id}：${b.lv.length} 關`);
     for (const lv of b.lv) {
       step = `${b.id} ${lv}`;
       await go(`#/p/${b.id}/${encodeURIComponent(lv)}`);
       if (!(await waitFor(has('#start'), '開始闖關'))) continue;
-      await click('#start', '開始闖關');
       const before = problems.length;
+      await click('#start', '開始闖關');
+      // 同時跑好幾組時，偶爾有一下沒按到（2026-12-19 查過，重試 714 次都正常）：再按一次並印出來；第二次還是沒反應，playAll 會回報
+      if (!(await js(`new Promise((r) => { const end = performance.now() + 3000; (function f() { if (document.querySelector('.opt')) r(true); else if (performance.now() > end) r(false); else setTimeout(f, 50); })(); })`))) {
+        console.log('  （開始闖關第一下沒反應，再按一次）');
+        await click('#start', '開始闖關（第二次）');
+      }
       await playAll({ shots: 0, deep: true });
       if (problems.length > before) await shot(`${b.id}-${lv}`);
-      n += await js(`window.__xk.state().books[${JSON.stringify(b.id)}].levels[${JSON.stringify(lv)}].q.length`).catch(() => 0);
+      want += await js(`window.Loader.loadBook(${JSON.stringify(b.id)}).then((x) => x.levels.find((l) => l.id === ${JSON.stringify(lv)}).q.length)`);
+      n += await js(`window.__xk.state().books[${JSON.stringify(b.id)}].levels[${JSON.stringify(lv)}].q.filter((x) => x && x.first).length`).catch(() => 0);
       await go('#/');
     }
   }
-  console.log(`  答了 ${n} 題`);
+  console.log(`  ${books.reduce((a, b) => a + b.lv.length, 0)} 關，答對 ${n}／${want} 題`);
+  if (n !== want) report('有題目沒答到');
 }
 
 await rm(SHOTS, { recursive: true, force: true });
@@ -432,7 +453,7 @@ try {
     const tick = setInterval(() => { if (step !== last) { last = step; console.log('· ' + step); } }, 50);
     try {
       await tour();
-      if (ALL && v.mobile) { step = '每一題'; await sleep(100); await everyQuestion(); }
+      if (BOOKS.length || (ALL && v.mobile)) { step = '每一題'; await sleep(100); await everyQuestion(); }
     } catch (e) {
       report('檢查程式中斷', e.message);
     } finally {

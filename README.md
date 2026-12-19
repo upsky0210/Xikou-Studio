@@ -211,7 +211,8 @@ iPad 的描述檔（Web Clip）網址填 `https://upsky0210.github.io/Xikou-Stud
 
 ```bash
 node tools/smoke-test.mjs          # 約 1～2 分鐘
-node tools/smoke-test.mjs --all    # 再把每一題在手機畫面答一遍，約 10 分鐘（改了很多題目時）
+node tools/smoke-test.mjs --all    # 再把每一題在手機畫面答一遍，要跑很久（改了很多題目時）
+node tools/smoke-test.mjs --books en4,ns5   # 只答這幾本書的每一題，手機和電腦各一遍（可以分組同時跑，不要超過 6 組）
 ```
 
 ## 授權

@@ -44,7 +44,7 @@ q('L11-Q4', '字彙：科目的拼法',
   [['sience', '拼字錯誤', '照念的音拼，漏掉了 s 後面不發音的 c'],
    ['scence', '拼字錯誤', '漏掉了中間的 i'],
    ['sciense', '拼字錯誤', '把結尾的 ce 寫成 se']],
-  ['science 開頭的 s 後面有一個不發音的字母。', '先寫 sci，再寫 en。', '結尾和 nice 的結尾一樣，是 ce。'],
+  ['這個字開頭的 s 後面有一個不發音的字母。', '先寫 sci，再寫 en。', '結尾和 nice 的結尾一樣，是 ce。'],
   { concept: '自然科學是 science：s-c-i-e-n-c-e。開頭 sc 念 s 的音，結尾是 ce。',
     ref: 'Unit 4 Vocabulary（課本 p.67）' });
 
