@@ -6,6 +6,9 @@ rules_version = '2';
 // 只有老師帳號能讀寫；學生還讀不到（「我們班」做好時再開給同班同學）。
 // reports/{id}（2026-12-11 加）：學生按「這題怪怪的」的回報。學校帳號只能新增（不能讀、不能改），
 // 欄位和長度固定、不存學生的名字和帳號；只有老師帳號（skps.tp.edu.tw）能讀、能刪（老師回報頁 reports.html）。
+// staff/{帳號}（2026-12-19 加）：學校管理員名單，只能在 Firebase 控制台新增或刪除，網站上誰都不能改，本人只讀得到自己那一筆。
+// 名單裡的學校帳號比照老師（學生網域的管理員帳號用）；欄位 all＝true 的人，老師頁會列出整個網域的 Classroom 課程。
+// 帳號不要寫在這個檔案裡：repo 是公開的。
 // 其他資料一律不能讀寫。
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -15,9 +18,9 @@ service cloud.firestore {
         && request.auth.token.email.matches('.*@(st[.])?skps[.]tp[.]edu[.]tw$');
     }
     function teacher() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email.matches('.*@skps[.]tp[.]edu[.]tw$');
+      return school()
+        && (request.auth.token.email.matches('.*@skps[.]tp[.]edu[.]tw$')
+          || exists(/databases/$(database)/documents/staff/$(request.auth.token.email)));
     }
     function mine(uid) {
       return school() && request.auth.uid == uid;
@@ -32,6 +35,10 @@ service cloud.firestore {
         && d.updatedAt == request.time;
     }
 
+    match /staff/{email} {
+      allow get: if school() && request.auth.token.email == email;
+    }
+
     match /progress/{uid} {
       allow read: if mine(uid) || teacher();
       allow create, update: if mine(uid) && goodDoc();
@@ -43,7 +50,7 @@ service cloud.firestore {
         && d.keys().hasAll(['name', 'section', 'by', 'emails', 'members', 'updatedAt'])
         && d.name is string && d.name.size() <= 200
         && d.section is string && d.section.size() <= 200
-        && d.by == request.auth.token.email
+        && (d.by == request.auth.token.email || (resource != null && d.by == resource.data.by))
         && d.emails is list && d.emails.size() >= 1 && d.emails.size() <= 300
         && d.members is list && d.members.size() == d.emails.size()
         && d.updatedAt == request.time;

@@ -61,6 +61,7 @@
     appId: '1:430569869846:web:ecf439776627ed921fdb37',
   };
   const ALLOW = /@(st\.)?skps\.tp\.edu\.tw$/i;   // 學生 st.skps.tp.edu.tw、老師 skps.tp.edu.tw
+  const TEACHER = /@skps\.tp\.edu\.tw$/i;
   const COL = 'progress';
   const WAIT = 15000;
 
@@ -422,18 +423,33 @@
     },
 
     /* ---------- 老師頁（teacher.html，2026-12-19） ----------
-       只有老師帳號（skps.tp.edu.tw）讀得到，規則見 firestore.rules 的 classes 和 progress。
+       只有老師帳號（skps.tp.edu.tw，加上 staff 名單裡的管理員）讀得到，規則見 firestore.rules 的 classes 和 progress。
        班級＝Classroom 的一門課：{ id, name, section, by 誰建立的, members: [{ email, name }], at 更新時間 } */
+    /* 這個帳號的身分：{ teacher 能不能看老師頁, all 能不能列出整個網域的課程 }。
+       教師網域的帳號都是老師；另外看資料庫的 staff 名單（學校管理員，只能在 Firebase 控制台加，見 firestore.rules）。 */
+    async role() {
+      if (!user) return { teacher: false, all: false };
+      const teacher = TEACHER.test(user.email);
+      try {
+        await boot();
+        const snap = await timeout(fb.F.getDoc(fb.F.doc(fb.db, 'staff', user.email)), 10000);
+        return snap.exists() ? { teacher: true, all: snap.data().all === true } : { teacher, all: false };
+      } catch (e) {
+        if (teacher || e.code === 'permission-denied') return { teacher, all: false };
+        throw e;                                       // 連不上網路，不能說人家不是老師
+      }
+    },
     async classes() {
       await boot();
       const snap = await timeout(fb.F.getDocs(fb.F.collection(fb.db, 'classes')), 15000);
       return snap.docs.map((d) => { const x = d.data(); return { id: d.id, name: x.name, section: x.section, by: x.by, members: x.members || [], at: x.updatedAt && x.updatedAt.toMillis ? x.updatedAt.toMillis() : 0 }; });
     },
+    // c.by＝原本建立的老師：別人（例如管理員）幫忙更新名單時，班級還是算原本那位老師的
     async saveClass(c) {
       await boot();
       const members = c.members.map((m) => ({ email: m.email, name: m.name }));
       await timeout(fb.F.setDoc(fb.F.doc(fb.db, 'classes', c.id), {
-        name: c.name, section: c.section || '', by: user.email, emails: members.map((m) => m.email), members, updatedAt: fb.F.serverTimestamp(),
+        name: c.name, section: c.section || '', by: c.by || user.email, emails: members.map((m) => m.email), members, updatedAt: fb.F.serverTimestamp(),
       }), 15000);
     },
     async dropClass(id) {

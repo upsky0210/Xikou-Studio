@@ -38,7 +38,9 @@ function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store =
     fs: {
       getFirestore: () => ({}),
       doc: (_, c, id) => c + '/' + id,
-      getDoc: async () => { if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); if (net.fail) throw new Error('offline'); net.reads++; return snapOf(); },
+      getDoc: async (ref) => { if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); if (net.fail) throw new Error('offline');
+        if (String(ref).startsWith('staff/')) { const d = (net.tables.staff || {})[ref.slice(6)]; return { exists: () => !!d, data: () => d }; }
+        net.reads++; return snapOf(); },
       runTransaction: async (_, fn) => {
         if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' });
         if (net.fail) throw new Error('offline');
@@ -574,5 +576,29 @@ const inCloud = (t) => JSON.parse(t.cloud.doc.json);
   await t.Save.signOut(true);
   assert.equal(t.Save.googleToken, '');
   console.log('22 ok 老師頁：班級名單和全班進度');
+}
+// 23. 身分：教師網域＝老師；學生帳號只有在 staff 名單裡才比照老師；連不上網路不能當成「不是老師」；管理員更新名單不搶走班級
+{
+  const role = async (email, staff, net = {}) => {
+    const t = setup({ email });
+    await t.Save.init();
+    if (staff) t.net.tables.staff = { [email]: staff };
+    Object.assign(t.net, net);
+    return t.Save.role().then(plain);
+  };
+  const T = 'teacher@skps.tp.edu.tw', S = 'admin@st.skps.tp.edu.tw';
+  assert.deepEqual(await role(T), { teacher: true, all: false });
+  assert.deepEqual(await role(T, { all: true }), { teacher: true, all: true });
+  assert.deepEqual(await role(S), { teacher: false, all: false });
+  assert.deepEqual(await role(S, { all: true }), { teacher: true, all: true });
+  assert.deepEqual(await role(S, { all: 'yes' }), { teacher: true, all: false });
+  assert.deepEqual(await role(S, null, { deny: true }), { teacher: false, all: false });
+  assert.deepEqual(await role(T, null, { fail: true }), { teacher: true, all: false });
+  await assert.rejects(role(S, { all: true }, { fail: true }), /offline/);
+  const t = setup({ email: T });
+  await t.Save.init();
+  await t.Save.saveClass({ id: 'c1', name: '班', by: 'other@skps.tp.edu.tw', members: [{ email: 's1@x', name: '甲' }] });
+  assert.equal(t.net.sent[0].d.by, 'other@skps.tp.edu.tw');
+  console.log('23 ok 身分：老師、管理員名單');
 }
 console.log('存檔測試全部通過');

@@ -1,5 +1,5 @@
 /* 老師頁（teacher.html，2026-12-19）：看一個班在練功王國的進度。
-   - 用教師帳號（@skps.tp.edu.tw）登入。班級從 Google Classroom 建立一次（「建立班級」），名單存在 Firestore 的 classes，
+   - 用教師帳號（@skps.tp.edu.tw）或 staff 名單裡的管理員帳號登入（Save.role）；管理員（all）可以選整個網域的課程。班級從 Google Classroom 建立一次（「建立班級」），名單存在 Firestore 的 classes，
      之後打開就直接看，不用每次都授權 Classroom；有轉學生再按「更新名單」。
    - 進度讀 Firestore 的 progress（老師帳號只能讀、不能改）。統計都在 js/class-stats.js，規則問 js/engine.js。
    - 網址加 ?demo=1：用假資料看樣子，不登入、不連雲端（js/teacher-demo.js）。 */
@@ -9,7 +9,6 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   const FRAC = /\{\{\s*(?:(\d+)\s+)?([^{}\/\s]+)\s*\/\s*([^{}\/\s]+)\s*\}\}/g;
   const plain = (s) => String(s).replace(FRAC, (_, w, n, d) => (w ? w + ' ' : '') + n + '/' + d);
-  const TEACHER = /@skps\.tp\.edu\.tw$/i;
   const SCOPES = ['classroom.courses.readonly', 'classroom.rosters.readonly', 'classroom.profile.emails'].map((s) => 'https://www.googleapis.com/auth/' + s);
   const API = 'https://classroom.googleapis.com/v1/';
   const DEMO = new URLSearchParams(location.search).get('demo') === '1';
@@ -18,6 +17,7 @@
   try { pref = JSON.parse(localStorage.getItem(PREF)) || {}; } catch { /* 沒記就算了 */ }
   const remember = (x) => { Object.assign(pref, x); try { localStorage.setItem(PREF, JSON.stringify(pref)); } catch { /* 略過 */ } };
 
+  let role = { teacher: false, all: false };
   let classes = [], cur = null, students = [], shelf = '', bookId = '';
   const open = new Set();            // 展開明細的學生（帳號）
   const hw = { zones: [], until: '', kind: 'done' };
@@ -59,7 +59,8 @@
   }
 
   const mine = (c) => c.by === Save.user.email;
-  const visible = (c) => !!pref.all || mine(c) || !classes.some(mine);      // 平常只列自己建立的；自己沒有建立過就全部列
+  const showAll = () => (pref.all === undefined ? role.all : !!pref.all);    // 管理員一開始就全部列
+  const visible = (c) => showAll() || mine(c) || !classes.some(mine);      // 平常只列自己建立的；自己沒有建立過就全部列
   async function loadClasses() {
     classes = (await Save.classes()).sort((a, b) => mine(b) - mine(a) || a.name.localeCompare(b.name, 'zh-Hant'));
   }
@@ -70,8 +71,14 @@
     if (!u) return loginView();
     who.innerHTML = `${esc(u.name)}（${esc(u.email)}） <button id="out" type="button">登出</button>`;
     $('out').onclick = async () => { turn++; await Save.signOut(true); classes = []; cur = null; students = []; loginView(); };
-    if (!TEACHER.test(u.email)) return note('這個帳號不是教師帳號，看不到全班進度。請按右上角登出，改用教師帳號登入。', true);
+    const t = turn;
     note('讀取班級中…');
+    try {
+      const r = await Save.role();
+      if (t !== turn) return;
+      role = r;
+    } catch (e) { console.warn(e); return note('讀不到帳號的身分：' + why(e), true); }
+    if (!role.teacher) return note('這個帳號不是教師帳號，看不到全班進度。請按右上角登出，改用教師帳號登入。', true);
     try { await loadClasses(); } catch (e) { console.warn(e); return note('讀不到班級：' + why(e), true); }
     if (classes.length) return openClass(classes.find((c) => c.id === pref.cls && visible(c)) || classes.find(visible));
     note(`<p>還沒有班級。按下面的按鈕，從 Google Classroom 選一門課來建立。</p>
@@ -116,7 +123,7 @@
     app.innerHTML = `${demoBar()}
       <div class="bar">
         <label>班級 <select id="cls">${list.map((c) => `<option value="${esc(c.id)}"${c === cur ? ' selected' : ''}>${esc(c.name)}${c.section ? '（' + esc(c.section) + '）' : ''}</option>`).join('')}</select></label>
-        ${others ? `<label><input type="checkbox" id="all"${pref.all ? ' checked' : ''}> 也列出其他老師建立的班級</label>` : ''}
+        ${others ? `<label><input type="checkbox" id="all"${showAll() ? ' checked' : ''}> 也列出其他老師建立的班級</label>` : ''}
         <label><input type="checkbox" id="mask"${pref.mask ? ' checked' : ''}> 遮住姓名（投影用）</label>
         <button id="reload" type="button">重新讀取</button>
         <span class="push">${addButton()}</span>
@@ -265,10 +272,15 @@
       if (Save.user.email !== before) return show();      // 選了另一個帳號：整頁換成那個人的
       if (!Save.googleToken) throw oops('登入成功，但沒有拿到讀取 Classroom 的授權。請再按一次，每一項都要勾選。');
       box('讀取 Classroom 課程…');
-      const list = await classroom('courses?teacherId=me&courseStates=ACTIVE', 'courses');
+      // 不寫 teacherId：網域管理員會拿到整個網域的課程
+      const [own, all] = await Promise.all([classroom('courses?teacherId=me&courseStates=ACTIVE', 'courses'),
+        role.all ? classroom('courses?courseStates=ACTIVE', 'courses') : []]);
       if (n !== asking) return;
-      if (!list.length) throw oops('這個帳號在 Classroom 沒有「進行中、而且你是老師」的課程。');
-      courseList(list, box, n);
+      const rest = all.filter((c) => !own.some((x) => x.id === c.id)).sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh-Hant', { numeric: true }));
+      if (!own.length && !rest.length) {
+        throw oops(role.all ? '這個帳號的網域在 Classroom 沒有進行中的課程。' : '這個帳號在 Classroom 沒有「進行中、而且你是老師」的課程。');
+      }
+      courseList(own.concat(rest), own.length, box, n);
     } catch (e) {
       console.warn(e);
       if (e.code === 'auth/cancelled-popup-request') return;
@@ -277,13 +289,27 @@
     }
   }
 
-  function courseList(list, box, n) {
-    box(`<h2>選一門課</h2><p class="sub">建立後，學生的姓名和帳號會存進練功王國的資料庫，只有教師帳號讀得到。</p><ul class="courses">${list.map((c, i) => {
+  // 前 ownN 門是自己教的；後面是管理員才看得到的、其他老師的課
+  function courseList(list, ownN, box, n) {
+    const made = (c) => { const d = new Date(c.creationTime || NaN); return isNaN(d) ? '' : `${d.getFullYear()} 年 ${d.getMonth() + 1} 月建立`; };
+    box(`<h2>選一門課</h2><p class="sub">建立後，學生的姓名和帳號會存進練功王國的資料庫，只有教師帳號讀得到。</p>${list.length > 12 ? `<p><label>找課程 <input id="find" type="search" placeholder="輸入課程名稱"></label> <small id="found" role="status">共 ${list.length} 門</small></p>` : ''}<ul class="courses">${list.map((c, i) => {
       const old = classes.find((x) => x.id === c.id);
-      return `<li><span><b>${esc(c.name)}</b>${c.section ? '（' + esc(c.section) + '）' : ''}${old ? `<br><small>已經建立，${old.members.length} 人</small>` : ''}</span>
+      const info = [i >= ownN ? '其他老師的課' : '', i >= ownN ? made(c) : '', old ? `已經建立，${old.members.length} 人` : ''].filter(Boolean).join('・');
+      return `<li><span><b>${esc(c.name)}</b>${c.section ? '（' + esc(c.section) + '）' : ''}${info ? `<br><small>${info}</small>` : ''}</span>
         <button type="button" data-course="${i}">${old ? '更新名單' : '建立班級'}</button>${old ? `<button type="button" class="danger" data-drop="${i}">移除班級</button>` : ''}</li>`;
     }).join('')}</ul><p id="courseMsg" role="status"></p>`);
     const say = (t) => { if (n === asking && $('courseMsg')) $('courseMsg').innerHTML = t; };
+    if ($('find')) {
+      $('find').oninput = (e) => {
+        const k = e.target.value.trim().toLowerCase();
+        let hit = 0;
+        app.querySelectorAll('.courses li').forEach((li, i) => {
+          li.hidden = !(`${list[i].name} ${list[i].section || ''}`.toLowerCase().includes(k));
+          if (!li.hidden) hit++;
+        });
+        $('found').textContent = k ? `找到 ${hit} 門` : `共 ${list.length} 門`;
+      };
+    }
     const buttons = () => app.querySelectorAll('[data-course],[data-drop]');
     const act = (sel, f) => app.querySelectorAll(sel).forEach((b) => {
       b.onclick = async () => {
@@ -301,7 +327,7 @@
         if (email && !seen.has(email)) { seen.add(email); members.push({ email, name: C.cleanName(p.name) || email.split('@')[0] }); }
       }
       if (!all.length) throw oops('這門課還沒有學生。');
-      if (!members.length) throw oops('讀到學生了，但看不到他們的電子郵件。請再按一次「從 Classroom 建立班級」，每一項都要勾選。');
+      if (!members.length) throw oops('讀到學生了，但看不到他們的電子郵件。請再按一次「從 Classroom 建立班級」，每一項都要勾選。' + (list.indexOf(c) >= ownN ? '如果都勾了還是這樣，請把自己加成這門課的共同老師再試。' : ''));
       if (members.length > 300) throw oops('這門課超過 300 人，請改選一個班的課程。');
       if (old) {
         const d = C.diff(old.members, members), names = (a) => a.map((m) => m.name).join('、');
@@ -309,7 +335,7 @@
         if (!confirm(`要更新「${c.name}」的名單嗎？${d.add.length ? `\n\n新增 ${d.add.length} 人：${names(d.add)}` : ''}${d.gone.length ? `\n\n移出 ${d.gone.length} 人：${names(d.gone)}（進度還在，只是不列在這個班）` : ''}`)) return say('');
       }
       say('存檔中…');
-      await Save.saveClass({ id: c.id, name: c.name, section: c.section || '', members });
+      await Save.saveClass({ id: c.id, name: c.name, section: c.section || '', members, by: old && old.by });
       await loadClasses();
       if (n === asking) await openClass(classes.find((x) => x.id === c.id));
     });

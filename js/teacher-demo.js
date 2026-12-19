@@ -1,4 +1,5 @@
-/* 老師頁的示範資料（teacher.html?demo=1）：假的班級、假的學生、假的進度。把 window.Save 整個換掉，不登入也不連雲端。 */
+/* 老師頁的示範資料（teacher.html?demo=1）：假的班級、假的學生、假的進度。把 window.Save 整個換掉，不登入也不連雲端。
+   網址再加 &admin=1：看管理員的樣子（列出整個網域的課程）。 */
 (function () {
   let seed = 20261219;
   const rnd = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
@@ -31,10 +32,13 @@
       progress.set(m.email, { s, at: now - Math.floor(rnd() * 6 * DAY) });
     });
   }
+  const admin = new URLSearchParams(location.search).get('admin') === '1';
+  const others = Array.from({ length: 15 }, (_, i) => ({ id: 'all' + i, name: `示範${'三四六'[i % 3]}年${'一二三四五'[Math.floor(i / 3)]}班`, creationTime: `2026-0${8 + (i % 2)}-01T00:00:00Z` }));
   const copy = (x) => JSON.parse(JSON.stringify(x));
   window.TeacherDemo = {
     classroom: async (path) => (path.startsWith('courses?')
       ? [{ id: 'demo1', name: '示範五年一班' }, { id: 'demo3', name: '示範五年二班', section: '數學' }]
+        .concat(path.includes('teacherId') ? [] : [{ id: 'demo2', name: '示範五年三班', section: '別的老師建立的', creationTime: '2026-08-01T00:00:00Z' }, ...others])
       : (path.includes('demo1') ? members.slice(1).concat({ email: 'demo99@st.skps.tp.edu.tw', name: '示範轉學生' }) : members.slice(10))
         .map((m) => ({ profile: { emailAddress: m.email.toUpperCase(), name: { fullName: m.name + m.name } } }))),
   };
@@ -44,8 +48,9 @@
     async init() { await make(); },
     async signIn(scopes) { window.Save.user = user; if (scopes) window.Save.googleToken = 'demo'; return user; },
     async signOut() { window.Save.user = null; return 'ok'; },
+    async role() { return { teacher: true, all: admin }; },
     async classes() { return copy(list); },
-    async saveClass(c) { list = list.filter((x) => x.id !== c.id).concat({ ...copy(c), by: me, at: Date.now() }); },
+    async saveClass(c) { list = list.filter((x) => x.id !== c.id).concat({ ...copy(c), by: c.by || me, at: Date.now() }); },
     async dropClass(id) { list = list.filter((x) => x.id !== id); },
     async progressOf(emails) { return new Map(emails.filter((e) => progress.has(e)).map((e) => [e, progress.get(e)])); },
   };

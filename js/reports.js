@@ -10,7 +10,6 @@
   const plain = (s) => String(s).replace(FRAC, (_, w, n, d) => (w ? w + ' ' : '') + n + '/' + d);
   const REASON = { answer: '答案好像不對', two: '有兩個答案都對', unclear: '題目看不懂', display: '圖或字顯示不正常', scope: '課本沒教過' };
   const MODE = { play: '闖關', review: '複習', fix: '錯題複習', daily: '每日修練場' };
-  const TEACHER = /@skps\.tp\.edu\.tw$/i;
   const day = (ms) => (ms ? new Date(ms).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
   let filter = '';
 
@@ -29,8 +28,12 @@
     if (!u) return loginView();
     who.innerHTML = `${esc(u.name)}（${esc(u.email)}） <button id="out" type="button">登出</button>`;
     document.getElementById('out').onclick = async () => { await Save.signOut(true); loginView(); };
-    if (!TEACHER.test(u.email)) return note('這個帳號是學生帳號，看不到回報。請登出，改用教師帳號登入。', true);
     note('讀取回報中…');
+    try {
+      const r = await Save.role();
+      if (Save.user !== u) return;
+      if (!r.teacher) return note('這個帳號是學生帳號，看不到回報。請登出，改用教師帳號登入。', true);
+    } catch (e) { console.warn(e); return note('連不上網路，等一下再重新整理。', true); }
     let list;
     try { list = await Save.reports(); } catch (e) {
       console.warn(e);
