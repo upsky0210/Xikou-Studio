@@ -1274,7 +1274,10 @@
     'auth/unauthorized-domain': '這個網址還沒加進 Firebase 的「授權網域」，請告訴老師。',
     'auth/network-request-failed': '網路不通，請確認連上網路再試一次。',
     'auth/too-many-requests': '試太多次了，請等一下再試。',
+    'auth/popup-closed-by-user': '登入的分頁關掉了，還沒有登入。再按一次上面的按鈕就可以。',
+    'auth/popup-blocked': '瀏覽器擋住了登入的分頁。請再按一次，跳出詢問時選「允許」；還是不行，就改用 Chrome 或 Safari 打開這個網站。',
   };
+  const LOGIN_STUCK = '還沒有登入完成。如果另一個分頁停在<b>一串白底的文字</b>，不用等，按上面的按鈕重新登入就好。';
   /* 登入視窗：開站先到首頁，選好角色後跳出來；首頁和選單的「登入學校帳號」也會打開它。
      welcome＝剛選好角色。按「先不登入」就關掉，照樣在首頁玩（進度只存在這台裝置）。 */
   let loginOpen = false;
@@ -1290,20 +1293,39 @@
       <p class="login-err" id="loginErr" hidden></p>
       <button class="login-guest" id="guestBtn" type="button">先不登入（進度只存在這台裝置）</button></section>`;
     document.body.appendChild(modal);
-    const close = () => { modal.remove(); loginOpen = false; };
+    const close = () => { modal.remove(); loginOpen = false; document.removeEventListener('visibilitychange', back); removeEventListener('focus', back); };
     const btn = $('#loginBtn', modal), err = $('#loginErr', modal);
     const label = (t) => { btn.querySelector('span').innerHTML = t.replace(/帳號登入$/, '<span class="nw">帳號登入</span>'); };
     const say = (html) => { err.innerHTML = html; err.hidden = !html; };
     Save.prepare().then(() => { btn.disabled = false; label('用學校 Google 帳號登入'); })
       .catch(() => { label('連不上登入服務'); say('連不上登入服務。請確認網路後重新整理，或先不登入。'); });
+    /* 登入的分頁有時會卡在 Firebase 的錯誤頁（2026-12-18 上課時有學生遇到「由於缺少初始狀態」），它不會通知這一頁，
+       按鈕就一直停在「登入中…」。所以學生回到這一頁、4 秒後還沒登入好，就把按鈕打開讓他重來（舊的分頁 Firebase 會關掉）。 */
+    let tries = 0, waiting = false, backTimer = 0;
+    function back() {
+      clearTimeout(backTimer);
+      if (!waiting || document.visibilityState !== 'visible') return;
+      backTimer = setTimeout(() => {
+        if (!waiting || document.visibilityState !== 'visible') return;
+        btn.disabled = false; label('重新登入'); say(LOGIN_STUCK);
+      }, 4000);
+    }
+    document.addEventListener('visibilitychange', back);
+    addEventListener('focus', back);
     btn.onclick = async () => {
+      const n = ++tries;
+      clearTimeout(backTimer);
+      waiting = true;
       btn.disabled = true; label('登入中…'); say('');
       try {
         const u = await Save.signIn();
+        waiting = false;
         if (u) { close(); await afterLogin(); return; }
       } catch (e) {
+        if (n !== tries) return;      // 已經重按了，這是被取消的上一次
+        waiting = false;
         console.warn(e);
-        if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
+        if (e.code !== 'auth/cancelled-popup-request') {
           say(LOGIN_ERR[e.code] || `登入沒有成功（${esc(e.code || e.message)}）。可以再試一次，或先不登入。`);
         }
       }
@@ -1387,7 +1409,7 @@
     const worldP = waitWorld();
     await Save.init();
     state = await Save.load();
-    await checkGuest();      // 整頁跳轉登入回來時，才會在這裡遇到
+    await checkGuest();      // 上次登入後還沒回答就關掉的人，會在這裡遇到
     // 同一個帳號在別台裝置玩過：存檔層已經把那邊的進度併進來，這裡換上新的進度。
     // 正在闖關或看結算就不打斷（下次換畫面就會看到）；在首頁或地圖就重畫。
     // 雲端存檔被資料庫規則擋下來：一直顯示提醒，直到存成功

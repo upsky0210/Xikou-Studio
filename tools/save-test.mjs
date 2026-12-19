@@ -26,7 +26,6 @@ function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store =
     app: { initializeApp: () => ({}) },
     auth: {
       getAuth: () => ({ authStateReady: async () => {}, get currentUser() { return current; } }),
-      getRedirectResult: async () => null,
       signOut: async () => { current = null; },
       GoogleAuthProvider: class { setCustomParameters() {} },
       signInWithPopup: async () => ({ user: { uid: 'u2', email: 'x@gmail.com' } }),

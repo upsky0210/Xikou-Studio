@@ -290,7 +290,6 @@
       try {
         await boot();
         await timeout(fb.auth.authStateReady(), 10000);
-        await fb.A.getRedirectResult(fb.auth).catch(() => {});
         return await accept(fb.auth.currentUser);
       } catch (e) {
         if (e.code === 'domain') return null;
@@ -334,21 +333,15 @@
       return s;
     },
 
+    /* 登入只用「另開分頁／視窗」。2026-12-18 拿掉「被擋就改成整頁跳轉」：網站在 github.io、登入頁在 firebaseapp.com，
+       iPad 和新版 Chrome 不讓兩邊共用暫存資料，跳轉回來一定登不進去（會看到「由於缺少初始狀態，無法處理請求」）。
+       上一次還沒完成就再呼叫一次：Firebase 會取消上一次（auth/cancelled-popup-request）、關掉卡住的那個分頁。 */
     async signIn() {
       await boot();
       const p = new fb.A.GoogleAuthProvider();
       p.setCustomParameters({ prompt: 'select_account' });
-      try {
-        const r = await fb.A.signInWithPopup(fb.auth, p);
-        return await accept(r.user);
-      } catch (e) {
-        // 彈出視窗被擋（少數 iPad 全螢幕模式）：改成整頁跳轉，回來時 init() 會接手
-        if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
-          await fb.A.signInWithRedirect(fb.auth, p);
-          return null;
-        }
-        throw e;
-      }
+      const r = await fb.A.signInWithPopup(fb.auth, p);
+      return await accept(r.user);
     },
 
     /* 登出：先把進度存上雲端，再清掉這台裝置上這個人的資料。
