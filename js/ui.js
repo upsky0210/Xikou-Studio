@@ -420,6 +420,7 @@
           <button class="home-guest" id="homeGuest" type="button">${ICON.hero}<span>訪客（免帳號）直接玩</span></button>`}
         </div>
         <div>
+          <div id="classSlot">${classCard()}</div>
           <div class="shelf">${shelves}</div>
           <p class="title-foot">題目為自編；部分題目改作自 JDPS-SS（陳煥文，CC BY-NC-SA 4.0） · ${Save.user ? `進度存在雲端（${esc(Save.user.name)}）` : '進度只存在這台裝置'}</p>
         </div>
@@ -903,10 +904,13 @@
   function finishRun(book) {
     if (run.daily) return finishDailyRun();
     if (run.fix) { Save.save(state, { now: true }); return renderFixResult(book); }
+    const energy = OurClass.mine(state);
     const before = totalExp() - (run.expGained || 0);   // EXP 是每答對一題就加，所以扣回這次拿的
     const res = Engine.finish(state, run, book);
     Save.save(state, { now: true }); updateTop(book);
     res.lvBefore = Engine.levelOf(before).lv;
+    res.energy = OurClass.mine(state) - energy;
+    shareNews();
     lastResult = { run, res };
     if (res.badge !== null) celebrate = { book: book.id, z: res.badge };
     renderResult(book);
@@ -938,6 +942,7 @@
           <div class="lvrow">${levelHTML(totalExp(), 'big')}</div>
           ${RPG ? RPG.resultHTML(r, state, book) : ''}
           ${Engine.levelOf(totalExp()).lv > (res.lvBefore || 0) && res.lvBefore ? `<p class="banner lvup">${ICON.star}<span>升級了！${esc(heroName())}升到 <b>Lv.${Engine.levelOf(totalExp()).lv}</b>！</span></p>` : ''}
+          ${energyLine(res.energy)}
           ${r.review ? `<p class="banner">${ICON.jewel}<span>複習模式：EXP 以第一次闖關為準。</span></p>` : ''}
           ${res.badge !== null ? `<div class="badge-get">${medalHTML(book, Engine.zoneInfo(book, res.badge), 'big')}
             <p>恭喜！你拿到了<b>「${esc(zoneName(book, res.badge))}」的徽章</b>回到地圖，看看旗子升起來！</p></div>` : ''}
@@ -1043,9 +1048,11 @@
     };
   }
   function finishDailyRun() {
-    const lvBefore = Engine.levelOf(totalExp()).lv;
+    const lvBefore = Engine.levelOf(totalExp()).lv, energy = OurClass.mine(state);
     const res = Engine.finishDaily(state, run);
+    res.energy = OurClass.mine(state) - energy;
     Save.save(state, { now: true });
+    shareNews();
     updateTop(null);
     renderDailyResult(res, lvBefore);
   }
@@ -1068,6 +1075,7 @@
         <ul class="fixlist">${Object.entries(res.bySubject).map(([id, [n, ok]]) => `<li><span>${esc(books.get(id).subj)}</span><b>一選就對 ${ok}／${n} 題</b></li>`).join('')}</ul>
         <p class="banner">${ICON.bulb}<span>${res.first ? `今天的修練完成了！明天再來，題目會換，比較弱的科目會多練一點。` : '今天已經做過了，這一場不另外加 EXP。'}</span></p>
         <div class="lvrow">${levelHTML(totalExp(), 'big')}</div>
+        ${energyLine(res.energy)}
         ${lv > lvBefore ? `<p class="banner lvup">${ICON.star}<span>升級了！${esc(heroName())}升到 <b>Lv.${lv}</b>！</span></p>` : ''}
         <div class="row"><a class="btn${res.first ? ' gold big' : ''}" href="#/s/${r.daily}">${ICON.back} 回到${esc(shelf ? shelf.title : '教材')}</a>
           ${shelf ? `<button class="btn${res.first ? '' : ' gold big'}" id="againDaily" type="button">${ICON.sword} 再練一場</button>` : ''}</div>
@@ -1077,6 +1085,116 @@
     if (ag) ag.onclick = () => renderDaily(shelf);     // 網址還是 #/d/…，用連結的話不會換頁
     window.scrollTo(0, 0);
     if (res.first) confetti(80);
+  }
+
+  /* ---------- 我們班（2026-12-19；怎麼算見 js/our-class.js） ----------
+     老師在老師頁打開「我們班」，名單裡的學生登入後首頁才有入口。讀不到（沒網路、老師關掉了）就當作沒有，不影響練習。
+     網址加 ?demo=class：用假資料看樣子（js/class-demo.js），不連雲端。 */
+  const CLASS_DEMO = /[?&]demo=class(&|$)/.test(location.search);
+  let classes = [], classesP = null;       // 我在的班級；classesP＝正在讀
+  const sent = {}, newsCache = {};         // 每個班上次存的好消息、讀到的好消息（3 分鐘內不重讀，省讀取次數）
+  const classApi = () => (CLASS_DEMO ? window.ClassDemo : Save);
+  const bookTitle = (id) => (window.BOOKS.find((b) => b.id === id) || { title: '' }).title;
+
+  function loadClasses() {
+    classesP = (async () => {
+      try {
+        if (CLASS_DEMO && !window.ClassDemo) {
+          await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/class-demo.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+        }
+        classes = await classApi().myClasses();
+      } catch (e) { console.warn('讀不到班級', e); classes = []; }
+      const slot = $('#classSlot');
+      if (slot) slot.innerHTML = classCard();
+      shareNews();
+    })();
+    return classesP;
+  }
+  // 把自己的好消息存給同班同學看：內容有變才存；失敗了下次過關或下次開站再存
+  async function shareNews() {
+    const news = OurClass.pack(state), text = JSON.stringify(news);
+    await Promise.all(classes.map(async (c) => {
+      if (sent[c.id] === text || (!sent[c.id] && !Object.keys(news.days).length)) return;
+      const old = sent[c.id];
+      sent[c.id] = text;
+      try { await classApi().saveNews(c.id, text); delete newsCache[c.id]; } catch (e) { console.warn('好消息沒存上', e); if (sent[c.id] === text) sent[c.id] = old; }
+    }));
+  }
+  function classCard() {
+    if (!classes.length) return '';
+    return `<a class="daily-card class-card" href="#/c"><span class="ico jade">${ICON.flag}</span>
+      <span><b>我們班</b><small>${esc(classes.map((c) => c.name).join('、'))} · 看全班一起累積的能量</small></span>${ICON.go}</a>`;
+  }
+  const energyLine = (n) => (n > 0 && classes.length ? `<p class="banner energy">${ICON.flag}<span>你幫全班加了 <b>${n} 點班級能量</b>！</span><a class="btn" href="#/c">看我們班</a></p>` : '');
+
+  const WEEKDAY = '日一二三四五六';
+  function dayLabel(x) {
+    const d = new Date(x.day * 86400000);     // 台灣時間的那一天，用 UTC 讀出來才不會差一天
+    return x.ago === 0 ? '今天' : x.ago === 1 ? '昨天' : `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${WEEKDAY[d.getUTCDay()]}）`;
+  }
+  function newsText(x) {
+    const a = x.b.map(([id, done, star, badge]) => `${esc(bookTitle(id))}${[done && `過了 ${done} 關`, star && `精熟 ${star} 關`, badge && `拿到 ${badge} 枚徽章`].filter(Boolean).join('、')}`);
+    if (x.d) a.push('做完每日修練場');
+    return a.join('；');
+  }
+  async function renderClass(id, seq) {
+    setMode('title');
+    updateTop(null);
+    const back = `<a class="btn" href="#/">${ICON.back} 回到首頁</a>`;
+    const frame = (inner) => { app.innerHTML = `<div class="modal"><section class="win brief classbook"><div class="ribbon">${ICON.flag} 我們班</div>${inner}</section></div>`; };
+    const last = lastShelf();
+    titleWorld((last ? shelfBooks(last.id)[0] : window.BOOKS[0]).id);
+    frame('<p class="login-tip" role="status">讀取中…</p>');
+    await (classesP || loadClasses());
+    if (seq !== routeSeq) return;
+    const c = classes.find((x) => x.id === id) || classes[0];
+    if (!c) {
+      frame(`<p class="login-tip">${Save.user ? '這裡還沒有你的班級。老師打開「我們班」以後，重新整理就看得到。' : '登入學校帳號，才看得到自己的班級。'}</p>
+        <div class="row">${back}${Save.user ? '' : `<button class="btn gold big" id="classLogin" type="button">登入學校帳號</button>`}</div>`);
+      if ($('#classLogin')) $('#classLogin').onclick = () => openLogin();
+      return;
+    }
+    let docs;
+    try {
+      const old = newsCache[c.id];
+      if (!old || Date.now() - old.at > 180000) newsCache[c.id] = { at: Date.now(), docs: await classApi().newsOf(c.id) };
+      docs = newsCache[c.id].docs;
+    } catch (e) {
+      console.warn(e);
+      delete newsCache[c.id];
+      if (seq !== routeSeq) return;
+      frame(`<p class="login-tip">${e && e.code === 'permission-denied' ? '老師把「我們班」關掉了。' : '現在讀不到班上的消息，等一下再試一次。'}</p><div class="row">${back}</div>`);
+      return;
+    }
+    if (seq !== routeSeq) return;
+    const me = CLASS_DEMO ? window.ClassDemo.me : Save.user.email;
+    const v = OurClass.board(c.members, docs, me, window.BOOKS.map((b) => b.id));
+    const top = v.goals[2], pct = (n) => Math.min(100, (n / top) * 100);
+    const name = (x) => (x.me ? `<b class="me">${esc(x.name)}（你）</b>` : `<b>${esc(x.name)}</b>`);
+    frame(`
+      ${CLASS_DEMO ? '<p class="class-demo">示範畫面：班級和同學都是假的</p>' : ''}
+      <h2>${esc(c.name)}</h2>
+      ${classes.length > 1 ? `<div class="row class-tabs">${classes.map((x) => `<a class="btn${x === c ? ' gold' : ''}" href="#/c/${encodeURIComponent(x.id)}"${x === c ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}</div>` : ''}
+      <div class="energy-box">
+        <p class="energy-num"><span>這週的班級能量</span><b>${v.week}</b></p>
+        <div class="energy-bar" role="img" aria-label="這週 ${v.week} 點，三面旗子在 ${v.goals.join('、')} 點，升起 ${v.got} 面">
+          <div class="track"><i style="width:${pct(v.week)}%"></i></div>
+          ${v.goals.map((g, i) => `<span class="goal${i < v.got ? ' got' : ''}" style="left:${pct(g)}%">${ICON.flag}<small>${g}</small></span>`).join('')}
+        </div>
+        <p class="energy-next">${v.next ? `再 <b>${v.next - v.week}</b> 點，升起第 ${v.got + 1} 面旗子` : '三面旗子都升起來了，全班好厲害！'}${v.last ? `<small>上週全班 ${v.last} 點</small>` : ''}</p>
+        <p class="energy-mine">${v.mine ? `你這週加了 <b>${v.mine}</b> 點` : '你這週還沒加到能量，過一關就有！'}</p>
+      </div>
+      <ul class="rules class-rule">
+        <li><span class="ico jade">${ICON.flag}</span>過一關 +1、精熟一關 +1、做完一天的每日修練場 +1。星期一重新開始。</li>
+      </ul>
+      ${v.helpers.length ? `<h3>這週一起出力的同學（${v.helpers.length} 位）</h3><p class="class-people">${v.helpers.map(name).join('')}</p>` : ''}
+      <h3>班上的好消息</h3>
+      ${v.news.length ? [...new Set(v.news.map((x) => x.day))].map((day) => {
+        const list = v.news.filter((x) => x.day === day);
+        return `<h4>${dayLabel(list[0])}</h4><ul class="class-news">${list.map((x) => `<li>${name(x)} ${newsText(x)}</li>`).join('')}</ul>`;
+      }).join('') : '<p class="login-tip">還沒有好消息，去過一關，當第一個！</p>'}
+      <p class="guest-note">同學只看得到過關的好消息，看不到誰答錯了什麼。</p>
+      <div class="row">${back}</div>`);
   }
 
   /* ---------- 徽章冊 ---------- */
@@ -1137,6 +1255,7 @@
         const sh = window.SHELVES.find((x) => x.id === parts[1]);
         if (sh) return renderDaily(sh, seq);
       }
+      if (parts[0] === 'c') return await renderClass(parts[1], seq);
       if (parts[0] === 'r' && parts[1]) {
         const book = await Loader.loadBook(parts[1]);
         if (seq !== routeSeq) return;
@@ -1342,6 +1461,7 @@
     setupAcct();
     toast(`${ICON.hero} 已登入：${esc(Save.user.name)}，進度會存到雲端`);
     await checkGuest();
+    loadClasses();
     route();
   }
 
@@ -1417,6 +1537,7 @@
     showProblem(Save.problem);
     Save.onChange = (s) => {
       state = s;
+      shareNews();
       if (run || /^#\/[pr]\//.test(location.hash)) return;
       toast('已經把你在其他裝置的進度合併進來了');
       route();
@@ -1439,6 +1560,7 @@
       });
     }
     window.addEventListener('hashchange', route);
+    loadClasses();
     route();
   }
 

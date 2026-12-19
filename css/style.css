@@ -710,3 +710,35 @@ body.mode-flat .zpanel { position: fixed; }
   .dlist select { padding: 4px 2px; font-size: 14px; }
   .dlist .dn { min-width: 0; white-space: nowrap; font-size: 15px; }
 }
+
+/* ---------- 我們班（2026-12-19） ---------- */
+#classSlot:empty { display: none; }
+.class-card { margin-bottom: 12px; background: linear-gradient(#eafff4, #bff0d6); }
+.class-card .ico { background: linear-gradient(var(--jade), var(--jade-2)); }
+.class-card .ico svg { fill: #fff; }
+.class-demo { margin: 0 0 8px; padding: 6px 12px; border-radius: 10px; background: #fff3c4; font-size: 15px; font-weight: 700; text-align: center; }
+.class-tabs { margin: 0 0 12px; }
+.energy-box { padding: 14px 18px 12px; border-radius: 18px; background: var(--paper-2); text-align: center; }
+.energy-num { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 0; font-weight: 700; }
+.energy-num b { font-size: 46px; line-height: 1.1; font-weight: 900; color: var(--jade-3); }
+.energy-bar { position: relative; margin: 44px 22px 36px 4px; }
+.energy-bar .track { height: 20px; border: 3px solid var(--frame); border-radius: 99px; background: #fff; overflow: hidden; }
+.energy-bar .track i { display: block; height: 100%; background: linear-gradient(var(--jade), var(--jade-2)); }
+.energy-bar .goal { position: absolute; bottom: 14px; width: 40px; margin-left: -8px; text-align: left; color: #aab1c4; }
+.energy-bar .goal svg { display: block; width: 34px; height: 34px; fill: currentColor; }
+.energy-bar .goal.got { color: var(--ruby-2); }
+.energy-bar .goal small { position: absolute; top: 48px; left: 8px; transform: translateX(-50%); font-size: 14px; font-weight: 900; color: var(--ink-2); }
+.energy-next { margin: 0; font-size: 18px; font-weight: 700; }
+.energy-next small { display: block; font-size: 14px; color: var(--ink-2); }
+.energy-mine { margin: 6px 0 0; font-size: 16px; }
+.classbook h3 { margin: 18px 0 8px; font-size: 19px; font-weight: 900; }
+.class-people { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.class-people b { padding: 3px 12px; border-radius: 99px; background: #e2f7ec; font-size: 16px; font-weight: 700; }
+.class-people .me { background: var(--gold); }
+.class-news { margin: 0; padding: 0; list-style: none; }
+.class-news li { padding: 7px 4px; border-top: 2px solid var(--line); font-size: 17px; overflow-wrap: anywhere; }
+.classbook h4 { margin: 12px 0 4px; font-size: 15px; font-weight: 900; color: var(--jade-3); }
+.class-rule { margin: 10px 0 0; }
+.class-news .me { background: var(--gold); border-radius: 6px; padding: 0 6px; }
+.banner.energy { flex-wrap: wrap; }
+.banner.energy svg { fill: var(--jade-2); }

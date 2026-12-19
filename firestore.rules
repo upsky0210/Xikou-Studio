@@ -3,7 +3,9 @@ rules_version = '2';
 // progress/{uid}：每人一份進度。只有學校帳號（學生 st.skps.tp.edu.tw、老師 skps.tp.edu.tw）能用，
 // 而且只能讀寫自己那一份；不能刪除。老師帳號另外可以「唯讀」全部的進度（2026-12-19，老師頁 teacher.html）。
 // classes/{Classroom 課程編號}（2026-12-19 加）：老師在老師頁從 Classroom 建立的班級名單（姓名、帳號）。
-// 只有老師帳號能讀寫；學生還讀不到（「我們班」做好時再開給同班同學）。
+// 只有老師帳號能寫。mates＝打開「我們班」時放全班的帳號、關著時是空的：名字在 mates 裡的學生才讀得到這個班（2026-12-19）。
+// classes/{班}/news/{uid}（2026-12-19 加）：學生自己寫的一小份「好消息」（哪一天過了幾關、精熟幾關、幾枚徽章，沒有答錯的題目），
+// 同班同學和老師讀得到；進度檔 progress 還是只有本人和老師讀得到。
 // reports/{id}（2026-12-11 加）：學生按「這題怪怪的」的回報。學校帳號只能新增（不能讀、不能改），
 // 欄位和長度固定、不存學生的名字和帳號；只有老師帳號（skps.tp.edu.tw）能讀、能刪（老師回報頁 reports.html）。
 // staff/{帳號}（2026-12-19 加）：學校管理員名單，只能在 Firebase 控制台新增或刪除，網站上誰都不能改，本人只讀得到自己那一筆。
@@ -46,18 +48,45 @@ service cloud.firestore {
 
     function goodClass() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['name', 'section', 'by', 'emails', 'members', 'updatedAt'])
+      return d.keys().hasOnly(['name', 'section', 'by', 'emails', 'members', 'mates', 'updatedAt'])
         && d.keys().hasAll(['name', 'section', 'by', 'emails', 'members', 'updatedAt'])
         && d.name is string && d.name.size() <= 200
         && d.section is string && d.section.size() <= 200
         && (d.by == request.auth.token.email || (resource != null && d.by == resource.data.by))
         && d.emails is list && d.emails.size() >= 1 && d.emails.size() <= 300
         && d.members is list && d.members.size() == d.emails.size()
+        && (!('mates' in d) || d.mates == [] || d.mates == d.emails)
+        && d.updatedAt == request.time;
+    }
+    // 老師頁的「我們班」開關：只改 mates 這一欄
+    function onlySwitch() {
+      let d = request.resource.data;
+      return d.diff(resource.data).affectedKeys().hasOnly(['mates'])
+        && (d.mates == [] || d.mates == resource.data.emails);
+    }
+    function classmate(id) {
+      return school()
+        && request.auth.token.email in get(/databases/$(database)/documents/classes/$(id)).data.mates;
+    }
+    function goodNews() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['email', 'json', 'updatedAt'])
+        && d.keys().hasAll(['email', 'json', 'updatedAt'])
+        && d.email == request.auth.token.email
+        && d.json is string && d.json.size() <= 4000
         && d.updatedAt == request.time;
     }
     match /classes/{id} {
-      allow read, delete: if teacher();
-      allow create, update: if teacher() && goodClass();
+      allow read: if teacher() || (school() && request.auth.token.email in resource.data.mates);
+      allow delete: if teacher();
+      allow create: if teacher() && goodClass();
+      allow update: if teacher() && (goodClass() || onlySwitch());
+
+      match /news/{uid} {
+        allow read: if teacher() || classmate(id);
+        allow create, update: if mine(uid) && classmate(id) && goodNews();
+        allow delete: if teacher();
+      }
     }
 
     function goodReport() {

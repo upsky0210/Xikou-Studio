@@ -424,7 +424,7 @@
 
     /* ---------- 老師頁（teacher.html，2026-12-19） ----------
        只有老師帳號（skps.tp.edu.tw，加上 staff 名單裡的管理員）讀得到，規則見 firestore.rules 的 classes 和 progress。
-       班級＝Classroom 的一門課：{ id, name, section, by 誰建立的, members: [{ email, name }], at 更新時間 } */
+       班級＝Classroom 的一門課：{ id, name, section, by 誰建立的, members: [{ email, name }], open 「我們班」有沒有打開給學生看, at 更新時間 } */
     /* 這個帳號的身分：{ teacher 能不能看老師頁, all 能不能列出整個網域的課程 }。
        教師網域的帳號都是老師；另外看資料庫的 staff 名單（學校管理員，只能在 Firebase 控制台加，見 firestore.rules）。 */
     async role() {
@@ -442,19 +442,44 @@
     async classes() {
       await boot();
       const snap = await timeout(fb.F.getDocs(fb.F.collection(fb.db, 'classes')), 15000);
-      return snap.docs.map((d) => { const x = d.data(); return { id: d.id, name: x.name, section: x.section, by: x.by, members: x.members || [], at: x.updatedAt && x.updatedAt.toMillis ? x.updatedAt.toMillis() : 0 }; });
+      return snap.docs.map((d) => { const x = d.data(); return { id: d.id, name: x.name, section: x.section, by: x.by, members: x.members || [], open: !!(x.mates && x.mates.length), at: x.updatedAt && x.updatedAt.toMillis ? x.updatedAt.toMillis() : 0 }; });
     },
-    // c.by＝原本建立的老師：別人（例如管理員）幫忙更新名單時，班級還是算原本那位老師的
+    // c.open＝「我們班」打開著，名單更新時 mates（哪些學生讀得到）要跟著換；c.by＝原本建立的老師：別人（例如管理員）幫忙更新名單時，班級還是算原本那位老師的
     async saveClass(c) {
       await boot();
-      const members = c.members.map((m) => ({ email: m.email, name: m.name }));
+      const members = c.members.map((m) => ({ email: m.email, name: m.name })), emails = members.map((m) => m.email);
       await timeout(fb.F.setDoc(fb.F.doc(fb.db, 'classes', c.id), {
-        name: c.name, section: c.section || '', by: c.by || user.email, emails: members.map((m) => m.email), members, updatedAt: fb.F.serverTimestamp(),
+        name: c.name, section: c.section || '', by: c.by || user.email, emails, members, mates: c.open ? emails : [], updatedAt: fb.F.serverTimestamp(),
       }), 15000);
     },
     async dropClass(id) {
       await boot();
-      await timeout(fb.F.deleteDoc(fb.F.doc(fb.db, 'classes', id)), 15000);
+      const F = fb.F, news = await timeout(F.getDocs(F.collection(fb.db, 'classes/' + id + '/news')), 15000);
+      await timeout(Promise.all(news.docs.map((d) => F.deleteDoc(F.doc(fb.db, 'classes/' + id + '/news', d.id)))), 15000);
+      await timeout(F.deleteDoc(F.doc(fb.db, 'classes', id)), 15000);
+    },
+    // 「我們班」開關：打開＝全班讀得到，關掉＝沒有學生讀得到
+    async openClass(c, on) {
+      await boot();
+      await timeout(fb.F.updateDoc(fb.F.doc(fb.db, 'classes', c.id), { mates: on ? c.members.map((m) => m.email) : [] }), 15000);
+    },
+
+    /* ---------- 我們班（學生用，2026-12-19；內容怎麼算見 js/our-class.js） ---------- */
+    // 我在哪些「打開了我們班」的班級裡：[{ id, name, members }]
+    async myClasses() {
+      if (!user || !fb || user.offline) return [];
+      const F = fb.F, snap = await timeout(F.getDocs(F.query(F.collection(fb.db, 'classes'), F.where('mates', 'array-contains', user.email))), 10000);
+      return snap.docs.map((d) => { const x = d.data(); return { id: d.id, name: x.name, members: x.members || [] }; });
+    },
+    // 全班的好消息：[{ email, json }]
+    async newsOf(id) {
+      if (!fb) throw new Error('offline');
+      const snap = await timeout(fb.F.getDocs(fb.F.collection(fb.db, 'classes/' + id + '/news')), 10000);
+      return snap.docs.map((d) => ({ email: d.data().email, json: d.data().json }));
+    },
+    async saveNews(id, text) {
+      if (!user || !fb || user.offline) throw new Error('offline');
+      await timeout(fb.F.setDoc(fb.F.doc(fb.db, 'classes/' + id + '/news', user.uid), { email: user.email, json: text, updatedAt: fb.F.serverTimestamp() }), 10000);
     },
     /* 這些帳號的進度：Map（帳號小寫 → { s 進度, at 最後存檔 }），沒登入玩過的人不在裡面。Firestore 一次最多查 30 個帳號。
        同一個帳號有兩份（帳號刪掉重建過）時用比較新的那一份。 */

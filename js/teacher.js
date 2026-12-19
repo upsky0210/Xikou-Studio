@@ -129,6 +129,9 @@
         <span class="push">${addButton()}</span>
       </div>
       <div id="import"></div>
+      <div class="note ourclass"><span><b>學生看的「我們班」：${cur.open ? '打開了' : '沒有打開'}</b><br>
+        <small>${cur.open ? '這個班的學生登入後，首頁會有「我們班」。' : '打開後，同班同學會看到彼此的姓名，還有這兩週每天過了幾關、精熟幾關、拿到幾枚徽章。'}看不到答錯的題目、正確率和等級，也不排名。　<a href="index.html?demo=class#/c" target="_blank" rel="noopener">看示範畫面</a></small></span>
+        <button id="open" type="button"${cur.open ? '' : ' class="main"'}>${cur.open ? '關掉' : '打開給學生看'}</button><small id="openMsg" role="status"></small></div>
       <p class="sub">${students.length} 位學生，${used} 位用學校帳號玩過。名單是 ${when(cur.at) || '剛剛'} 從 Classroom 讀的（${esc(cur.by)}）。</p>
       <div class="bar" role="group" aria-label="選教材和課本">
         <select id="shelf" aria-label="教材">${window.SHELVES.map((x) => `<option value="${x.id}"${x.id === shelf ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select>
@@ -225,6 +228,12 @@
     if ($('all')) $('all').onchange = (e) => { remember({ all: e.target.checked }); if (visible(cur)) draw(); else openClass(classes.find(visible)); };
     $('mask').onchange = (e) => { remember({ mask: e.target.checked }); draw(); };
     $('reload').onclick = () => openClass(cur, true);
+    $('open').onclick = async (e) => {
+      const c = cur, on = !c.open;
+      if (on && !confirm(`要讓「${c.name}」的 ${c.members.length} 位學生看到「我們班」嗎？\n\n同班同學會看到彼此的姓名，還有這兩週過了幾關、精熟幾關、拿到幾枚徽章。\n看不到答錯的題目和正確率。隨時可以關掉。`)) return;
+      e.target.disabled = true;
+      try { await Save.openClass(c, on); c.open = on; if (c === cur) draw(); } catch (x) { console.warn(x); if (c === cur) { e.target.disabled = false; $('openMsg').textContent = '沒有成功：' + why(x); } }
+    };
     $('shelf').onchange = (e) => { shelf = e.target.value; bookId = ''; hw.zones = []; draw(); };
     each('[data-book]', (d) => { if (bookId !== d.book) hw.zones = []; bookId = d.book; });
     each('[data-st]', (d) => { if (!open.delete(d.st)) open.add(d.st); });
@@ -292,7 +301,7 @@
   // 前 ownN 門是自己教的；後面是管理員才看得到的、其他老師的課
   function courseList(list, ownN, box, n) {
     const made = (c) => { const d = new Date(c.creationTime || NaN); return isNaN(d) ? '' : `${d.getFullYear()} 年 ${d.getMonth() + 1} 月建立`; };
-    box(`<h2>選一門課</h2><p class="sub">建立後，學生的姓名和帳號會存進練功王國的資料庫，只有教師帳號讀得到。</p>${list.length > 12 ? `<p><label>找課程 <input id="find" type="search" placeholder="輸入課程名稱"></label> <small id="found" role="status">共 ${list.length} 門</small></p>` : ''}<ul class="courses">${list.map((c, i) => {
+    box(`<h2>選一門課</h2><p class="sub">建立後，學生的姓名和帳號會存進練功王國的資料庫，只有教師帳號讀得到（之後打開「我們班」，同班同學才看得到姓名）。</p>${list.length > 12 ? `<p><label>找課程 <input id="find" type="search" placeholder="輸入課程名稱"></label> <small id="found" role="status">共 ${list.length} 門</small></p>` : ''}<ul class="courses">${list.map((c, i) => {
       const old = classes.find((x) => x.id === c.id);
       const info = [i >= ownN ? '其他老師的課' : '', i >= ownN ? made(c) : '', old ? `已經建立，${old.members.length} 人` : ''].filter(Boolean).join('・');
       return `<li><span><b>${esc(c.name)}</b>${c.section ? '（' + esc(c.section) + '）' : ''}${info ? `<br><small>${info}</small>` : ''}</span>
@@ -335,7 +344,7 @@
         if (!confirm(`要更新「${c.name}」的名單嗎？${d.add.length ? `\n\n新增 ${d.add.length} 人：${names(d.add)}` : ''}${d.gone.length ? `\n\n移出 ${d.gone.length} 人：${names(d.gone)}（進度還在，只是不列在這個班）` : ''}`)) return say('');
       }
       say('存檔中…');
-      await Save.saveClass({ id: c.id, name: c.name, section: c.section || '', members, by: old && old.by });
+      await Save.saveClass({ id: c.id, name: c.name, section: c.section || '', members, by: old && old.by, open: old && old.open });
       await loadClasses();
       if (n === asking) await openClass(classes.find((x) => x.id === c.id));
     });

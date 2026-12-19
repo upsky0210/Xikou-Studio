@@ -60,9 +60,10 @@ function setup({ email = 'kid@st.skps.tp.edu.tw', cloud = { doc: null }, store =
         if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' });
         net.queries.push(x);
         const all = net.tables[x.c || x] || [];
-        return { docs: all.filter((d) => !x.w || x.w.v.includes(d[x.w.f])).map((d) => ({ id: d.id, data: () => d })) };
+        return { docs: all.filter((d) => !x.w || (x.w.op === 'array-contains' ? (d[x.w.f] || []).includes(x.w.v) : x.w.v.includes(d[x.w.f]))).map((d) => ({ id: d.id, data: () => d })) };
       },
       setDoc: async (ref, d) => { net.sent.push({ ref, d }); },
+      updateDoc: async (ref, d) => { net.sent.push({ ref, d, up: true }); },
       deleteDoc: async (ref) => { net.sent.push({ ref, del: true }); },
       addDoc: async (c, d) => { if (net.deny) throw Object.assign(new Error('denied'), { code: 'permission-denied' }); net.sent.push({ c, d }); return { id: 'r' + net.sent.length }; },
     },
@@ -562,12 +563,12 @@ const inCloud = (t) => JSON.parse(t.cloud.doc.json);
   assert.equal(got.get('s1@x').s.books.mn6.exp, 50);
   assert.equal((await t.Save.progressOf([])).size, 0);
   await t.Save.saveClass({ id: 'c1', name: '六年一班', members: [{ email: 's1@x', name: '甲', extra: 1 }] });
-  assert.deepEqual(plain(t.net.sent[0]), { ref: 'classes/c1', d: { name: '六年一班', section: '', by: 'teacher@skps.tp.edu.tw', emails: ['s1@x'], members: [{ email: 's1@x', name: '甲' }], updatedAt: 'TS' } });
+  assert.deepEqual(plain(t.net.sent[0]), { ref: 'classes/c1', d: { name: '六年一班', section: '', by: 'teacher@skps.tp.edu.tw', emails: ['s1@x'], members: [{ email: 's1@x', name: '甲' }], mates: [], updatedAt: 'TS' } });
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
   const keysInRules = /function goodClass[\s\S]*?hasOnly\(\[([^\]]+)\]/.exec(rules)[1].match(/\w+/g);
   assert.deepEqual(Object.keys(t.net.sent[0].d).sort(), keysInRules.sort());
   t.net.tables.classes = [{ id: 'c1', ...t.net.sent[0].d, updatedAt: ts(7) }];
-  assert.deepEqual(plain(await t.Save.classes()), [{ id: 'c1', name: '六年一班', section: '', by: 'teacher@skps.tp.edu.tw', members: [{ email: 's1@x', name: '甲' }], at: 7 }]);
+  assert.deepEqual(plain(await t.Save.classes()), [{ id: 'c1', name: '六年一班', section: '', by: 'teacher@skps.tp.edu.tw', members: [{ email: 's1@x', name: '甲' }], open: false, at: 7 }]);
   await t.Save.dropClass('c1');
   assert.deepEqual(plain(t.net.sent[1]), { ref: 'classes/c1', del: true });
   t.net.deny = true;
@@ -600,5 +601,34 @@ const inCloud = (t) => JSON.parse(t.cloud.doc.json);
   await t.Save.saveClass({ id: 'c1', name: '班', by: 'other@skps.tp.edu.tw', members: [{ email: 's1@x', name: '甲' }] });
   assert.equal(t.net.sent[0].d.by, 'other@skps.tp.edu.tw');
   console.log('23 ok 身分：老師、管理員名單');
+}
+// 24. 我們班：開關只改 mates；打開著更新名單會跟著換；學生只拿到打開的班；好消息的欄位和規則一致；移除班級先清掉好消息
+{
+  const t = setup({ email: 'teacher@skps.tp.edu.tw' });
+  await t.Save.init();
+  const c = { id: 'c1', name: '班', open: true, members: [{ email: 'kid@st.skps.tp.edu.tw', name: '甲' }, { email: 's2@x', name: '乙' }] };
+  await t.Save.saveClass(c);
+  assert.deepEqual(plain(t.net.sent[0].d.mates), ['kid@st.skps.tp.edu.tw', 's2@x']);
+  await t.Save.openClass(c, true); await t.Save.openClass(c, false);
+  assert.deepEqual(plain(t.net.sent.slice(1)), [{ ref: 'classes/c1', d: { mates: ['kid@st.skps.tp.edu.tw', 's2@x'] }, up: true }, { ref: 'classes/c1', d: { mates: [] }, up: true }]);
+  t.net.tables['classes/c1/news'] = [{ id: 'u1', email: 's2@x', json: '{}' }];
+  await t.Save.dropClass('c1');
+  assert.deepEqual(plain(t.net.sent.slice(3)), [{ ref: 'classes/c1/news/u1', del: true }, { ref: 'classes/c1', del: true }]);
+
+  const k = setup();
+  await k.Save.init();
+  const row = { name: '班', section: '', by: 'x', emails: c.members.map((m) => m.email), members: c.members, updatedAt: null };
+  k.net.tables.classes = [{ id: 'c1', ...row, mates: row.emails }, { id: 'c2', ...row, mates: [] }, { id: 'c3', ...row }];
+  assert.deepEqual(plain(await k.Save.myClasses()), [{ id: 'c1', name: '班', members: c.members }]);
+  await k.Save.saveNews('c1', '{"v":1}');
+  assert.deepEqual(plain(k.net.sent[0]), { ref: 'classes/c1/news/u1', d: { email: 'kid@st.skps.tp.edu.tw', json: '{"v":1}', updatedAt: 'TS' } });
+  const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+  assert.deepEqual(Object.keys(k.net.sent[0].d).sort(), /function goodNews[\s\S]*?hasOnly\(\[([^\]]+)\]/.exec(rules)[1].match(/\w+/g).sort());
+  k.net.tables['classes/c1/news'] = [{ id: 'u2', email: 's2@x', json: '{}', updatedAt: null }];
+  assert.deepEqual(plain(await k.Save.newsOf('c1')), [{ email: 's2@x', json: '{}' }]);
+  await k.Save.signOut(true);
+  assert.deepEqual(plain(await k.Save.myClasses()), []);
+  await assert.rejects(k.Save.saveNews('c1', '{}'), /offline/);
+  console.log('24 ok 我們班：開關、好消息');
 }
 console.log('存檔測試全部通過');

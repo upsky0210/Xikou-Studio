@@ -161,6 +161,7 @@ node tools/review-sheet.mjs drafts/抽驗清單-L07-L08.md drafts/questions-L07-
 - `teacher.html`：教師帳號登入，看一個班每個人過幾關、檢查作業（單元＋期限）、最多人第一次就答錯的題目。`teacher.html?demo=1` 是假資料的示範畫面，不登入。
 - 班級從 Google Classroom 建立一次，名單存 Firestore `classes/{課程編號}`；平常打開不用再授權 Classroom。進度是老師帳號唯讀 `progress`。
 - 畫面 `js/teacher.js`、統計 `js/class-stats.js`、示範資料 `js/teacher-demo.js`、雲端讀寫在 `js/save.js` 的「老師頁」那一段。改了統計要跑 `node tools/teacher-test.mjs`。
+- 學生看的「我們班」：老師頁每個班有一個開關（預設關）。算法 `js/our-class.js`、畫面在 `js/ui.js`、示範 `index.html?demo=class#/c`，改了要跑 `node tools/class-test.mjs`。學生讀不到同學的進度檔，只讀得到各自寫的一小份好消息（`classes/{班}/news`）。
 - 要先做的設定、發布規則、管理員名單（Firestore `staff`）：`docs/老師頁設定步驟-2026-12-19.md`。管理員的示範畫面：`teacher.html?demo=1&admin=1`。
 
 ## 3D 地圖

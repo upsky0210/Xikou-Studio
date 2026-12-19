@@ -4,7 +4,7 @@
 //       node tools/smoke-test.mjs --only phone （只跑手機；desktop 只跑電腦）
 //       node tools/smoke-test.mjs --selftest （故意在首頁塞進太寬的區塊、壞掉的圖、太小的按鈕，確認檢查抓得到）
 //       找不到 Edge 時用 --browser 指定瀏覽器路徑（Chrome 也可以）
-// 跑的流程：選角色 → 訪客 → 教材頁 → 進一本書 → 闖完一關（第 1 題故意答錯）→ 隔天的錯題複習 → 每日修練場
+// 跑的流程：選角色 → 訪客 → 教材頁 → 進一本書 → 闖完一關（第 1 題故意答錯）→ 隔天的錯題複習 → 每日修練場 → 我們班（示範）
 //           → 每一款教材、每一本書的地圖和第 1 關說明 → 斷網（把本機伺服器關掉）還能進一關作答。
 // 每一步都檢查：網頁有沒有出錯、圖有沒有破、畫面有沒有左右超出、按鈕有沒有被蓋住；手機上再看按鈕夠不夠大。
 // 截圖存在 smoke-shots/（不上傳），最後印出問題清單；沒有問題時印「自動試玩全部通過」。
@@ -88,7 +88,14 @@ async function launch() {
   };
   const send = (method, params = {}) => new Promise((r, j) => { const n = ++id; pending.set(n, { r, j }); ws.send(JSON.stringify({ id: n, method, params })); });
   const on = (method, f) => { (handlers[method] = handlers[method] || []).push(f); };
-  const close = async () => { try { ws.close(); } catch { /* 略過 */ } proc.kill(); await sleep(500); await rm(profile, { recursive: true, force: true }).catch(() => {}); };
+  // Windows 上 proc.kill() 只關得掉第一個程序，其他的會一直留著、越跑越慢：要請瀏覽器自己關，等它真的關掉
+  const close = async () => {
+    const gone = new Promise((r) => { ws.onclose = r; });
+    send('Browser.close').catch(() => {});
+    await Promise.race([gone, sleep(5000)]);
+    proc.kill();
+    await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }).catch(() => {});
+  };
   return { send, on, close };
 }
 
@@ -114,10 +121,16 @@ async function go(hash) {
 }
 // 像人一樣點：先捲到畫面中間，確認那個位置真的是這個按鈕（沒有被別的東西蓋住），再用滑鼠點下去
 async function click(sel, label = sel) {
-  const pos = await js(`(() => {
+  const pos = await js(`(async () => {
     const el = document.querySelector(${JSON.stringify(sel)});
     if (!el) return null;
     el.scrollIntoView({ block: 'center', inline: 'center' });
+    // 視窗彈出來的動畫還沒停，算出來的位置會偏：等位置連續三格沒變再按（最多等 1.5 秒）
+    const at = () => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width].map(Math.round).join(); };
+    for (let last = at(), same = 0, end = performance.now() + 1500; same < 3 && performance.now() < end;) {
+      await new Promise((ok) => setTimeout(ok, 30));
+      const now = at(); same = now === last ? same + 1 : 0; last = now;
+    }
     const r = el.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const hit = document.elementFromPoint(x, y);
@@ -305,6 +318,31 @@ async function tour() {
       if (!/\+\s*20/.test(t)) report('修練場結算沒有 +20 EXP');
     }
   }
+
+  // 我們班（示範資料，不連雲端）：首頁入口 → 看板 → 過一關，結算要說加了幾點
+  step = '我們班';
+  await go('#/');
+  await waitFor(has('#classSlot'), '首頁');
+  if (await js(`!!document.querySelector('#classSlot a')`)) report('沒登入卻看得到我們班');
+  await cdp.send('Page.navigate', { url: SITE + 'index.html?demo=class' });
+  await sleep(1000);
+  if (await waitFor(has('a.class-card'), '首頁的我們班')) {
+    await check(); await shot('我們班-首頁');
+    await click('a.class-card', '我們班');
+    await waitFor(has('.energy-box'), '班級能量');
+    await check(); await shot('我們班');
+    await go('#/p/mn6/mn6-03');
+    if (await waitFor(has('#start'), '第 3 關說明')) {
+      await check();
+      await click('#start', '開始闖關');
+      await playAll({ shots: 0 });
+      const t = await js(`(document.querySelector('.banner.energy') || {}).innerText || ''`);
+      if (!/加了 2 點班級能量/.test(t)) report('結算沒有說加了 2 點班級能量', t);
+      await check(); await shot('我們班-結算');
+    }
+  }
+  await cdp.send('Page.navigate', { url: SITE });
+  await sleep(1000);
 
   // 每一款教材、每一本書：地圖、第一區、第 1 關說明
   for (const sh of await js('window.SHELVES.map((s) => s.id)')) {

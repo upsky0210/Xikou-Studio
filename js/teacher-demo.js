@@ -51,6 +51,7 @@
     async role() { return { teacher: true, all: admin }; },
     async classes() { return copy(list); },
     async saveClass(c) { list = list.filter((x) => x.id !== c.id).concat({ ...copy(c), by: c.by || me, at: Date.now() }); },
+    async openClass(c, on) { list.find((x) => x.id === c.id).open = on; },
     async dropClass(id) { list = list.filter((x) => x.id !== id); },
     async progressOf(emails) { return new Map(emails.filter((e) => progress.has(e)).map((e) => [e, progress.get(e)])); },
   };
