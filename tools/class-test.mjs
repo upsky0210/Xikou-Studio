@@ -30,7 +30,8 @@ const p = plain(C.pack(state, NOW));
 assert.deepEqual(p, { v: 1, days: {
   [DAY]: { d: 1, b: { mn5: [1, 1, 1] } },
   [DAY - 11]: { d: 0, b: { mn5: [1, 0, 0] } },
-  [DAY - 5]: { d: 0, b: { mn5: [0, 1, 0] } } } });
+  [DAY - 5]: { d: 0, b: { mn5: [0, 1, 0] } } },
+  w: { [DAY - 5]: 4, [DAY - 12]: 1, [DAY - 19]: 1, [DAY - 33]: 1 } });      // 這學期每一週幾點，舊的週次也在
 assert.ok(!/first|hints|fix|exp|ok/.test(JSON.stringify(p)));
 assert.equal(C.mine(state, NOW), 4);      // 今天 過關＋精熟＋修練場，星期一精熟；徽章不另外加
 assert.deepEqual(plain(C.pack(null, NOW)), { v: 1, days: {} });
@@ -43,6 +44,7 @@ assert.deepEqual(rd({ v: 1, days: { [DAY]: { d: 99, b: { mn5: [1e9, 2, 0] } } } 
 // 玩得最兇的兩週也放得進規則的 4000 字
 const full = { v: 1, days: {} };
 for (let d = DAY - 13; d <= DAY; d++) full.days[d] = { d: 3, b: Object.fromEntries(Array.from({ length: 15 }, (_, i) => ['mn' + i, [9, 9, 3]])) };
+full.w = Object.fromEntries(Array.from({ length: 27 }, (_, i) => [DAY - 5 - i * 7, 200]));
 assert.ok(JSON.stringify(full).length < 4000, String(JSON.stringify(full).length));
 
 // 4. 一個班：名單以外的人不算、同帳號兩份取多的、沒玩的人不列、門檻進位到 5 的倍數
@@ -63,4 +65,36 @@ const none = plain(C.board(m, [], '甲', B, NOW));
 assert.deepEqual([none.week, none.got, none.next, none.news], [0, 0, 5, []]);
 const all = plain(C.board(m, [doc('甲', { [DAY]: { d: 0, b: { mn5: [15, 0, 0] } } })], '甲', B, NOW));
 assert.deepEqual([all.got, all.next], [3, 0]);
+
+// 5. 學期和每週的地點：上學期 8/1、下學期 2/1 起；一學期每週不同；代號都是畫得出來的地形
+const D = (s) => C.dayOf(tw(s + 'T12:00:00'));
+assert.equal(C.termStart(D('2026-12-14')), D('2026-08-03'));
+assert.equal(C.termStart(D('2027-01-25')), D('2026-08-03'));
+assert.equal(C.termStart(D('2027-02-01')), D('2027-02-01'));
+assert.equal(C.termStart(D('2027-07-26')), D('2027-02-01'));
+assert.equal(C.termStart(D('2027-08-02')), D('2027-08-02'));
+for (const [a, b] of [['2026-08-03', '2027-02-01'], ['2027-02-01', '2027-08-02'], ['2027-08-02', '2028-02-07']]) {
+  const seen = [];
+  for (let k = D(a); k < D(b); k += 7) seen.push(C.placeOf(k));
+  assert.ok(seen.length >= 26 && seen.every(Boolean) && new Set(seen).size === seen.length, a);
+}
+const tctx = {}; tctx.window = tctx; vm.createContext(tctx);
+vm.runInContext(fs.readFileSync(new URL('../js/terrain.js', import.meta.url), 'utf8'), tctx);
+for (const k of C.PLACES) assert.ok(tctx.Terrain.TERRAINS[k] && fs.existsSync(new URL(`../img/zone/${k}.webp`, import.meta.url)), k);
+
+// 6. 旗子牆：只列升過旗的週次，全班合計；亂寫的不算；同帳號兩份取多的；這週的旗子算進合計
+const MON = C.monday(DAY), wdoc = (email, w, days = {}) => ({ email, json: JSON.stringify({ v: 1, days, w }) });
+const wall = plain(C.board(m, [
+  wdoc('甲', { [MON - 14]: 4, [MON - 21]: 4, [MON - 28]: 9, [MON]: 99, [MON - 7]: 99, [MON + 7]: 99, [MON - 13]: 99, [MON - 700]: 99, x: 99 }, { [DAY]: { d: 0, b: { mn5: [5, 0, 0] } }, [MON - 1]: { d: 0, b: { mn5: [5, 5, 0] } } }),
+  wdoc('乙', { [MON - 14]: 1, [MON - 28]: 1e9 }), wdoc('乙', {}), wdoc('丙', { [MON - 21]: -5, [MON - 35]: '9' }), wdoc('轉走的人', { [MON - 21]: 50 }),
+], '甲', B, NOW));
+assert.deepEqual(wall.wall.map((x) => [x.mon, x.got]), [[MON - 7, 2], [MON - 14, 1], [MON - 28, 3]]);
+assert.equal(wall.got, 1); assert.equal(wall.flags, 7); assert.equal(wall.week, 5);
+assert.equal(wall.place, C.placeOf(MON)); assert.equal(wall.wall[0].place, C.placeOf(MON - 7));
+// 學期第一週：上週是上學期的，不上牆
+const n2 = tw('2027-02-02T09:00:00');
+assert.deepEqual(plain(C.board(m, [doc('甲', { [C.dayOf(n2) - 3]: { d: 0, b: { mn5: [15, 0, 0] } } })], '甲', B, n2)).wall, []);
+assert.deepEqual([none.wall, none.flags], [[], 0]);
+// 自己整理的好消息，過兩週以後放上看板，點數接得起來
+assert.equal(plain(C.board(m, [{ email: '甲', json: JSON.stringify({ ...C.pack(state, NOW), w: { ...C.pack(state, NOW).w, [MON]: 5 } }) }], '甲', B, NOW + 14 * 86400000)).wall[0].mon, MON);
 console.log('我們班測試全部通過');

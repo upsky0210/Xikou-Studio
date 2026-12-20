@@ -728,9 +728,41 @@ body.mode-flat .zpanel { position: fixed; }
 .energy-bar .goal svg { display: block; width: 34px; height: 34px; fill: currentColor; }
 .energy-bar .goal.got { color: var(--ruby-2); }
 .energy-bar .goal small { position: absolute; top: 48px; left: 8px; transform: translateX(-50%); font-size: 14px; font-weight: 900; color: var(--ink-2); }
-.energy-next { margin: 0; font-size: 18px; font-weight: 700; }
+.energy-next { margin: 0; font-size: 18px; font-weight: 700; text-wrap: balance; }
 .energy-next small { display: block; font-size: 14px; color: var(--ink-2); }
 .energy-mine { margin: 6px 0 0; font-size: 16px; }
+.class-demo span { display: block; }
+.class-demo a { display: inline-block; min-width: 42px; margin: 2px; padding: 6px 8px; border-radius: 8px; background: #fff; border: 2px solid var(--gold-3); }
+.class-demo a[aria-current] { background: var(--gold); }
+/* 這週的佈景（2026-12-20）：沒揭曉是剪影，1 面旗子白天、2 面夜空煙火 */
+.scene { position: relative; display: grid; place-items: center; height: 220px; margin: 0 0 10px; border-radius: 14px; overflow: hidden; background: linear-gradient(#8ccbff, #dff2ff 75%); }
+.scene img { position: relative; height: 180px; width: 180px; margin-bottom: 26px; object-fit: contain; }
+.scene p { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 4px 8px; background: rgba(26, 34, 70, .82); color: #fff; font-size: 16px; font-weight: 700; }
+.scene.got0 { background: linear-gradient(#c3cadb, #e6e9f1); }
+.scene.got0 img { filter: brightness(0); opacity: .28; }
+.scene .q { position: absolute; top: 34px; font-size: 80px; line-height: 1.2; font-weight: 900; color: #fff; text-shadow: 0 3px 0 var(--frame); }
+.scene.got2, .scene.got3 { background: linear-gradient(#17204f, #4a55a8 85%); }
+.sparks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sparks g { transform-box: fill-box; transform-origin: center; animation: spark 2.6s ease-out var(--d) infinite backwards; }
+@keyframes spark { 0% { transform: scale(.1); opacity: 0; } 25% { opacity: 1; } 60% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
+.gifts { display: grid; gap: 6px; margin: 12px 0; padding: 0; list-style: none; text-align: left; }
+.gifts li { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 12px; background: #fff; font-size: 16px; }
+.gifts b { flex: none; min-width: 58px; font-weight: 900; }
+.gifts .ico { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #d5d9e4; color: var(--ink-2); font-size: 16px; }
+.gifts .got { background: #e2f7ec; font-weight: 700; }
+.gifts .got .ico { background: var(--jade-2); color: #fff; }
+.wall-sum { margin: 0 0 12px; }
+.wall-sum b { font-size: 24px; font-weight: 900; color: var(--ruby-2); }
+.medals.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 8px; }
+.wall .medal { position: relative; z-index: 0; }
+.wall .medal small { font-size: 14px; color: var(--ink-2); }
+.wall .medal b { margin-top: 12px; font-size: 16px; }
+.wall .medal.part .disc { border-color: #fff; }
+.wall .medal.part .disc::after { display: none; }
+.flag3 { display: inline-flex; gap: 2px; font-size: 18px; color: #c3c8d6; }
+.flag3 i { display: inline-flex; }
+.flag3 i svg { width: 1em; height: 1em; fill: currentColor; }
+.flag3 .on { color: var(--ruby-2); }
 .classbook h3 { margin: 18px 0 8px; font-size: 19px; font-weight: 900; }
 .class-people { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .class-people b { padding: 3px 12px; border-radius: 99px; background: #e2f7ec; font-size: 16px; font-weight: 700; }

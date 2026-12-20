@@ -1114,7 +1114,7 @@
   async function shareNews() {
     const news = OurClass.pack(state), text = JSON.stringify(news);
     await Promise.all(classes.map(async (c) => {
-      if (sent[c.id] === text || (!sent[c.id] && !Object.keys(news.days).length)) return;
+      if (sent[c.id] === text || (!sent[c.id] && !Object.keys(news.days).length && !news.w)) return;
       const old = sent[c.id];
       sent[c.id] = text;
       try { await classApi().saveNews(c.id, text); delete newsCache[c.id]; } catch (e) { console.warn('好消息沒存上', e); if (sent[c.id] === text) sent[c.id] = old; }
@@ -1136,6 +1136,29 @@
     const a = x.b.map(([id, done, star, badge]) => `${esc(bookTitle(id))}${[done && `過了 ${done} 關`, star && `精熟 ${star} 關`, badge && `拿到 ${badge} 枚徽章`].filter(Boolean).join('、')}`);
     if (x.d) a.push('做完每日修練場');
     return a.join('；');
+  }
+  // 這週的佈景：第 1 面旗子揭開神祕地點、第 2 面放煙火、第 3 面全班拿到紀念徽章
+  const SPARKS = [[104, 54, 34, '#ffcb3d'], [298, 48, 36, '#ff8a94'], [92, 122, 22, '#7fe3b8'], [306, 120, 22, '#a9b8ff'], [160, 28, 20, '#ffffff']];
+  function classScene(v) {
+    const t = Terrain.get(v.place), name = v.got ? `這週的地點：${t.label}` : '這週的神祕地點還沒揭曉';
+    const fire = v.got > 1 ? `<svg class="sparks" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SPARKS.map(([x, y, r, c], k) =>
+      `<g style="--d:${k * 0.45}s" stroke="${c}" stroke-width="4" stroke-linecap="round">${Array.from({ length: 10 }, (_, i) => {
+        const a = (i * Math.PI) / 5, p = (n) => `${(x + Math.cos(a) * r * n).toFixed(1)}" y="${(y + Math.sin(a) * r * n).toFixed(1)}`;
+        return `<line x1="${p(0.4).replace('y=', 'y1=')}" x2="${p(1).replace('y=', 'y2=')}"/>`;
+      }).join('')}</g>`).join('')}</svg>` : '';
+    return `<div class="scene got${v.got}">${fire}<img src="${t.img}" alt="">${v.got ? '' : '<span class="q" aria-hidden="true">?</span>'}<p>${name}</p></div>`;
+  }
+  const weekLabel = (mon) => { const d = new Date(mon * 86400000); return `${d.getUTCMonth() + 1}/${d.getUTCDate()} 那週`; };
+  const flagRow = (n) => `<span class="flag3" role="img" aria-label="${n} 面旗子">${[1, 2, 3].map((i) => `<i${i <= n ? ' class="on"' : ''}>${ICON.flag}</i>`).join('')}</span>`;
+  function weekMedal(x, cls = '') {
+    const t = Terrain.get(x.place);
+    return `<div class="medal ${x.got > 2 ? '' : 'part'} ${cls}" style="${accVars(t.color)}"><span class="disc"><img src="${t.img}" alt=""></span><b>${t.label}</b>${flagRow(x.got)}<small>${weekLabel(x.mon)}</small></div>`;
+  }
+  function classGifts(v) {
+    const place = Terrain.get(v.place).label;
+    const list = [['揭開這週的神祕地點', `揭開了：${place}`], ['夜空放煙火', '煙火放起來了'], ['全班拿到這週的紀念徽章', '全班拿到紀念徽章']];
+    return `<ol class="gifts">${list.map(([no, yes], i) => `<li class="${i < v.got ? 'got' : ''}"><span class="ico">${i < v.got ? ICON.check : ICON.lock}</span>
+      <b>${v.goals[i]} 點</b><span>${i < v.got ? yes : no}</span></li>`).join('')}</ol>`;
   }
   async function renderClass(id, seq) {
     setMode('title');
@@ -1172,21 +1195,26 @@
     const top = v.goals[2], pct = (n) => Math.min(100, (n / top) * 100);
     const name = (x) => (x.me ? `<b class="me">${esc(x.name)}（你）</b>` : `<b>${esc(x.name)}</b>`);
     frame(`
-      ${CLASS_DEMO ? '<p class="class-demo">示範畫面：班級和同學都是假的</p>' : ''}
+      ${CLASS_DEMO ? `<p class="class-demo">示範畫面：班級和同學都是假的<span>看升起 ${[0, 1, 2, 3].map((n) => `<a href="?demo=class&flags=${n}#/c"${n === v.got ? ' aria-current="true"' : ''}>${n}</a>`).join('')} 面旗子</span></p>` : ''}
       <h2>${esc(c.name)}</h2>
       ${classes.length > 1 ? `<div class="row class-tabs">${classes.map((x) => `<a class="btn${x === c ? ' gold' : ''}" href="#/c/${encodeURIComponent(x.id)}"${x === c ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}</div>` : ''}
       <div class="energy-box">
+        ${classScene(v)}
         <p class="energy-num"><span>這週的班級能量</span><b>${v.week}</b></p>
         <div class="energy-bar" role="img" aria-label="這週 ${v.week} 點，三面旗子在 ${v.goals.join('、')} 點，升起 ${v.got} 面">
           <div class="track"><i style="width:${pct(v.week)}%"></i></div>
           ${v.goals.map((g, i) => `<span class="goal${i < v.got ? ' got' : ''}" style="left:${pct(g)}%">${ICON.flag}<small>${g}</small></span>`).join('')}
         </div>
         <p class="energy-next">${v.next ? `再 <b>${v.next - v.week}</b> 點，升起第 ${v.got + 1} 面旗子` : '三面旗子都升起來了，全班好厲害！'}${v.last ? `<small>上週全班 ${v.last} 點</small>` : ''}</p>
+        ${classGifts(v)}
         <p class="energy-mine">${v.mine ? `你這週加了 <b>${v.mine}</b> 點` : '你這週還沒加到能量，過一關就有！'}</p>
       </div>
       <ul class="rules class-rule">
         <li><span class="ico jade">${ICON.flag}</span>過一關 +1、精熟一關 +1、做完一天的每日修練場 +1。星期一重新開始。</li>
       </ul>
+      <h3>旗子牆</h3>
+      <p class="wall-sum">${v.flags ? `這學期全班一共升起 <b>${v.flags}</b> 面旗子` : '升起第一面旗子，這週的地點就會留在這裡'}</p>
+      ${v.got || v.wall.length ? `<div class="medals wall">${v.got ? weekMedal({ mon: OurClass.monday(OurClass.dayOf(Date.now())), got: v.got, place: v.place }, 'now') : ''}${v.wall.map((x) => weekMedal(x)).join('')}</div>` : ''}
       ${v.helpers.length ? `<h3>這週一起出力的同學（${v.helpers.length} 位）</h3><p class="class-people">${v.helpers.map(name).join('')}</p>` : ''}
       <h3>班上的好消息</h3>
       ${v.news.length ? [...new Set(v.news.map((x) => x.day))].map((day) => {

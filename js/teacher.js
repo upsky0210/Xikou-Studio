@@ -130,7 +130,7 @@
       </div>
       <div id="import"></div>
       <div class="note ourclass"><span><b>學生看的「我們班」：${cur.open ? '打開了' : '沒有打開'}</b><br>
-        <small>${cur.open ? '這個班的學生登入後，首頁會有「我們班」。' : '打開後，同班同學會看到彼此的姓名，還有這兩週每天過了幾關、精熟幾關、拿到幾枚徽章。'}看不到答錯的題目、正確率和等級，也不排名。　<a href="index.html?demo=class#/c" target="_blank" rel="noopener">看示範畫面</a></small></span>
+        <small>${cur.open ? '這個班的學生登入後，首頁會有「我們班」。' : '打開後，同班同學會看到彼此的姓名，還有這兩週每天過了幾關、精熟幾關、拿到幾枚徽章，以及這學期全班每週升起幾面旗子。'}看不到答錯的題目、正確率和等級，也不排名。　<a href="index.html?demo=class#/c" target="_blank" rel="noopener">看示範畫面</a></small></span>
         <button id="open" type="button"${cur.open ? '' : ' class="main"'}>${cur.open ? '關掉' : '打開給學生看'}</button><small id="openMsg" role="status"></small></div>
       <p class="sub">${students.length} 位學生，${used} 位用學校帳號玩過。名單是 ${when(cur.at) || '剛剛'} 從 Classroom 讀的（${esc(cur.by)}）。</p>
       <div class="bar" role="group" aria-label="選教材和課本">

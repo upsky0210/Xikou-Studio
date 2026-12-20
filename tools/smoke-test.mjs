@@ -343,6 +343,16 @@ async function tour() {
     await click('a.class-card', '我們班');
     await waitFor(has('.energy-box'), '班級能量');
     await check(); await shot('我們班');
+    // 升起 0～3 面旗子：佈景、獎勵清單、旗子牆
+    for (const n of [0, 1, 2, 3]) {
+      step = `我們班 ${n} 面旗子`;
+      await cdp.send('Page.navigate', { url: SITE + `index.html?demo=class&flags=${n}#/c` });
+      await waitFor(has(`.scene.got${n}`), '佈景');
+      const s = await js(`({ got: document.querySelectorAll('.gifts .got').length, spark: !!document.querySelector('.sparks'), now: document.querySelectorAll('.wall .now .flag3 .on').length, medal: !!document.querySelector('.wall .now:not(.part)'), wall: document.querySelectorAll('.wall .medal').length })`);
+      if (s.got !== n || s.spark !== n > 1 || s.now !== n || s.medal !== n > 2 || !s.wall) report('旗子的獎勵不對', JSON.stringify(s));
+      await check(); await shot(`我們班-${n}面旗子`);
+    }
+    step = '我們班結算';
     await go('#/p/mn6/mn6-03');
     if (await waitFor(has('#start'), '第 3 關說明')) {
       await check();
