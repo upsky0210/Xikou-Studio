@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" font-family="PingFang TC, 'Microsoft JhengHei', 'Noto Sans TC', sans-serif" font-size="16" font-weight="700">
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0342c"/></marker></defs>
+<rect width="360" height="220" fill="#fff"/>
+
+<path d="M0 150 H200 V220 H0 Z" fill="#5aa9e6"/>
+<path d="M40 220 L72 160 L112 152 L222 146 L230 120 L224 88 L236 40 L262 34 L360 28 V220 Z" fill="#b08d62" stroke="#8c6d49" stroke-width="2"/>
+<path d="M236 62 L360 54 M228 96 L360 86 M230 122 L360 118 M100 174 L360 152 M70 198 L360 184" stroke="#8c6d49" stroke-width="1.5" fill="none"/>
+<path d="M236 40 L262 34 L360 28 V20 L262 25 Z" fill="#8fbf5a"/>
+<path d="M58 150 C60 122 88 118 96 134 C84 132 82 144 92 152 Z" fill="#5aa9e6" stroke="#2f7fc4" stroke-width="2"/>
+<text x="26" y="178" text-anchor="middle" dominant-baseline="central" font-size="17" fill="#fff">海</text><path d="M20 122 H60" fill="none" stroke="#d0342c" stroke-width="4" stroke-linecap="round" marker-end="url(#a)"/><text x="44" y="100" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#d0342c">海浪</text>
+<line x1="190" y1="62" x2="228" y2="76" stroke="#2b2b2b" stroke-width="2"/><circle cx="228" cy="76" r="3.5" fill="#2b2b2b"/><circle cx="176" cy="56" r="15" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><text x="176" y="56" text-anchor="middle" dominant-baseline="central" font-size="17" fill="#2b2b2b">甲</text>
+<line x1="158" y1="116" x2="158" y2="149" stroke="#2b2b2b" stroke-width="2"/><circle cx="158" cy="149" r="3.5" fill="#2b2b2b"/><circle cx="158" cy="102" r="15" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><text x="158" y="102" text-anchor="middle" dominant-baseline="central" font-size="17" fill="#2b2b2b">乙</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" font-family="PingFang TC, 'Microsoft JhengHei', 'Noto Sans TC', sans-serif" font-size="16" font-weight="700">
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0342c"/></marker></defs>
+<rect width="360" height="240" fill="#fff"/>
+
+<rect width="360" height="240" fill="#cfe3a8"/>
+<path d="M56 -40 C150 30 262 40 262 118 S150 206 30 272" fill="none" stroke="#b08d62" stroke-width="54"/>
+<path d="M56 -40 C150 30 262 40 262 118 S150 206 30 272" fill="none" stroke="#5aa9e6" stroke-width="46"/>
+<path d="M140 28 C200 44 262 60 262 118 S190 186 128 216" fill="none" stroke="#d0342c" stroke-width="4" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="314" cy="118" r="15" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><text x="314" y="118" text-anchor="middle" dominant-baseline="central" font-size="17" fill="#2b2b2b">甲</text><circle cx="206" cy="118" r="15" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><text x="206" y="118" text-anchor="middle" dominant-baseline="central" font-size="17" fill="#2b2b2b">乙</text>
+<text x="52" y="36" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#2b2b2b">上游</text><text x="36" y="208" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#2b2b2b">下游</text><text x="306" y="196" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#d0342c">紅色箭頭：</text><text x="306" y="215" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#d0342c">河水流向</text>
+</svg>

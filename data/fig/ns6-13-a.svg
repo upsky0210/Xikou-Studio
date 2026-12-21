@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 236" width="360" height="236" font-family="PingFang TC, 'Microsoft JhengHei', 'Noto Sans TC', sans-serif" font-size="16" font-weight="700">
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0342c"/></marker></defs>
+<rect width="360" height="236" fill="#fff"/>
+
+<path d="M20 48 C50 66 62 118 104 134 S190 160 226 170 S290 178 306 180 L360 206 L360 226 L10 226 L10 42 Z" fill="#c9a26b" stroke="#8c6d49" stroke-width="2"/>
+<path d="M306 180 L360 180 L360 206 Z" fill="#2f7fc4"/>
+<path d="M20 48 C50 66 62 118 104 134 S190 160 226 170 S290 178 306 180" fill="none" stroke="#5aa9e6" stroke-width="9" stroke-linecap="round"/>
+<path d="M112 104 C140 118 160 122 192 130" fill="none" stroke="#d0342c" stroke-width="4" stroke-linecap="round" marker-end="url(#a)"/><text x="172" y="98" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#d0342c">河水流向</text>
+<line x1="66" y1="44" x2="54" y2="84" stroke="#2b2b2b" stroke-width="2"/><circle cx="54" cy="84" r="3.5" fill="#2b2b2b"/><circle cx="72" cy="32" r="15" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><text x="72" y="32" text-anchor="middle" dominant-baseline="central" font-size="17" fill="#2b2b2b">甲</text>
+<line x1="168" y1="186" x2="168" y2="156" stroke="#2b2b2b" stroke-width="2"/><circle cx="168" cy="156" r="3.5" fill="#2b2b2b"/><circle cx="168" cy="200" r="15" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><text x="168" y="200" text-anchor="middle" dominant-baseline="central" font-size="17" fill="#2b2b2b">乙</text>
+<line x1="290" y1="142" x2="290" y2="176" stroke="#2b2b2b" stroke-width="2"/><circle cx="290" cy="176" r="3.5" fill="#2b2b2b"/><circle cx="290" cy="128" r="15" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><text x="290" y="128" text-anchor="middle" dominant-baseline="central" font-size="17" fill="#2b2b2b">丙</text>
+<text x="334" y="160" text-anchor="middle" dominant-baseline="central" font-size="16" fill="#2f7fc4">海</text><text x="40" y="204" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#2b2b2b">山區</text>
+</svg>
