@@ -185,6 +185,7 @@
   let routeSeq = 0;
 
   const persist = () => Save.save(state);
+  if (RPG) RPG.use(() => state);          // 寵物的選擇存在進度裡：讓 js/rpg.js 隨時拿得到最新的一份
 
   /* ---------- 顏色小工具（區域的代表色 → 淺色、深色） ---------- */
   function mix(hex, to, t) {

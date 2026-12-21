@@ -1,17 +1,16 @@
 /* RPG（2026-12-21 老師決定給所有人，以前網址要加 ?rpg=1）：寵物蛋、答題時的戰鬥區、結算時的星光。
    規則見 docs/RPG玩法規劃-2026-11-23.md 第六～八節；星光怎麼算在 js/engine.js（starTotal、starterGrowth）。
    第一版只有起始寵物（三選一）和一種迷霧怪；沒有音效。
-   選了哪一隻寵物只存在這台裝置（localStorage），不寫進雲端進度；
-   寵物長多大是從作答紀錄算的，所以換裝置、重選寵物都不會少。
+   選了哪一隻寵物、長大的路、閃亮版存在進度的 pet 欄位（2026-12-21 起，格式和合併規則見 js/save.js），
+   登入時跟著帳號走，訪客就存在這台裝置；寵物長多大是從作答紀錄算的，所以換裝置、重選寵物都不會少。
    ui.js 呼叫這裡的地方：首頁（homeHTML / bindHome）、答題畫面（mark、battleHTML）、結算（resultHTML）。
    2026-12-04 加「寵物小屋」（點首頁的寵物卡）：成年後每 100 星光多一顆星、每顆星解鎖一個動作；
    一本書全部精熟，寵物變閃亮版（金色光圈＋閃光）。
    同一天再加「長大的路」：少年時在寵物小屋選森林守護者或星空守護者，成年後長成那個樣子（img/pet/<id>-2-<路>.webp）；
-   成年以前可以改，成年以後就定了。選了哪條路也只存這台裝置（xk-rpg-path，每隻寵物各記各的）。
+   成年以前可以改，成年以後就定了。每隻寵物各記各的。
    試玩開關：網址加 ?try=1 時，寵物小屋最下面多一排按鈕，可以直接變寶寶／少年／成年、多一顆星、閃亮版。
    只是在畫面上加減星光（存在這台裝置的 xk-rpg-try），不會改到作答紀錄；網址沒有 try=1 時一律照真的進度。 */
 (function () {
-  const PET_KEY = 'xk-rpg-pet';
   const PETS = [
     { id: 'bear', name: '小黑熊', sign: '胸前有 V 字白紋', mood: '穩重' },
     { id: 'magpie', name: '小藍鵲', sign: '紅嘴巴、長尾巴', mood: '活潑' },
@@ -27,19 +26,36 @@
     { id: 'heart', name: '比愛心', at: 4 },
     { id: 'rain', name: '星光雨', at: 5 },
   ];
-  const SHINY_KEY = 'xk-rpg-shiny';
   // 成年的兩條路（造型在 js/3d/pets.js 的 PATHS／DECOR）
   const PATHS = [
     { id: 'forest', name: '森林守護者', sign: '頭上戴葉子花冠' },
     { id: 'star', name: '星空守護者', sign: '額頭有一顆金星' },
   ];
-  const PATH_KEY = 'xk-rpg-path';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 
-  function petId() { try { const v = localStorage.getItem(PET_KEY); return PETS.some((p) => p.id === v) ? v : null; } catch { return null; } }
-  function setPet(id) { try { localStorage.setItem(PET_KEY, id); } catch { /* 私密模式：這次開著有效就好 */ } mem = id; }
-  let mem = null;
-  const pet = () => PETS.find((p) => p.id === (petId() || mem)) || null;
+  /* 寵物資料：st 是現在的進度（ui.js 的 state）。別台裝置的進度併進來時 ui.js 會換成新的一份，
+     所以每次要讀、要改都用 now() 拿最新的，不要把舊的 state 留著用。 */
+  let now = () => ({ books: {} });
+  const data = () => now().pet || {};
+  function change(f) { const s = now(); s.pet = s.pet || {}; f(s.pet); Save.save(s, { now: true }); }
+  const pet = () => { const v = data().pick; return (v && PETS.find((p) => p.id === v.id)) || null; };
+  const setPet = (id) => change((d) => { d.pick = { id, at: Date.now() }; });
+  /* 2026-12-21 以前選的寵物和路只記在這台裝置（xk-rpg-*）。訪客：搬進這台的進度。
+     登入的人不搬：共用的電腦上，那可能是別人選的。 */
+  function adoptOld() {
+    try {
+      const id = localStorage.getItem('xk-rpg-pet');
+      if (!id || Save.user) return;
+      if (!now().pet && PETS.some((p) => p.id === id)) {
+        let w = {}; try { w = JSON.parse(localStorage.getItem('xk-rpg-path') || '{}') || {}; } catch { /* 壞掉就不搬 */ }
+        change((d) => {
+          d.pick = { id, at: Date.now() };
+          for (const p of PETS) if (PATHS.some((x) => x.id === w[p.id])) { d.paths = d.paths || {}; d.paths[p.id] = { id: w[p.id], at: Date.now() }; }
+        });
+      }
+      for (const k of ['xk-rpg-pet', 'xk-rpg-path', 'xk-rpg-shiny']) localStorage.removeItem(k);
+    } catch { /* 沒關係 */ }
+  }
   // 過了任何一關就孵出來（從作答紀錄看，換裝置也一樣）
   const realHatched = (state) => Object.values(state.books || {}).some((b) => Object.values(b.levels || {}).some((l) => l.done));
 
@@ -53,25 +69,29 @@
   const growthOf = (state) => Engine.growth(starNow(state), Engine.STARTER_STEPS);
   const rankNow = (state) => Engine.rankOf(starNow(state), Engine.STARTER_STEPS[1]);
   const img = (p, stage) => `img/pet/${p.id}-${stage}.webp`;
-  function paths() { try { const v = JSON.parse(localStorage.getItem(PATH_KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } }
-  const pathOf = (p) => PATHS.find((w) => w.id === paths()[p.id]) || null;
-  function setPath(p, id) { const v = paths(); v[p.id] = id; try { localStorage.setItem(PATH_KEY, JSON.stringify(v)); } catch { /* 沒關係 */ } }
+  const pathOf = (p) => { const v = (data().paths || {})[p.id]; return (v && PATHS.find((w) => w.id === v.id)) || null; };
+  const setPath = (p, id) => change((d) => { d.paths = d.paths || {}; d.paths[p.id] = { id, at: Date.now() }; });
   // 現在這隻寵物的圖：成年又選了路，就用那條路的樣子
   const petImg = (p, stage) => (stage === 2 && pathOf(p) ? `img/pet/${p.id}-2-${pathOf(p).id}.webp` : img(p, stage));
 
-  /* 閃亮版：哪幾本書全部精熟了。要有題目資料才算得出來，所以算過的記在這台裝置（只是暫存，
-     換裝置時，打開首頁會把有徽章的書載入再算一次）。 */
-  function shinyBooks() { try { const v = JSON.parse(localStorage.getItem(SHINY_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
-  function addShiny(id) { const l = shinyBooks(); if (l.includes(id)) return false; l.push(id); try { localStorage.setItem(SHINY_KEY, JSON.stringify(l)); } catch { /* 沒關係 */ } return true; }
+  /* 閃亮版：哪幾本書全部精熟了。要有題目資料才算得出來，所以算過的記下來；
+     打開首頁時會把有徽章、還沒記的書載入再算一次。拿到了就不收回（以後那本書加新關卡也一樣）。 */
+  const shinyBooks = () => Object.keys(data().shiny || {});
+  function addShiny(id) { if (shinyBooks().includes(id)) return false; change((d) => { d.shiny = d.shiny || {}; d.shiny[id] = Date.now(); }); return true; }
   const bookTitle = (id) => { const b = (window.BOOKS || []).find((x) => x.id === id); return b ? b.title : id; };
   const checked = {};
   async function refreshShiny(state) {
     let changed = false;
+    const me = (Save.user && Save.user.uid) || '';     // 同一個分頁換人登入：各算各的
     for (const [id, b] of Object.entries(state.books || {})) {
       const n = Object.keys(b.badges || {}).length;
-      if (!n || shinyBooks().includes(id) || checked[id] === n || !(window.BOOKS || []).some((x) => x.id === id)) continue;
-      checked[id] = n;
-      try { if (Engine.bookComplete(state, await Loader.loadBook(id))) changed = addShiny(id) || changed; } catch { /* 下次再算 */ }
+      if (!n || shinyBooks().includes(id) || checked[me + id] === n || !(window.BOOKS || []).some((x) => x.id === id)) continue;
+      checked[me + id] = n;
+      try {
+        const book = await Loader.loadBook(id);
+        if (((Save.user && Save.user.uid) || '') !== me) return false;      // 載入題目的時候換人了
+        if (Engine.bookComplete(now(), book)) changed = addShiny(id) || changed;
+      } catch { /* 下次再算 */ }
     }
     return changed;
   }
@@ -80,9 +100,8 @@
   const unlocked = (rank, adult) => MOVES.filter((m) => m.at === 0 || (adult && rank >= m.at));
 
   /* ---------- 首頁：寵物卡（還沒選就是「選一顆寵物蛋」；孵出來以後點了打開寵物小屋） ---------- */
-  let lastState = null;
   function homeHTML(state) {
-    lastState = state;
+    adoptOld();
     const p = pet();
     if (!p) return `<button class="pet-chip pick" id="rpgPet" type="button"><img src="img/pet/bear-egg.webp" alt=""><span><small>你的寵物</small><b>選一顆寵物蛋</b></span></button>`;
     if (!hatched(state)) return `<button class="pet-chip" id="rpgPet" type="button"><img src="${img(p, 'egg')}" alt=""><span><small>你的寵物蛋</small><b>${esc(p.name)}的蛋</b><em>過一關就會孵出來</em></span></button>`;
@@ -94,9 +113,8 @@
   function bindHome(root, rerender) {
     const b = root.querySelector('#rpgPet');
     if (!b) return;
-    const st = lastState;
-    b.onclick = () => (pet() && st && (hatched(st) || TRY) ? openRoom(st, rerender) : openPick(rerender));   // 試玩開關：蛋還沒孵也能進小屋
-    if (st) refreshShiny(st).then((changed) => { if (changed && document.body.contains(b)) rerender(); });
+    b.onclick = () => (pet() && (hatched(now()) || TRY) ? openRoom(now(), rerender) : openPick(rerender));   // 試玩開關：蛋還沒孵也能進小屋
+    refreshShiny(now()).then((changed) => { if (changed && document.body.contains(b)) rerender(); });
   }
   function openPick(after) {
     const cur = pet();
@@ -164,7 +182,7 @@
     modal.querySelectorAll('.room-path').forEach((b) => {
       b.onclick = () => {
         if (g.stage === 2 && !confirm(`確定要讓${p.name}變成${PATHS.find((w) => w.id === b.dataset.path).name}嗎？選了就不能改。`)) return;
-        setPath(p, b.dataset.path); close(); after(); openRoom(state, after);
+        setPath(p, b.dataset.path); close(); after(); openRoom(now(), after);
       };
     });
     modal.querySelectorAll('[data-try]').forEach((b) => {
@@ -224,7 +242,7 @@
   function resultHTML(run, state, book) {
     const p = pet();
     if (!p || run.rpg0 == null) return '';
-    const now = starNow(state), gain = now - run.rpg0;
+    const gain = starNow(state) - run.rpg0;
     if (!hatched(state)) return '';
     const before = Engine.growth(run.rpg0, Engine.STARTER_STEPS), g = growthOf(state);
     const rb = Engine.rankOf(run.rpg0, Engine.STARTER_STEPS[1]), r = rankNow(state);
@@ -255,5 +273,5 @@
     <g class="body"><circle cx="20" cy="30" r="15"/><circle cx="34" cy="22" r="17"/><circle cx="46" cy="32" r="13"/><rect x="12" y="30" width="40" height="16" rx="8"/></g>
     <g class="face"><ellipse cx="27" cy="29" rx="3.2" ry="4"/><ellipse cx="39" cy="29" rx="3.2" ry="4"/><circle cx="28" cy="27.5" r="1.1" fill="#fff"/><circle cx="40" cy="27.5" r="1.1" fill="#fff"/><path class="mouth" d="M29 37q4 3 8 0"/></g></svg>`;
 
-  window.Rpg = { homeHTML, bindHome, battleHTML, resultHTML, mark };
+  window.Rpg = { use(f) { now = f; }, homeHTML, bindHome, battleHTML, resultHTML, mark };
 })();

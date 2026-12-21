@@ -42,6 +42,11 @@
      daily: {                                      // 每日修練場（2026-12-11，規則和欄位說明見 engine.js「每日修練場」）
        runs: { "6a:20434": { at, q: [...], r: { mn6: [6, 4] } } },   // 一天一款教材一筆
        upto: { mn6: { z: 3, at } }                 // 學校教到第幾單元
+     },
+     pet: {                                        // 寵物（2026-12-21，畫面在 js/rpg.js）；長多大不存，從作答紀錄算
+       pick: { id: "bear", at },                   // 選了哪一隻、什麼時候選的
+       paths: { bear: { id: "forest", at } },      // 每隻寵物選的「長大的路」
+       shiny: { mn6: at }                          // 哪幾本書全部精熟、變成閃亮版
      }
    }
    雲端文件：{ email, name, json: 上面的進度（JSON 字串）, at: 這台裝置存檔的時間（毫秒）, updatedAt: 伺服器時間 } */
@@ -132,6 +137,17 @@
     if (Object.keys(upto).length) out.upto = upto;
     return out;
   }
+  /* 寵物：選哪一隻、長大的路取比較晚選的；閃亮版有一邊有就有，時間取早的。兩邊都沒有就不加這一欄。 */
+  function mergePet(x, y) {
+    if (!x || !y) return x || y ? clone(x || y) : undefined;
+    const out = {}, paths = {}, shiny = {};
+    if (x.pick || y.pick) out.pick = clone(pickUpto(x.pick, y.pick));
+    for (const k of keys(x.paths, y.paths)) paths[k] = clone(pickUpto((x.paths || {})[k], (y.paths || {})[k]));
+    for (const k of keys(x.shiny, y.shiny)) shiny[k] = early((x.shiny || {})[k], (y.shiny || {})[k]) || 1;
+    if (Object.keys(paths).length) out.paths = paths;
+    if (Object.keys(shiny).length) out.shiny = shiny;
+    return out;
+  }
   function mergeBooks(a, b) {
     const out = {};
     for (const id of keys(a, b)) out[id] = mergeBook(a[id], b[id]);
@@ -143,6 +159,8 @@
     const out = { ...b, ...a, books: mergeBooks(a.books, b.books) };
     const d = mergeDaily(a.daily, b.daily);
     if (d) out.daily = d; else delete out.daily;
+    const p = mergePet(a.pet, b.pet);
+    if (p) out.pet = p; else delete out.pet;
     return out;
   }
   const same = (a, b) => canon(a) === canon(b);
@@ -162,8 +180,8 @@
     problem = p;
     if (onProblem) { try { onProblem(p); } catch (x) { console.warn(x); } }
   }
-  // 這份進度裡有沒有答對過的題目（沒有的話，沒存上雲端也沒有損失）
-  const hasProgress = (s) => !!s && Object.values(s.books || {}).some((b) => Object.values((b && b.levels) || {}).some((l) => (l.q || []).some((x) => x && x.ok)));
+  // 這份進度裡有沒有答對過的題目、或選過寵物（都沒有的話，沒存上雲端也沒有損失）
+  const hasProgress = (s) => !!s && (!!s.pet || Object.values(s.books || {}).some((b) => Object.values((b && b.levels) || {}).some((l) => (l.q || []).some((x) => x && x.ok))));
 
   function boot() {
     if (fb) return Promise.resolve(fb);
@@ -330,6 +348,13 @@
       const s = { ...mine0, books: mergeBooks(mine0.books, g.books) };
       const d = mergeDaily(mine0.daily, g.daily);
       if (d) s.daily = d;
+      // 帳號裡已經選過的寵物和路不換掉（成年後的路本來就不能改），沒選過的才用訪客選的
+      const mp = mine0.pet || {}, p = mergePet(mine0.pet, g.pet);
+      if (p) {
+        if (mp.pick) p.pick = mp.pick;
+        if (mp.paths) p.paths = { ...p.paths, ...mp.paths };
+        s.pet = p;
+      }
       ls.del(KEY); ls.del(NOT_MINE);
       await this.save(s, { now: true });
       return s;

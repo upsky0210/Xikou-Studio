@@ -631,4 +631,49 @@ const inCloud = (t) => JSON.parse(t.cloud.doc.json);
   await assert.rejects(k.Save.saveNews('c1', '{}'), /offline/);
   console.log('24 ok 我們班：開關、好消息');
 }
+// 25. 寵物（pet）：存上雲端、登出清空後換一台還在；換人登入看不到上一個人的；兩台裝置取比較晚選的；併訪客進度時不換掉帳號裡選好的；清除進度後不會跑回來
+{
+  const home = setup();
+  await home.Save.init(); const s = await home.Save.load(); await tick();
+  s.pet = { pick: { id: 'bear', at: 100 }, paths: { bear: { id: 'forest', at: 200 } }, shiny: { mn6: 300 } };
+  await home.Save.save(s, { now: true }); await tick();
+  assert.deepEqual(inCloud(home).pet, plain(s.pet));
+  assert.equal(await home.Save.signOut(), 'ok');
+  assert.ok(!JSON.stringify(home.ls).includes('bear'));                    // 共用 iPad 登出後，這台不留寵物
+  const next = setup({ store: plain(home.ls), cloud: { doc: null } });     // 下一個人登入（雲端是他自己的，還沒選過）
+  await next.Save.init();
+  assert.equal((await next.Save.load()).pet, undefined);
+  const ipad = setup({ cloud: home.cloud });                               // 同一個人換一台登入
+  await ipad.Save.init();
+  assert.deepEqual(plain((await ipad.Save.load()).pet), plain(s.pet));
+
+  const A = { ...st({}), pet: { pick: { id: 'bear', at: 100 }, paths: { bear: { id: 'forest', at: 5 } }, shiny: { mn6: 9 } } };
+  const B = { ...st({}), pet: { pick: { id: 'magpie', at: 200 }, paths: { bear: { id: 'star', at: 4 }, magpie: { id: 'star', at: 6 } }, shiny: { mn6: 7, ns6: 8 } } };
+  const want = { pick: { id: 'magpie', at: 200 }, paths: { bear: { id: 'forest', at: 5 }, magpie: { id: 'star', at: 6 } }, shiny: { mn6: 7, ns6: 8 } };
+  for (const [x, y] of [[A, B], [B, A], [want && { ...st({}), pet: want }, B], [st({}), { ...st({}), pet: want }]]) {
+    const c = setup({ cloud: cloudDoc(x), store: cached(y) });
+    await c.Save.init();
+    assert.deepEqual(plain((await c.Save.load()).pet), want);
+    await tick(); assert.deepEqual(inCloud(c).pet, want);
+  }
+
+  const guest = { ...st({ mn6: { 'mn6-01': level(7) } }), pet: { pick: { id: 'pangolin', at: 999 }, paths: { bear: { id: 'star', at: 999 }, pangolin: { id: 'star', at: 999 } } } };
+  const g = setup({ cloud: cloudDoc(A), store: { 'xk-practice-v1': JSON.stringify(guest) } });
+  await g.Save.init(); await g.Save.load();
+  const mine = plain((await g.Save.takeGuest(true)).pet);
+  assert.equal(mine.pick.id, 'bear'); assert.equal(mine.paths.bear.id, 'forest'); assert.equal(mine.paths.pangolin.id, 'star');
+  const g2 = setup({ store: { 'xk-practice-v1': JSON.stringify(guest) } });  // 帳號裡還沒選過：用訪客選的
+  await g2.Save.init(); await g2.Save.load();
+  assert.equal((await g2.Save.takeGuest(true)).pet.pick.id, 'pangolin');
+
+  await ipad.Save.clear(); await tick();
+  const old = setup({ cloud: ipad.cloud, store: cached(A) });               // 另一台還留著清除以前的副本
+  await old.Save.init();
+  assert.equal((await old.Save.load()).pet, undefined);
+
+  const off = setup({ failGet: true, store: cached({ ...st({}), pet: { pick: { id: 'bear', at: 1 } } }) });   // 讀不到雲端：只選了寵物也算「還沒存」
+  await off.Save.init(); await off.Save.load();
+  assert.equal(await off.Save.signOut(), 'unsaved');
+  console.log('25 ok 寵物：跟著帳號走');
+}
 console.log('存檔測試全部通過');

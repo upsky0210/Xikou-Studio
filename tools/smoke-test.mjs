@@ -271,6 +271,8 @@ async function tour() {
     await click('.pet-egg[data-id="magpie"]', '小藍鵲');
     await waitFor(`/小藍鵲的蛋/.test(document.querySelector('#rpgPet')?.textContent || '')`, '首頁的寵物蛋');
     await check();
+    // 選的寵物要存進進度（登入時跟著帳號走），不是只記在畫面上
+    if (!(await js(`JSON.parse(localStorage.getItem('xk-practice-v1') || '{}').pet?.pick?.id === 'magpie' && window.__xk.state().pet?.pick?.id === 'magpie'`))) report('選的寵物沒有存進進度');
   }
 
   step = '教材頁（六上）';
