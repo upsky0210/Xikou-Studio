@@ -11,7 +11,7 @@
 (function () {
   const $ = (sel, el = document) => el.querySelector(sel);
   const app = $('#app'), fx = $('#fx');
-  const RPG = window.Rpg || null;      // RPG 試玩（網址加 ?rpg=1 才有，js/rpg.js）
+  const RPG = window.Rpg || null;      // 寵物和戰鬥區（js/rpg.js）；檔案沒載入時照樣能答題
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   // 課本書名兩字一組、組內不斷行：放不下時斷成「六上／國語」，不會變成「六上國／語」
   const pairs = (s) => (String(s).match(/.{1,2}/gu) || []).map((p) => `<span class="nw">${esc(p)}</span>`).join('');

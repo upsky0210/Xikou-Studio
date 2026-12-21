@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="練功王國">
 <link href="fonts/noto-sans-tc.css" rel="stylesheet">   <!-- 字型放在自己網站裡，學校網路擋 Google Fonts 也能用 -->
 <link href="css/style.css" rel="stylesheet">
+<link href="css/rpg.css" rel="stylesheet">
 </head>
 <body class="mode-boot">
 <div id="world" aria-hidden="true"></div>   <!-- 3D 地圖（js/3d/world.js） -->
@@ -50,7 +51,7 @@
 <script src="js/engine.js"></script>
 <script src="js/our-class.js"></script>
 <script src="js/terrain.js"></script>
-<script>/* RPG 試玩：網址加 ?rpg=1 才載入（js/rpg.js、css/rpg.css），沒加的話畫面和程式都和原本一樣 */ if (/[?&]rpg=1(&|$)/.test(location.search)) document.write('<script src="js/rpg.js"><\/script>');</script>
+<script src="js/rpg.js"></script>   <!-- 寵物和答題時的戰鬥區；2026-12-21 起給所有人（以前網址要加 ?rpg=1） -->
 <script src="js/ui.js"></script>
 <script src="js/main.js"></script>
 <!-- 3D 地圖：不支援的瀏覽器、直接雙擊開檔（file://）時載入不了，畫面會改用平面地圖 -->

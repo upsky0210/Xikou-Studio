@@ -1,4 +1,4 @@
-/* RPG 試玩（?rpg=1）的樣式：js/rpg.js 載入時才會加進來。沒有音效；裝置設定「減少動態效果」時不播動畫。 */
+/* 寵物和戰鬥區的樣式（程式在 js/rpg.js）。沒有音效；裝置設定「減少動態效果」時不播動畫。 */
 
 /* ---------- 首頁：寵物卡 ---------- */
 .pet-chip { display: flex; align-items: center; gap: 10px; width: fit-content; margin: 10px auto 0; padding: 5px 18px 5px 6px; border: 3px solid var(--frame); border-radius: 99px;

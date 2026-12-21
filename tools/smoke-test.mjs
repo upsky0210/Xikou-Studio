@@ -5,7 +5,7 @@
 //       node tools/smoke-test.mjs --only phone （只跑手機；desktop 只跑電腦）
 //       node tools/smoke-test.mjs --selftest （故意在首頁塞進太寬的區塊、壞掉的圖、太小的按鈕，確認檢查抓得到）
 //       找不到 Edge 時用 --browser 指定瀏覽器路徑（Chrome 也可以）
-// 跑的流程：選角色 → 訪客 → 教材頁 → 進一本書 → 闖完一關（第 1 題故意答錯）→ 隔天的錯題複習 → 每日修練場 → 我們班（示範）
+// 跑的流程：選角色 → 訪客 → 選寵物蛋 → 教材頁 → 進一本書 → 闖完一關（第 1 題故意答錯，蛋孵出來）→ 寵物小屋 → 隔天的錯題複習 → 每日修練場 → 我們班（示範）
 //           → 每一款教材、每一本書的地圖和第 1 關說明 → 斷網（把本機伺服器關掉）還能進一關作答。
 // 每一步都檢查：網頁有沒有出錯、圖有沒有破、畫面有沒有左右超出、按鈕有沒有被蓋住；手機上再看按鈕夠不夠大。
 // 截圖存在 smoke-shots/（不上傳），最後印出問題清單；沒有問題時印「自動試玩全部通過」。
@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ''; };
 const BOOKS = arg('--books').split(',').filter(Boolean);
-const SHOTS = path.join(ROOT, 'smoke-shots', ...(BOOKS.length ? ['books-' + BOOKS.join('-') + (arg('--only') ? '-' + arg('--only') : '')] : []));   // 分組同時跑時各放各的
+const SHOTS = path.join(ROOT, 'smoke-shots', ...(BOOKS.length ? ['books-' + BOOKS.join('-') + (arg('--only') ? '-' + arg('--only') : '')] : arg('--only') ? ['main-' + arg('--only')] : []));   // 分組同時跑時各放各的
 const ALL = process.argv.includes('--all');
 const SELFTEST = process.argv.includes('--selftest');
 const ONLY = arg('--only');
@@ -264,6 +264,15 @@ async function tour() {
     return;
   }
 
+  step = '選寵物蛋';
+  await click('#rpgPet', '選一顆寵物蛋');
+  if (await waitFor(has('.pet-egg'), '選蛋視窗')) {
+    await check(); await shot('選寵物蛋');
+    await click('.pet-egg[data-id="magpie"]', '小藍鵲');
+    await waitFor(`/小藍鵲的蛋/.test(document.querySelector('#rpgPet')?.textContent || '')`, '首頁的寵物蛋');
+    await check();
+  }
+
   step = '教材頁（六上）';
   await click('a.book.set[href="#/s/6a"]', '六上教材');
   await waitFor(has('.daily-card') + ` && document.querySelectorAll('a[href^="#/b/"]').length >= 5`, '教材頁的課本');
@@ -287,6 +296,7 @@ async function tour() {
   if (await playAll({ wrongFirst: true, shots: 2, tag: '闖關-' })) {
     step = '第 1 關結算';
     await check(); await shot('結算');
+    if (!(await js(`/蛋孵出來了/.test(document.querySelector('.pet-banner')?.textContent || '')`))) report('過了第一關，蛋沒有孵出來');
     const s = await js(`(() => { const b = window.__xk.state().books.mn6; const l = b && b.levels['mn6-01']; return l ? { done: l.done, exp: b.exp, fix: l.q.filter((x) => x.fix).length } : null; })()`);
     if (!s || !s.done) report('過關沒有記下來');
     else if (s.exp !== 60) report('EXP 不對', `應該是 60（答對 6 題），實際 ${s.exp}`);
@@ -297,6 +307,14 @@ async function tour() {
   await go('#/');
   await waitFor(has('#heroChip'), '首頁');
   await check(); await shot('首頁-過關後');
+  step = '寵物小屋';
+  await click('#rpgPet', '首頁的寵物');
+  if (await waitFor(has('.pet-room #roomClose'), '寵物小屋')) {
+    await check(); await shot('寵物小屋');
+    await click('.room-move[data-m="hop"]', '開心跳');
+    await click('#roomClose', '關閉寵物小屋');
+    await waitFor(`!document.querySelector('.modal')`, '寵物小屋關掉');
+  }
 
   step = '隔天的錯題複習';
   await js(`localStorage.setItem('xk-test-shift', String(86400000 + 3600000))`);

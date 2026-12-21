@@ -1,14 +1,14 @@
-/* RPG 試玩（網址加 ?rpg=1 才會載入這個檔，index.html 判斷）：寵物蛋、答題時的戰鬥區、結算時的星光。
+/* RPG（2026-12-21 老師決定給所有人，以前網址要加 ?rpg=1）：寵物蛋、答題時的戰鬥區、結算時的星光。
    規則見 docs/RPG玩法規劃-2026-11-23.md 第六～八節；星光怎麼算在 js/engine.js（starTotal、starterGrowth）。
    第一版只有起始寵物（三選一）和一種迷霧怪；沒有音效。
-   試玩期間，選了哪一隻寵物只存在這台裝置（localStorage），不寫進雲端進度；
+   選了哪一隻寵物只存在這台裝置（localStorage），不寫進雲端進度；
    寵物長多大是從作答紀錄算的，所以換裝置、重選寵物都不會少。
    ui.js 呼叫這裡的地方：首頁（homeHTML / bindHome）、答題畫面（mark、battleHTML）、結算（resultHTML）。
    2026-12-04 加「寵物小屋」（點首頁的寵物卡）：成年後每 100 星光多一顆星、每顆星解鎖一個動作；
    一本書全部精熟，寵物變閃亮版（金色光圈＋閃光）。
    同一天再加「長大的路」：少年時在寵物小屋選森林守護者或星空守護者，成年後長成那個樣子（img/pet/<id>-2-<路>.webp）；
    成年以前可以改，成年以後就定了。選了哪條路也只存這台裝置（xk-rpg-path，每隻寵物各記各的）。
-   試玩開關：網址再加 &try=1（例如 ?rpg=1&try=1）時，寵物小屋最下面多一排按鈕，可以直接變寶寶／少年／成年、多一顆星、閃亮版。
+   試玩開關：網址加 ?try=1 時，寵物小屋最下面多一排按鈕，可以直接變寶寶／少年／成年、多一顆星、閃亮版。
    只是在畫面上加減星光（存在這台裝置的 xk-rpg-try），不會改到作答紀錄；網址沒有 try=1 時一律照真的進度。 */
 (function () {
   const PET_KEY = 'xk-rpg-pet';
@@ -35,11 +35,6 @@
   ];
   const PATH_KEY = 'xk-rpg-path';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-
-  // 樣式也只有試玩時才載入
-  const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = 'css/rpg.css';
-  document.head.appendChild(css);
 
   function petId() { try { const v = localStorage.getItem(PET_KEY); return PETS.some((p) => p.id === v) ? v : null; } catch { return null; } }
   function setPet(id) { try { localStorage.setItem(PET_KEY, id); } catch { /* 私密模式：這次開著有效就好 */ } mem = id; }
@@ -89,7 +84,7 @@
   function homeHTML(state) {
     lastState = state;
     const p = pet();
-    if (!p) return `<button class="pet-chip pick" id="rpgPet" type="button"><img src="img/pet/bear-egg.webp" alt=""><span><small>試玩</small><b>選一顆寵物蛋</b></span></button>`;
+    if (!p) return `<button class="pet-chip pick" id="rpgPet" type="button"><img src="img/pet/bear-egg.webp" alt=""><span><small>你的寵物</small><b>選一顆寵物蛋</b></span></button>`;
     if (!hatched(state)) return `<button class="pet-chip" id="rpgPet" type="button"><img src="${img(p, 'egg')}" alt=""><span><small>你的寵物蛋</small><b>${esc(p.name)}的蛋</b><em>過一關就會孵出來</em></span></button>`;
     const g = growthOf(state), r = rankNow(state);
     const bar = g.next ? `<i class="pet-bar"><i style="width:${Math.min(100, (g.got / g.next) * 100)}%"></i></i><em>${ICON_STAR} ${g.got}／${g.next} 星光</em>`
