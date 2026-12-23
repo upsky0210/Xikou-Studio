@@ -1,0 +1,255 @@
+[
+ {
+  "id": "L14-Q1",
+  "level": "L14",
+  "type": "字彙：食物和國家",
+  "stem": "依課本的介紹，選出正確的國家：「Sausages are the most famous food in ____.」",
+  "attachment": null,
+  "answer": "Germany",
+  "distractors": [
+   {
+    "text": "Japan",
+    "misconception": "課本介紹日本的食物是 sushi",
+    "trap": "國家配對錯誤"
+   },
+   {
+    "text": "Mexico",
+    "misconception": "課本介紹墨西哥的食物是 tacos",
+    "trap": "國家配對錯誤"
+   },
+   {
+    "text": "South Korea",
+    "misconception": "課本介紹南韓的食物是 bibimbap",
+    "trap": "國家配對錯誤"
+   }
+  ],
+  "hints": [
+   "先想想 sausages 是什麼食物。",
+   "課本把長長的香腸和一個歐洲國家放在一起。",
+   "這個國家的國旗是黑、紅、金三色。"
+  ],
+  "explanation": "正確概念：Sausages are the most famous food in Germany. 香腸是德國最有名的食物\n破誤：「Japan」：課本介紹日本的食物是 sushi；「Mexico」：課本介紹墨西哥的食物是 tacos；「South Korea」：課本介紹南韓的食物是 bibimbap。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence A（課本 p.40）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q2",
+  "level": "L14",
+  "type": "字彙：看情境選味道",
+  "stem": "Cindy 做巧克力蛋糕時忘了加糖，吃起來像沒加糖的黑咖啡。選出最合適的字填入：「The cake is ____.」",
+  "attachment": null,
+  "answer": "bitter",
+  "distractors": [
+   {
+    "text": "sweet",
+    "misconception": "忘了加糖，就不會甜",
+    "trap": "情境不合"
+   },
+   {
+    "text": "salty",
+    "misconception": "情境沒有提到加鹽",
+    "trap": "情境不合"
+   },
+   {
+    "text": "spicy",
+    "misconception": "情境沒有提到加辣椒",
+    "trap": "情境不合"
+   }
+  ],
+  "hints": [
+   "先找線索：忘了加什麼？吃起來像什麼？",
+   "沒加糖的黑咖啡是什麼味道？",
+   "故事裡的 Boka 吃了蛋糕，也說了這個字。"
+  ],
+  "explanation": "正確概念：沒加糖的黑咖啡是苦的：bitter\n破誤：「sweet」：忘了加糖，就不會甜；「salty」：情境沒有提到加鹽；「spicy」：情境沒有提到加辣椒。\n回頭讀：Unit 4 Vocabulary（課本 p.50）、Story（課本 p.48）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 4 Vocabulary（課本 p.50）、Story（課本 p.48）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q3",
+  "level": "L14",
+  "type": "文法：is 和 are",
+  "stem": "依序選出兩個空格的字：「What ____ the most famous food in Mexico? Tacos ____ the most famous food in Mexico.」",
+  "attachment": null,
+  "answer": "is／are",
+  "distractors": [
+   {
+    "text": "are／is",
+    "misconception": "兩個放反了",
+    "trap": "單複數混淆"
+   },
+   {
+    "text": "is／is",
+    "misconception": "Tacos 是複數，要用 are",
+    "trap": "單複數混淆"
+   },
+   {
+    "text": "are／are",
+    "misconception": "問句問的是 the most famous food，要用 is",
+    "trap": "單複數混淆"
+   }
+  ],
+  "hints": [
+   "問句和回答分開看，各找出主詞。",
+   "問句問的是 food，沒有 s；回答的主詞字尾有 s。",
+   "回答的主詞可以換成 they。"
+  ],
+  "explanation": "正確概念：問句固定用 What is the most famous food …?；回答時 Tacos 是複數，用 are\n破誤：「are／is」：兩個放反了；「is／is」：Tacos 是複數，要用 are；「are／are」：問句問的是 the most famous food，要用 is。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence A（課本 p.40）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q4",
+  "level": "L14",
+  "type": "句型：依情境提問",
+  "stem": "同學正在吃麵，你想知道那碗麵的味道怎麼樣。你要怎麼問？",
+  "attachment": null,
+  "answer": "How are the noodles?",
+  "distractors": [
+   {
+    "text": "Where are the noodles?",
+    "misconception": "Where 問的是麵在哪裡",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "Would you like some noodles?",
+    "misconception": "這是問對方想不想吃麵",
+    "trap": "句型混淆"
+   },
+   {
+    "text": "Whose noodles are they?",
+    "misconception": "Whose 問的是誰的麵",
+    "trap": "疑問詞混淆"
+   }
+  ],
+  "hints": [
+   "先想清楚：是要請他吃，還是要問怎麼樣？",
+   "問「怎麼樣」要用哪一個疑問詞？",
+   "這個疑問詞也用在 ____ are you?"
+  ],
+  "explanation": "正確概念：問食物的味道怎麼樣，用 How is／are …?；noodles 是複數，用 are\n破誤：「Where are the noodles?」：Where 問的是麵在哪裡；「Would you like some noodles?」：這是問對方想不想吃麵；「Whose noodles are they?」：Whose 問的是誰的麵。\n回頭讀：Unit 4 Sentence A、Grammar Tips（課本 p.52）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 4 Sentence A、Grammar Tips（課本 p.52）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q5",
+  "level": "L14",
+  "type": "發音：開頭子音分組",
+  "stem": "哪一組的三個字，開頭的念法都一樣？可以按喇叭聽每一組。",
+  "attachment": {
+   "speakOptions": true
+  },
+  "answer": "black, blue, blocks",
+  "distractors": [
+   {
+    "text": "glad, grass, glue",
+    "misconception": "grass 開頭是 gr，另外兩個是 gl",
+    "trap": "l 和 r 混淆"
+   },
+   {
+    "text": "ship, shop, chair",
+    "misconception": "chair 開頭是 ch，另外兩個是 sh",
+    "trap": "開頭子音混淆"
+   },
+   {
+    "text": "crown, crab, clown",
+    "misconception": "clown 開頭是 cl，另外兩個是 cr",
+    "trap": "l 和 r 混淆"
+   }
+  ],
+  "hints": [
+   "一組一組看，每個字的前兩個字母都要比。",
+   "有三組都混進了一個不一樣的字。",
+   "找一找哪一組三個字的第二個音都一樣。"
+  ],
+  "explanation": "正確概念：black、blue、blocks 開頭都是 bl\n破誤：「glad, grass, glue」：grass 開頭是 gr，另外兩個是 gl；「ship, shop, chair」：chair 開頭是 ch，另外兩個是 sh；「crown, crab, clown」：clown 開頭是 cl，另外兩個是 cr。\n回頭讀：Review 2 Phonics Review（課本 p.62）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Review 2 Phonics Review（課本 p.62）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q6",
+  "level": "L14",
+  "type": "聽力：聽句子選意思",
+  "stem": "請聽英文，選出意思正確的中文。",
+  "attachment": {
+   "listen": "I'd like to try some tacos, but they're too spicy.",
+   "rate": 0.9
+  },
+  "answer": "我想吃墨西哥夾餅，但是太辣了。",
+  "distractors": [
+   {
+    "text": "我想吃墨西哥夾餅，但是太鹹了。",
+    "misconception": "把 spicy 聽成 salty",
+    "trap": "音近字"
+   },
+   {
+    "text": "我想吃香腸，但是太辣了。",
+    "misconception": "沒聽清楚食物，香腸是 sausages",
+    "trap": "細節聽錯"
+   },
+   {
+    "text": "我想吃香腸，但是太鹹了。",
+    "misconception": "食物和味道都沒聽清楚",
+    "trap": "細節聽錯"
+   }
+  ],
+  "hints": [
+   "句子分成兩半，but 前面說食物，後面說味道。",
+   "食物的字只有兩個音節。",
+   "too 後面的字，開頭是 sp 的音。"
+  ],
+  "explanation": "正確概念：I'd like to try some tacos 是想吃墨西哥夾餅，too spicy 是太辣\n破誤：「我想吃墨西哥夾餅，但是太鹹了。」：把 spicy 聽成 salty；「我想吃香腸，但是太辣了。」：沒聽清楚食物，香腸是 sausages；「我想吃香腸，但是太鹹了。」：食物和味道都沒聽清楚。\n回頭讀：Unit 3 Sentence B（課本 p.41）、Unit 4 Vocabulary（課本 p.51）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence B（課本 p.41）、Unit 4 Vocabulary（課本 p.51）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q7",
+  "level": "L14",
+  "type": "聽力：聽短對話",
+  "stem": "請聽對話，選出正確的說法。",
+  "attachment": {
+   "listen": "Paul: Is the bibimbap spicy, Zoe? Zoe: No, it isn't. It's salty. Would you like to try some? Paul: Yes, please.",
+   "rate": 0.9
+  },
+  "answer": "拌飯很鹹，Paul 想吃一點。",
+  "distractors": [
+   {
+    "text": "拌飯很辣，Paul 想吃一點。",
+    "misconception": "spicy 是 Paul 問的，Zoe 回答 No",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "拌飯很鹹，Paul 不想吃。",
+    "misconception": "Paul 最後說 Yes, please.，是想吃",
+    "trap": "細節聽錯"
+   },
+   {
+    "text": "拌飯很辣，Paul 不想吃。",
+    "misconception": "味道和 Paul 的回答都沒聽清楚",
+    "trap": "細節聽錯"
+   }
+  ],
+  "hints": [
+   "要聽兩件事：拌飯的味道、Paul 最後的回答。",
+   "Zoe 先說 No, it isn't.，後面才是真正的味道。",
+   "最後一句是答應還是婉拒？"
+  ],
+  "explanation": "正確概念：Zoe 說 It's salty.，拌飯很鹹；Paul 說 Yes, please.，他想吃\n破誤：「拌飯很辣，Paul 想吃一點。」：spicy 是 Paul 問的，Zoe 回答 No；「拌飯很鹹，Paul 不想吃。」：Paul 最後說 Yes, please.，是想吃；「拌飯很辣，Paul 不想吃。」：味道和 Paul 的回答都沒聽清楚。\n回頭讀：Unit 4 Sentence B（課本 p.53）、Story（課本 p.49）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 4 Sentence B（課本 p.53）、Story（課本 p.49）；聽力對話與閱讀短文為自行編寫"
+  }
+ }
+]

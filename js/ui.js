@@ -390,24 +390,24 @@
   // 每日修練場的入口：首頁教材卡上的小標籤、教材頁最上面的大按鈕
   const dailyTag = (sh) => `<span class="due daily-tag">${Engine.dailyDone(state, sh.id) ? `${ICON.check} 今日修練完成` : `${ICON.sword} 今日修練場`}</span>`;
   function dailyCard(sh) {
-    const done = Engine.dailyDone(state, sh.id);
+    const done = Engine.dailyDone(state, sh.id), n = shelfBooks(sh.id).length;
     return `<a class="daily-card${done ? ' done' : ''}" href="#/d/${sh.id}"><span class="ico gold">${done ? ICON.check : ICON.sword}</span>
       <span><b>今日修練場${done ? '　今天做完了！' : ''}</b><small>${done ? '還可以再練一場，題目會換（不另外加 EXP）'
-        : `5 科混合 ${Engine.DAILY_Q} 題，弱的科目多練一點 · 做完 +${Engine.DAILY_EXP} EXP`}</small></span>${ICON.go}</a>`;
+        : `${n > 1 ? `${n} 科混合 ${Engine.DAILY_Q} 題，弱的科目多練一點` : `最多 ${Engine.DAILY_Q} 題，從過關的關卡出題`} · 做完 +${Engine.DAILY_EXP} EXP`}</small></span>${ICON.go}</a>`;
   }
 
   function renderHome() {
     setMode('title');
     updateTop(null);
     const last = lastShelf();
-    const shelves = window.SHELVES.map((sh) => {
+    const shelves = window.openShelves().map((sh) => {
       const sum = shelfBooks(sh.id).map((b) => bookSum(b.id));
       const total = (k) => sum.reduce((a, x) => a + x[k], 0);
       return `<a class="book set" href="#/s/${sh.id}" style="--c:${sh.color};--c2:${mix(sh.color, '#000000', 0.35)}">
         <span class="pages"></span>
         <span class="cover"><small>${last === sh ? '上次打開' : sum.length + ' 本課本'}</small><b>${pairs(sh.title)}</b>
           <img class="art" src="img/zone/${sh.art}.webp" alt="">
-          <span class="prog">${dueTag(total('due'))}${dailyTag(sh)}<em>${SUBJ.join('、')}</em><em>已過關 ${total('done')} 關 · ${total('exp') + Engine.dailyExp(state, sh.id)} EXP</em></span></span></a>`;
+          <span class="prog">${dueTag(total('due'))}${dailyTag(sh)}<em>${shelfBooks(sh.id).map(subjOf).join('、')}</em><em>已過關 ${total('done')} 關 · ${total('exp') + Engine.dailyExp(state, sh.id)} EXP</em></span></span></a>`;
     }).join('');
     app.innerHTML = `
       <section class="title-screen">
@@ -1192,7 +1192,8 @@
     }
     if (seq !== routeSeq) return;
     const me = CLASS_DEMO ? window.ClassDemo.me : Save.user.email;
-    const v = OurClass.board(c.members, docs, me, window.BOOKS.map((b) => b.id));
+    const shown = window.openShelves().map((s) => s.id);     // 還藏著的教材不出現在好消息裡
+    const v = OurClass.board(c.members, docs, me, window.BOOKS.filter((b) => shown.includes(b.shelf)).map((b) => b.id));
     const top = v.goals[2], pct = (n) => Math.min(100, (n / top) * 100);
     const name = (x) => (x.me ? `<b class="me">${esc(x.name)}（你）</b>` : `<b>${esc(x.name)}</b>`);
     frame(`
@@ -1231,7 +1232,8 @@
     const modal = document.createElement('div');
     modal.className = 'modal';
     const parts = [];
-    for (const entry of window.BOOKS) {
+    const open = window.openShelves().map((s) => s.id);
+    for (const entry of window.BOOKS.filter((b) => open.includes(b.shelf) || state.books[b.id])) {     // 還藏著的教材：玩過的人才看得到
       try {
         const book = await Loader.loadBook(entry.id);
         const { have, need } = badgeCount(book);

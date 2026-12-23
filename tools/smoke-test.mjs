@@ -246,7 +246,7 @@ async function tour() {
   await check(); await shot('登入視窗');
   await click('#guestBtn', '先不登入');
   step = '首頁';
-  await waitFor(`!document.querySelector('.modal') && document.querySelectorAll('a.book.set').length === window.SHELVES.length`, '首頁的教材');
+  await waitFor(`!document.querySelector('.modal') && document.querySelectorAll('a.book.set').length === window.openShelves().length`, '首頁的教材');
   await check(); await shot('首頁');
   if (BOOKS.length) return;      // 只答指定的書：到首頁就好
   if (SELFTEST) {

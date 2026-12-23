@@ -104,7 +104,7 @@
     if (t !== turn) return;
     students = c.members.map((m) => { const x = got.get(m.email); return { ...m, s: x ? x.s : null, at: x ? x.at : 0 }; })
       .sort((a, b) => (a.email < b.email ? -1 : 1));
-    if (!keep) { open.clear(); hw.zones = []; bookId = ''; shelf = C.mainShelf(students, window.SHELVES, window.BOOKS); }
+    if (!keep) { open.clear(); hw.zones = []; bookId = ''; shelf = C.mainShelf(students, window.openShelves(), window.BOOKS); }
     await draw();
   }
 
@@ -134,7 +134,7 @@
         <button id="open" type="button"${cur.open ? '' : ' class="main"'}>${cur.open ? '關掉' : '打開給學生看'}</button><small id="openMsg" role="status"></small></div>
       <p class="sub">${students.length} 位學生，${used} 位用學校帳號玩過。名單是 ${when(cur.at) || '剛剛'} 從 Classroom 讀的（${esc(cur.by)}）。</p>
       <div class="bar" role="group" aria-label="選教材和課本">
-        <select id="shelf" aria-label="教材">${window.SHELVES.map((x) => `<option value="${x.id}"${x.id === shelf ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select>
+        <select id="shelf" aria-label="教材">${window.openShelves().map((x) => `<option value="${x.id}"${x.id === shelf ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select>
         <button type="button" data-book="" aria-pressed="${!book}">五本一起看</button>
         ${entries.map((b) => `<button type="button" data-book="${b.id}" aria-pressed="${b.id === bookId}">${short(b.title)}</button>`).join('')}
       </div>

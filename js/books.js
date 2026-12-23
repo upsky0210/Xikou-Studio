@@ -7,18 +7,22 @@
      global  資料檔裡宣告的物件名稱（例如 const MN6 = {...}）
      color   書卡左邊的色條
      shelf   放在哪一款教材（SHELVES 的 id） */
-/* 首頁的教材（一個年級一學期一款），照這裡的順序排；下學期做好再加 6b、5b、4b。art 是封面用的小圖（img/zone/） */
+/* 首頁的教材（一個年級一學期一款），照這裡的順序排；下學期做好再加 5b、4b。art 是封面用的小圖（img/zone/）
+   hidden: true ＝先藏著：首頁、徽章冊、老師頁都不列，知道網址（#/s/6b）的人才進得去。要開放就刪掉 hidden: true。 */
 window.SHELVES = [
   { id: '6a', title: '六上教材', color: '#2f55d4', art: 'castle' },
+  { id: '6b', title: '六下教材', color: '#7c3aed', art: 'nightmarket', hidden: true },   // 2026-12-23 老師：先放著，2027-01-25 或 02-01 再開放
   { id: '5a', title: '五上教材', color: '#0f8a6c', art: 'fort' },
   { id: '4a', title: '四上教材', color: '#c2410c', art: 'clocktower' },
 ];
+window.openShelves = () => window.SHELVES.filter((s) => !s.hidden);
 window.BOOKS = [
   { id: 'mn6', shelf: '6a', title: '六上數學', pub: '南一版', file: 'data/mn6.js', global: 'MN6', color: '#1d4ed8' },
   { id: 'ns6', shelf: '6a', title: '六上自然', pub: '南一版', file: 'data/ns6.js', global: 'NS6', color: '#16a34a' },
   { id: 'ck6', shelf: '6a', title: '六上國語', pub: '康軒版', file: 'data/ck6.js', global: 'CK6', color: '#dc2626' },
   { id: 'sk6', shelf: '6a', title: '六上社會', pub: '康軒版', file: 'data/sk6.js', global: 'SK6', color: '#d97706' },
   { id: 'en6', shelf: '6a', title: '六上英語', pub: '康軒版', file: 'data/en6.js', global: 'EN6', color: '#7c3aed' },
+  { id: 'en6b', shelf: '6b', title: '六下英語', pub: '康軒版', file: 'data/en6b.js', global: 'EN6B', color: '#6d28d9' },
   { id: 'mn5', shelf: '5a', title: '五上數學', pub: '南一版', file: 'data/mn5.js', global: 'MN5', color: '#0e7490' },
   { id: 'ck5', shelf: '5a', title: '五上國語', pub: '康軒版', file: 'data/ck5.js', global: 'CK5', color: '#be185d' },
   { id: 'ns5', shelf: '5a', title: '五上自然', pub: '南一版', file: 'data/ns5.js', global: 'NS5', color: '#15803d' },

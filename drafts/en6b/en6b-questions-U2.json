@@ -1,0 +1,789 @@
+[
+ {
+  "id": "L04-Q1",
+  "level": "L04",
+  "type": "聽力：聽音選字",
+  "stem": "請聽英文，選出你聽到的活動。",
+  "attachment": {
+   "listen": "have a picnic",
+   "rate": 0.8
+  },
+  "answer": "have a picnic",
+  "distractors": [
+   {
+    "text": "have a party",
+    "misconception": "最後一個字開頭都是 p，沒聽完就作答",
+    "trap": "音近字"
+   },
+   {
+    "text": "have a haircut",
+    "misconception": "聽到 have a 就選了，沒聽清楚最後的字",
+    "trap": "漏聽字尾"
+   },
+   {
+    "text": "take a trip",
+    "misconception": "只聽到中間的 a，沒聽出第一個字",
+    "trap": "音近字"
+   }
+  ],
+  "hints": [
+   "先聽最後一個字。",
+   "最後一個字的開頭是 p 的音，再聽它的結尾。",
+   "最後一個字的結尾是 k 的音。"
+  ],
+  "explanation": "正確概念：念的是 have a picnic（野餐）；party 的結尾沒有 k 的音\n破誤：「have a party」：最後一個字開頭都是 p，沒聽完就作答；「have a haircut」：聽到 have a 就選了，沒聽清楚最後的字；「take a trip」：只聽到中間的 a，沒聽出第一個字。\n回頭讀：Unit 2 Vocabulary（課本 pp.22–23）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Vocabulary（課本 pp.22–23）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L04-Q2",
+  "level": "L04",
+  "type": "聽力：聽音選字",
+  "stem": "請聽英文，選出你聽到的活動。",
+  "attachment": {
+   "listen": "take a trip",
+   "rate": 0.8
+  },
+  "answer": "take a trip",
+  "distractors": [
+   {
+    "text": "take a walk",
+    "misconception": "前兩個字一樣，沒聽清楚最後的字",
+    "trap": "漏聽字尾"
+   },
+   {
+    "text": "have a party",
+    "misconception": "只聽到中間的 a，第一個字聽錯了",
+    "trap": "音近字"
+   },
+   {
+    "text": "stay at home",
+    "misconception": "把 take 聽成母音相同的 stay",
+    "trap": "音近字"
+   }
+  ],
+  "hints": [
+   "先聽第一個字的開頭。",
+   "再聽最後一個字。",
+   "最後一個字的開頭是 t 和 r 連在一起的音。"
+  ],
+  "explanation": "正確概念：念的是 take a trip（旅行）；take a walk 是散步\n破誤：「take a walk」：前兩個字一樣，沒聽清楚最後的字；「have a party」：只聽到中間的 a，第一個字聽錯了；「stay at home」：把 take 聽成母音相同的 stay。\n回頭讀：Unit 2 Vocabulary（課本 pp.22–23）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Vocabulary（課本 pp.22–23）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L04-Q3",
+  "level": "L04",
+  "type": "聽力：聽音選意思",
+  "stem": "請聽英文，選出意思正確的中文。",
+  "attachment": {
+   "listen": "have a haircut",
+   "rate": 0.8
+  },
+  "answer": "剪頭髮",
+  "distractors": [
+   {
+    "text": "洗頭髮",
+    "misconception": "聽到 hair 就想到頭髮，沒注意後面是 cut",
+    "trap": "中文意思混淆"
+   },
+   {
+    "text": "舉辦派對",
+    "misconception": "舉辦派對是 have a party",
+    "trap": "中文意思混淆"
+   },
+   {
+    "text": "去野餐",
+    "misconception": "野餐是 have a picnic",
+    "trap": "中文意思混淆"
+   }
+  ],
+  "hints": [
+   "先聽最後一個字。",
+   "最後一個字可以分成兩個小字。",
+   "後面的小字是用剪刀做的動作。"
+  ],
+  "explanation": "正確概念：念的是 have a haircut。hair 是頭髮，cut 是剪，合起來是剪頭髮\n破誤：「洗頭髮」：聽到 hair 就想到頭髮，沒注意後面是 cut；「舉辦派對」：舉辦派對是 have a party；「去野餐」：野餐是 have a picnic。\n回頭讀：Unit 2 Vocabulary（課本 pp.22–23）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Vocabulary（課本 pp.22–23）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L04-Q4",
+  "level": "L04",
+  "type": "字彙：看中文選英文",
+  "stem": "「待在家裡」的英文是哪一個？",
+  "attachment": null,
+  "answer": "stay at home",
+  "distractors": [
+   {
+    "text": "study at home",
+    "misconception": "study 是讀書，這是「在家讀書」",
+    "trap": "字形混淆"
+   },
+   {
+    "text": "study in the library",
+    "misconception": "動詞和地點都不對，這是「在圖書館讀書」",
+    "trap": "字形混淆"
+   },
+   {
+    "text": "stay in the library",
+    "misconception": "動詞對了，但地點是圖書館",
+    "trap": "地點混淆"
+   }
+  ],
+  "hints": [
+   "分成兩部分想：「待在」和「家裡」。",
+   "「待在」和「讀書」的英文開頭都是 st，要分清楚。",
+   "「待在」的英文和 play、day 的母音一樣。"
+  ],
+  "explanation": "正確概念：stay 是待著、留著，at home 是在家\n破誤：「study at home」：study 是讀書，這是「在家讀書」；「study in the library」：動詞和地點都不對，這是「在圖書館讀書」；「stay in the library」：動詞對了，但地點是圖書館。\n回頭讀：Unit 2 Vocabulary（課本 pp.22–23）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Vocabulary（課本 pp.22–23）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L04-Q5",
+  "level": "L04",
+  "type": "字彙：看情境選活動",
+  "stem": "快要期中考了，Betty 想找一個安靜、又有很多書的地方準備考試。選出最合適的字填入：「She's going to ____.」",
+  "attachment": null,
+  "answer": "study in the library",
+  "distractors": [
+   {
+    "text": "have a party",
+    "misconception": "派對很熱鬧，不適合準備考試",
+    "trap": "情境不合"
+   },
+   {
+    "text": "take a trip",
+    "misconception": "旅行時很難準備考試",
+    "trap": "情境不合"
+   },
+   {
+    "text": "have a haircut",
+    "misconception": "剪頭髮和準備考試沒有關係",
+    "trap": "情境不合"
+   }
+  ],
+  "hints": [
+   "先找出情境的重點：安靜、很多書、準備考試。",
+   "想一想哪個地方有很多書。",
+   "故事裡的 Amy 也打算去那裡。"
+  ],
+  "explanation": "正確概念：安靜又有很多書的地方是 library（圖書館），study in the library 是在圖書館讀書\n破誤：「have a party」：派對很熱鬧，不適合準備考試；「take a trip」：旅行時很難準備考試；「have a haircut」：剪頭髮和準備考試沒有關係。\n回頭讀：Unit 2 Vocabulary（課本 p.23）、Story（課本 p.21）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Vocabulary（課本 p.23）、Story（課本 p.21）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L04-Q6",
+  "level": "L04",
+  "type": "聽力：聽句子選意思",
+  "stem": "請聽英文，選出意思正確的中文。",
+  "attachment": {
+   "listen": "Tony is going to have a party tonight.",
+   "rate": 0.9
+  },
+  "answer": "Tony 今晚要舉辦派對。",
+  "distractors": [
+   {
+    "text": "Tony 明天要舉辦派對。",
+    "misconception": "把 tonight 聽成 tomorrow",
+    "trap": "時間聽錯"
+   },
+   {
+    "text": "Tony 今晚要去野餐。",
+    "misconception": "把 party 聽成 picnic",
+    "trap": "音近字"
+   },
+   {
+    "text": "Tony 明天要去野餐。",
+    "misconception": "時間和活動都沒聽清楚",
+    "trap": "細節聽錯"
+   }
+  ],
+  "hints": [
+   "先聽活動，再聽句子最後的時間。",
+   "活動和時間的字，開頭都有很像的字，要聽到最後。",
+   "時間的字後半是 night。"
+  ],
+  "explanation": "正確概念：have a party 是舉辦派對，tonight 是今晚\n破誤：「Tony 明天要舉辦派對。」：把 tonight 聽成 tomorrow；「Tony 今晚要去野餐。」：把 party 聽成 picnic；「Tony 明天要去野餐。」：時間和活動都沒聽清楚。\n回頭讀：Unit 2 Sentence A（課本 p.24）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Sentence A（課本 p.24）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L04-Q7",
+  "level": "L04",
+  "type": "聽力：聽短對話",
+  "stem": "請聽對話。Kate 明天要做什麼？",
+  "attachment": {
+   "listen": "Kate: What are you going to do tomorrow, Paul? Paul: I'm going to have a haircut. What about you? Kate: I'm going to take a trip with my family.",
+   "rate": 0.9
+  },
+  "answer": "和家人去旅行",
+  "distractors": [
+   {
+    "text": "自己去剪頭髮",
+    "misconception": "要剪頭髮的是 Paul",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "和家人去野餐",
+    "misconception": "聽到和家人一起，但把 trip 聽成 picnic",
+    "trap": "細節聽錯"
+   },
+   {
+    "text": "和 Paul 去剪頭髮",
+    "misconception": "剪頭髮是 Paul 自己的計畫，Kate 沒有要一起去",
+    "trap": "對話資訊錯置"
+   }
+  ],
+  "hints": [
+   "先分清楚誰問、誰答。",
+   "Kate 最後一句才說自己的計畫。",
+   "注意最後的 with 後面是誰。"
+  ],
+  "explanation": "正確概念：Kate 說 I'm going to take a trip with my family.，她要和家人去旅行\n破誤：「自己去剪頭髮」：要剪頭髮的是 Paul；「和家人去野餐」：聽到和家人一起，但把 trip 聽成 picnic；「和 Paul 去剪頭髮」：剪頭髮是 Paul 自己的計畫，Kate 沒有要一起去。\n回頭讀：Unit 2 Sentence A（課本 p.24）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Sentence A（課本 p.24）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L05-Q1",
+  "level": "L05",
+  "type": "句型：說未來的計畫",
+  "stem": "選出正確的字填入空格：「Danny ____ have a picnic tomorrow.」",
+  "attachment": null,
+  "answer": "is going to",
+  "distractors": [
+   {
+    "text": "are going to",
+    "misconception": "Danny 是一個人，不用 are",
+    "trap": "be 動詞與主詞不合"
+   },
+   {
+    "text": "is going",
+    "misconception": "going 和 have 中間少了 to",
+    "trap": "漏字"
+   },
+   {
+    "text": "are going",
+    "misconception": "be 動詞用錯，也少了 to",
+    "trap": "漏字"
+   }
+  ],
+  "hints": [
+   "先看主詞 Danny，要用哪個 be 動詞？",
+   "再看 going 後面還有沒有字。",
+   "going 和後面的動詞中間，要有一個小字連起來。"
+  ],
+  "explanation": "正確概念：說未來的計畫用 be going to 加原形動詞；Danny 是一個人，用 is\n破誤：「are going to」：Danny 是一個人，不用 are；「is going」：going 和 have 中間少了 to；「are going」：be 動詞用錯，也少了 to。\n回頭讀：Unit 2 Sentence A（課本 p.24）、Grammar Tips（課本 p.25）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Sentence A（課本 p.24）、Grammar Tips（課本 p.25）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L05-Q2",
+  "level": "L05",
+  "type": "句型：問未來的計畫",
+  "stem": "選出正確的字填入空格：「____ they going to take a trip next week?」",
+  "attachment": null,
+  "answer": "Are",
+  "distractors": [
+   {
+    "text": "Do",
+    "misconception": "後面有 going to，要用 be 動詞來問，不用 Do",
+    "trap": "助動詞混淆"
+   },
+   {
+    "text": "Is",
+    "misconception": "they 是兩個人以上，不用 Is",
+    "trap": "be 動詞與主詞不合"
+   },
+   {
+    "text": "Did",
+    "misconception": "next week 是未來，而且後面有 going to，不用 Did",
+    "trap": "時態與時間詞不合"
+   }
+  ],
+  "hints": [
+   "看到 going to，前面要用哪一類的字？",
+   "要用 be 動詞，再看主詞 they。",
+   "把問句變成直述句：They ____ going to …，空格要填什麼？"
+  ],
+  "explanation": "正確概念：be going to 的問句把 be 動詞放到最前面；they 用 Are\n破誤：「Do」：後面有 going to，要用 be 動詞來問，不用 Do；「Is」：they 是兩個人以上，不用 Is；「Did」：next week 是未來，而且後面有 going to，不用 Did。\n回頭讀：Unit 2 Sentence B（課本 p.25）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Sentence B（課本 p.25）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L05-Q3",
+  "level": "L05",
+  "type": "句型：回答有沒有計畫",
+  "stem": "Cindy 今晚沒有要辦派對，她要待在家裡。有人問她：「Are you going to have a party tonight?」她要怎麼回答？",
+  "attachment": null,
+  "answer": "No, I'm not. I'm going to stay at home.",
+  "distractors": [
+   {
+    "text": "Yes, I am. I'm going to stay at home.",
+    "misconception": "她沒有要辦派對，不能回答 Yes",
+    "trap": "簡答不一致"
+   },
+   {
+    "text": "No, I'm not. I'm going to have a party.",
+    "misconception": "說了沒有，後面卻又說要辦派對",
+    "trap": "前後不一致"
+   },
+   {
+    "text": "Yes, I am. I'm going to have a party.",
+    "misconception": "這是要辦派對的人才會說的",
+    "trap": "簡答不一致"
+   }
+  ],
+  "hints": [
+   "先決定要回答 Yes 還是 No。",
+   "再看後面那一句是不是她真正的計畫。",
+   "她的計畫是哪裡都不去。"
+  ],
+  "explanation": "正確概念：沒有要辦派對，先說 No, I'm not.，再說自己的計畫：I'm going to stay at home.\n破誤：「Yes, I am. I'm going to stay at home.」：她沒有要辦派對，不能回答 Yes；「No, I'm not. I'm going to have a party.」：說了沒有，後面卻又說要辦派對；「Yes, I am. I'm going to have a party.」：這是要辦派對的人才會說的。\n回頭讀：Unit 2 Sentence B（課本 p.25）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Sentence B（課本 p.25）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L05-Q4",
+  "level": "L05",
+  "type": "文法：選出正確的句子",
+  "stem": "下面哪一句英文完全正確？",
+  "attachment": null,
+  "answer": "She is going to study in the library.",
+  "distractors": [
+   {
+    "text": "She is going to studies in the library.",
+    "misconception": "to 後面要用原形動詞，不加 s 或 es",
+    "trap": "動詞形式錯誤"
+   },
+   {
+    "text": "She going to study in the library.",
+    "misconception": "going 前面少了 be 動詞",
+    "trap": "漏字"
+   },
+   {
+    "text": "She going to studies in the library.",
+    "misconception": "少了 be 動詞，動詞也不是原形",
+    "trap": "漏字"
+   }
+  ],
+  "hints": [
+   "先看 going 前面有沒有少字。",
+   "再看 to 後面的動詞是什麼形式。",
+   "She 後面要有 be 動詞；to 後面的動詞不用變化。"
+  ],
+  "explanation": "正確概念：She 後面要有 is；going to 後面用原形動詞 study\n破誤：「She is going to studies in the library.」：to 後面要用原形動詞，不加 s 或 es；「She going to study in the library.」：going 前面少了 be 動詞；「She going to studies in the library.」：少了 be 動詞，動詞也不是原形。\n回頭讀：Unit 2 Sentence A（課本 p.24）、Grammar Tips（課本 p.25）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Sentence A（課本 p.24）、Grammar Tips（課本 p.25）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L05-Q5",
+  "level": "L05",
+  "type": "文法：時間詞",
+  "stem": "依序選出兩個空格的時間：「____, I stayed at home. ____, I'm going to have a picnic.」",
+  "attachment": null,
+  "answer": "Last Friday／Next week",
+  "distractors": [
+   {
+    "text": "Last Friday／Last week",
+    "misconception": "I'm going to 說的是未來，不能配 Last week",
+    "trap": "時態與時間詞不合"
+   },
+   {
+    "text": "Next Friday／Next week",
+    "misconception": "stayed 說的是過去，不能配 Next Friday",
+    "trap": "時態與時間詞不合"
+   },
+   {
+    "text": "Next Friday／Last week",
+    "misconception": "過去和未來放反了",
+    "trap": "時態與時間詞不合"
+   }
+  ],
+  "hints": [
+   "先看兩句的動詞，哪一句已經發生、哪一句還沒？",
+   "stayed 有 -ed，going to 是打算要做。",
+   "last 是「上一個」，next 是「下一個」。"
+  ],
+  "explanation": "正確概念：stayed 是過去式，配 Last Friday；I'm going to 是未來，配 Next week\n破誤：「Last Friday／Last week」：I'm going to 說的是未來，不能配 Last week；「Next Friday／Next week」：stayed 說的是過去，不能配 Next Friday；「Next Friday／Last week」：過去和未來放反了。\n回頭讀：Unit 2 Grammar Tips（課本 p.25）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Grammar Tips（課本 p.25）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L05-Q6",
+  "level": "L05",
+  "type": "聽力：聽問句選回答",
+  "stem": "請聽問句，選出最合適的回答。",
+  "attachment": {
+   "listen": "What are you going to do this afternoon?",
+   "rate": 0.9
+  },
+  "answer": "I'm going to have a haircut.",
+  "distractors": [
+   {
+    "text": "Yes, I am. I have a haircut.",
+    "misconception": "What 開頭的問句不能用 Yes 回答",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "He had a haircut yesterday.",
+    "misconception": "問的是「你」今天下午的計畫，這句說的是他昨天做的事",
+    "trap": "時態與時間詞不合"
+   },
+   {
+    "text": "He is going to have a haircut.",
+    "misconception": "問的是 you，要說自己，不是說他",
+    "trap": "人稱混淆"
+   }
+  ],
+  "hints": [
+   "先聽第一個字，再聽最後的時間。",
+   "問的是還沒做的事，回答也要用一樣的句型。",
+   "問「你」，就用「我」開頭回答。"
+  ],
+  "explanation": "正確概念：問 What are you going to do …?，用 I'm going to … 說出自己的計畫\n破誤：「Yes, I am. I have a haircut.」：What 開頭的問句不能用 Yes 回答；「He had a haircut yesterday.」：問的是「你」今天下午的計畫，這句說的是他昨天做的事；「He is going to have a haircut.」：問的是 you，要說自己，不是說他。\n回頭讀：Unit 2 Sentence A（課本 p.24）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Sentence A（課本 p.24）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L05-Q7",
+  "level": "L05",
+  "type": "句型：看計畫表選句子",
+  "stem": "依上面的計畫表，哪一句正確？",
+  "attachment": {
+   "t": [
+    [
+     "時間",
+     "Paul 的計畫"
+    ],
+    [
+     "this afternoon",
+     "study in the library"
+    ],
+    [
+     "tomorrow",
+     "have a picnic"
+    ],
+    [
+     "next week",
+     "take a trip"
+    ]
+   ],
+   "cap": "Paul 的計畫表"
+  },
+  "answer": "He is going to have a picnic tomorrow.",
+  "distractors": [
+   {
+    "text": "He is going to take a trip tomorrow.",
+    "misconception": "旅行是 next week 的計畫",
+    "trap": "表格讀錯"
+   },
+   {
+    "text": "He is going to take a trip this afternoon.",
+    "misconception": "今天下午的計畫是去圖書館讀書",
+    "trap": "表格讀錯"
+   },
+   {
+    "text": "He is going to have a picnic next week.",
+    "misconception": "野餐是 tomorrow 的計畫",
+    "trap": "表格讀錯"
+   }
+  ],
+  "hints": [
+   "先看每一句最後的時間。",
+   "在表格找到那個時間，再看右邊的計畫。",
+   "活動和時間要在同一列。"
+  ],
+  "explanation": "正確概念：表格裡 tomorrow 那一列是 have a picnic\n破誤：「He is going to take a trip tomorrow.」：旅行是 next week 的計畫；「He is going to take a trip this afternoon.」：今天下午的計畫是去圖書館讀書；「He is going to have a picnic next week.」：野餐是 tomorrow 的計畫。\n回頭讀：Unit 2 Sentence Practice（課本 p.26）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Sentence Practice（課本 p.26）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L06-Q1",
+  "level": "L06",
+  "type": "聽力：聽音辨母音",
+  "stem": "請聽英文，這個字的母音，聽起來像哪一個字母的名字？",
+  "attachment": {
+   "listen": "boat",
+   "rate": 0.8
+  },
+  "answer": "O",
+  "distractors": [
+   {
+    "text": "A",
+    "misconception": "長音 a 像 cake 的母音",
+    "trap": "長母音混淆"
+   },
+   {
+    "text": "E",
+    "misconception": "長音 e 像 tea 的母音",
+    "trap": "長母音混淆"
+   },
+   {
+    "text": "I",
+    "misconception": "長音 i 像 lime 的母音",
+    "trap": "長母音混淆"
+   }
+  ],
+  "hints": [
+   "長母音念起來就像字母自己的名字。",
+   "注意念的時候，嘴巴的形狀有沒有變圓。",
+   "這個音和 home 的母音一樣。"
+  ],
+  "explanation": "正確概念：念的是 boat（船），oa 念長音 o，和 home、row 一樣\n破誤：「A」：長音 a 像 cake 的母音；「E」：長音 e 像 tea 的母音；「I」：長音 i 像 lime 的母音。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.30）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Phonics Sound It Out（課本 p.30）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L06-Q2",
+  "level": "L06",
+  "type": "發音：選出母音不同的字",
+  "stem": "下面四個字，哪一個字的母音念法和其他三個不同？可以按喇叭聽每個字。",
+  "attachment": {
+   "speakOptions": true
+  },
+  "answer": "pet",
+  "distractors": [
+   {
+    "text": "tea",
+    "misconception": "ea 念長音 e，和 Pete、cheese 一樣",
+    "trap": "拼字組合混淆"
+   },
+   {
+    "text": "cheese",
+    "misconception": "ee 念長音 e，和 Pete、tea 一樣",
+    "trap": "拼字組合混淆"
+   },
+   {
+    "text": "Pete",
+    "misconception": "字尾的 e 不發音，前面的 e 念長音",
+    "trap": "長短音混淆"
+   }
+  ],
+  "hints": [
+   "每個字都聽一次，不要只看字母。",
+   "有三個字念長音 e，只是拼法不同。",
+   "找一找哪個字只有一個 e，後面也沒有不發音的 e。"
+  ],
+  "explanation": "正確概念：tea、cheese、Pete 都念長音 e；pet 念短音 e\n破誤：「tea」：ea 念長音 e，和 Pete、cheese 一樣；「cheese」：ee 念長音 e，和 Pete、tea 一樣；「Pete」：字尾的 e 不發音，前面的 e 念長音。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.30）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Phonics Sound It Out（課本 p.30）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L06-Q3",
+  "level": "L06",
+  "type": "發音：找出相同的母音",
+  "stem": "哪一個字的母音和 lime 一樣？可以按喇叭聽每個字。",
+  "attachment": {
+   "speakOptions": true
+  },
+  "answer": "pie",
+  "distractors": [
+   {
+    "text": "pink",
+    "misconception": "pink 的 i 念短音",
+    "trap": "長短音混淆"
+   },
+   {
+    "text": "big",
+    "misconception": "big 的 i 念短音",
+    "trap": "長短音混淆"
+   },
+   {
+    "text": "gift",
+    "misconception": "gift 的 i 念短音",
+    "trap": "長短音混淆"
+   }
+  ],
+  "hints": [
+   "先念 lime，記住中間的音。",
+   "lime 念的是長音 i，像字母 I 的名字。",
+   "這個字是一種點心，ie 放在最後。"
+  ],
+  "explanation": "正確概念：lime 的 i_e 和 pie 的 ie 都念長音 i\n破誤：「pink」：pink 的 i 念短音；「big」：big 的 i 念短音；「gift」：gift 的 i 念短音。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.30）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Phonics Sound It Out（課本 p.30）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L06-Q4",
+  "level": "L06",
+  "type": "聽力：聽音選字",
+  "stem": "請聽英文，選出你聽到的字。",
+  "attachment": {
+   "listen": "wait",
+   "rate": 0.8
+  },
+  "answer": "wait",
+  "distractors": [
+   {
+    "text": "wet",
+    "misconception": "開頭和結尾一樣，中間是短音 e",
+    "trap": "長短音混淆"
+   },
+   {
+    "text": "white",
+    "misconception": "開頭和結尾一樣，中間是長音 i",
+    "trap": "長母音混淆"
+   },
+   {
+    "text": "what",
+    "misconception": "開頭和結尾一樣，中間的母音不同",
+    "trap": "母音混淆"
+   }
+  ],
+  "hints": [
+   "四個字的開頭和結尾都很像，要聽中間。",
+   "中間是長音，像某個字母的名字。",
+   "中間的音和 cake 一樣。"
+  ],
+  "explanation": "正確概念：念的是 wait（等待），ai 念長音 a，和 cake、tray 一樣\n破誤：「wet」：開頭和結尾一樣，中間是短音 e；「white」：開頭和結尾一樣，中間是長音 i；「what」：開頭和結尾一樣，中間的母音不同。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.30）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Phonics Sound It Out（課本 p.30）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L06-Q5",
+  "level": "L06",
+  "type": "閱讀：找出事實",
+  "stem": "依上面的短文，Zoe 一家人要在哪裡露營？",
+  "attachment": {
+   "passage": "It's Thursday today. Zoe's family is going to go camping this Saturday. They are going to camp by a lake. Dad is going to cook dinner. Zoe and her brother are going to fly a kite. Mom is going to take a lot of pictures. At night, they are going to sing songs and look at the stars."
+  },
+  "answer": "湖邊",
+  "distractors": [
+   {
+    "text": "海邊",
+    "misconception": "海邊是 at the beach，短文沒有寫",
+    "trap": "細節讀錯"
+   },
+   {
+    "text": "河邊",
+    "misconception": "河邊是 by the river，短文寫的不是 river",
+    "trap": "細節讀錯"
+   },
+   {
+    "text": "公園",
+    "misconception": "公園是 at the park，短文沒有寫",
+    "trap": "細節讀錯"
+   }
+  ],
+  "hints": [
+   "問「哪裡」，先找表示地方的字。",
+   "找到 They are going to camp 那一句。",
+   "看 by 後面的字，日月潭的英文名字裡也有它。"
+  ],
+  "explanation": "正確概念：短文說 They are going to camp by a lake.，lake 是湖\n破誤：「海邊」：海邊是 at the beach，短文沒有寫；「河邊」：河邊是 by the river，短文寫的不是 river；「公園」：公園是 at the park，短文沒有寫。\n回頭讀：Unit 2 Reading（課本 pp.28–29）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Reading（課本 pp.28–29）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L06-Q6",
+  "level": "L06",
+  "type": "閱讀技巧：疑問詞",
+  "stem": "依上面的短文，哪一個問題的答案是「Dad」？",
+  "attachment": {
+   "passage": "It's Thursday today. Zoe's family is going to go camping this Saturday. They are going to camp by a lake. Dad is going to cook dinner. Zoe and her brother are going to fly a kite. Mom is going to take a lot of pictures. At night, they are going to sing songs and look at the stars."
+  },
+  "answer": "Who is going to cook dinner?",
+  "distractors": [
+   {
+    "text": "What is Dad going to do?",
+    "misconception": "What 問的是做什麼事，答案是 cook dinner",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "When are they going to camp?",
+    "misconception": "When 問的是時間，答案是 this Saturday",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "Who is going to fly a kite?",
+    "misconception": "放風箏的是 Zoe 和她的兄弟，不是爸爸",
+    "trap": "細節讀錯"
+   }
+  ],
+  "hints": [
+   "Dad 是人，要用哪個疑問詞來問？",
+   "What 問事情，When 問時間，都不是問人。",
+   "再回短文看看 Dad 做的是哪一件事。"
+  ],
+  "explanation": "正確概念：問人用 Who；短文說 Dad is going to cook dinner.\n破誤：「What is Dad going to do?」：What 問的是做什麼事，答案是 cook dinner；「When are they going to camp?」：When 問的是時間，答案是 this Saturday；「Who is going to fly a kite?」：放風箏的是 Zoe 和她的兄弟，不是爸爸。\n回頭讀：Reading Skills：Question Words（課本 p.4）、Unit 2 Reading（課本 p.29）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Reading Skills：Question Words（課本 p.4）、Unit 2 Reading（課本 p.29）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L06-Q7",
+  "level": "L06",
+  "type": "故事：找出原因",
+  "stem": "這題問的是課本的故事。Unit 2 的故事裡，Amy 為什麼打算去圖書館？",
+  "attachment": null,
+  "answer": "快要期中考了，她要去讀書",
+  "distractors": [
+   {
+    "text": "她借的書到期了，要去還書",
+    "misconception": "故事沒有提到還書",
+    "trap": "故事細節混淆"
+   },
+   {
+    "text": "她和 Kevin 約好在那裡碰面",
+    "misconception": "Kevin 本來的計畫是打籃球和野餐",
+    "trap": "故事細節混淆"
+   },
+   {
+    "text": "她要找書準備爸爸的生日",
+    "misconception": "爸爸要過生日的是 Emma",
+    "trap": "故事細節混淆"
+   }
+  ],
+  "hints": [
+   "回想其他人聽到 Amy 的計畫時，為什麼嚇一跳。",
+   "大家都忘了一件學校的事。",
+   "故事最後一句是 The midterm exam is coming."
+  ],
+  "explanation": "正確概念：Amy 說 I'm going to study in the library.，因為 The midterm exam is coming.（期中考快到了）\n破誤：「她借的書到期了，要去還書」：故事沒有提到還書；「她和 Kevin 約好在那裡碰面」：Kevin 本來的計畫是打籃球和野餐；「她要找書準備爸爸的生日」：爸爸要過生日的是 Emma。\n回頭讀：Unit 2 Story（課本 p.21）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Story（課本 p.21）；聽力對話與閱讀短文為自行編寫"
+  }
+ }
+]
