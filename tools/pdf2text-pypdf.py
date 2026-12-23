@@ -1,7 +1,7 @@
 """用 pypdf 把 source/<科目資料夾> 的 PDF 逐頁轉成文字檔，放到 source/_text/<科目資料夾>/<檔名>.txt。
 用法（在 repo 根目錄）：python -I tools/pdf2text-pypdf.py . 康軒四上數學      需要 pip install pypdf
 和 tools/pdf2text.py（pypdfium2、只轉五上）輸出格式相同：每頁開頭標「=== 第 N 頁 ===」。
-檔名有「_全_」的是整本合訂本，內容和分單元的檔重複，跳過不轉。
+檔名有「_全_」或結尾是「_全」的是整本合訂本，內容和分單元的檔重複，跳過不轉。
 字數很少的頁（多半是圖）列在 source/_text/<科目資料夾>/_索引.md。"""
 import sys, pathlib
 from pypdf import PdfReader
@@ -15,7 +15,7 @@ index = [f'# {name} 文字檔索引（pypdf）', '', '字數少於 80 的頁多�
          '| 檔案 | 頁數 | 總字數 | 字很少的頁 |', '|---|---|---|---|']
 for pdf in sorted(subj.rglob('*.pdf')):
     rel = pdf.relative_to(subj)
-    if '_全_' in pdf.name:
+    if '_全_' in pdf.name or pdf.stem.endswith('_全'):
         index.append(f'| {rel} | 合訂本，跳過 | | |')
         continue
     dest = out / rel.with_suffix('.txt')
