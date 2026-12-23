@@ -447,7 +447,7 @@
   "distractors": [
    {
     "text": "Yes, I am. I have a haircut.",
-    "misconception": "What 開頭的問句不能用 Yes 回答",
+    "misconception": "這是在回答是不是，沒有說出打算做什麼",
     "trap": "疑問詞混淆"
    },
    {
@@ -466,7 +466,7 @@
    "問的是還沒做的事，回答也要用一樣的句型。",
    "問「你」，就用「我」開頭回答。"
   ],
-  "explanation": "正確概念：問 What are you going to do …?，用 I'm going to … 說出自己的計畫\n破誤：「Yes, I am. I have a haircut.」：What 開頭的問句不能用 Yes 回答；「He had a haircut yesterday.」：問的是「你」今天下午的計畫，這句說的是他昨天做的事；「He is going to have a haircut.」：問的是 you，要說自己，不是說他。\n回頭讀：Unit 2 Sentence A（課本 p.24）。",
+  "explanation": "正確概念：問 What are you going to do …?，用 I'm going to … 說出自己的計畫\n破誤：「Yes, I am. I have a haircut.」：這是在回答是不是，沒有說出打算做什麼；「He had a haircut yesterday.」：問的是「你」今天下午的計畫，這句說的是他昨天做的事；「He is going to have a haircut.」：問的是 you，要說自己，不是說他。\n回頭讀：Unit 2 Sentence A（課本 p.24）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 2 Sentence A（課本 p.24）；聽力對話與閱讀短文為自行編寫"

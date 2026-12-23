@@ -28,7 +28,7 @@
   ],
   "hints": [
    "先聽結尾，再聽開頭。",
-   "開頭的音要用上面的牙齒輕咬下嘴唇。",
+   "開頭的音，上排牙齒輕輕碰到下唇，喉嚨會振動。",
    "這個字的開頭和 very 一樣。"
   ],
   "explanation": "正確概念：念的是 volleyball（排球），開頭是 v 的音；baseball、basketball、badminton 開頭都是 b 的音\n破誤：「baseball」：結尾都是 ball，只聽結尾就作答；「basketball」：結尾都是 ball，沒聽清楚前面；「badminton」：記得有三個音節，但沒聽出開頭和結尾。\n回頭讀：Unit 1 Vocabulary（課本 pp.10–11）。",
@@ -273,22 +273,22 @@
     "trap": "第三人稱混淆"
    },
    {
-    "text": "likes play",
-    "misconception": "likes 和 play 中間少了 to",
-    "trap": "句型混淆"
+    "text": "likes to plays",
+    "misconception": "to 後面的 play 用原形，不加 s",
+    "trap": "動詞形式混淆"
    },
    {
-    "text": "like play",
-    "misconception": "like 沒有加 s，也少了 to",
-    "trap": "句型混淆"
+    "text": "like to plays",
+    "misconception": "s 加錯位置，要加在 like，不是 play",
+    "trap": "第三人稱混淆"
    }
   ],
   "hints": [
    "先看主詞是「我」還是「別人」。",
-   "My sister 可以換成 she，動詞要跟著變。",
-   "說喜歡「做」一件事時，兩個動詞中間還要有一個小字。"
+   "My sister 可以換成 she，第一個動詞要跟著變。",
+   "再看 to 後面的動詞，要用原形。"
   ],
-  "explanation": "正確概念：主詞 My sister 是第三人稱單數，用 likes；後面接 to 加原形動詞 play\n破誤：「like to play」：My sister 是一個人，like 要加 s；「likes play」：likes 和 play 中間少了 to；「like play」：like 沒有加 s，也少了 to。\n回頭讀：Unit 1 Sentence A（課本 p.12）、Sentence Practice（課本 p.14）。",
+  "explanation": "正確概念：主詞 My sister 是第三人稱單數，用 likes；後面接 to 加原形動詞 play\n破誤：「like to play」：My sister 是一個人，like 要加 s；「likes to plays」：to 後面的 play 用原形，不加 s；「like to plays」：s 加錯位置，要加在 like，不是 play。\n回頭讀：Unit 1 Sentence A（課本 p.12）、Sentence Practice（課本 p.14）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Sentence A（課本 p.12）、Sentence Practice（課本 p.14）；聽力對話與閱讀短文為自行編寫"
@@ -391,7 +391,7 @@
   "hints": [
    "先看開頭：he 要配哪一個助動詞？",
    "再看 like：助動詞後面的動詞要用什麼形式？",
-   "一個問句裡，s 只會出現在助動詞上。"
+   "這一句的 s 已經在 Does 上了，後面的 like 用原形。"
   ],
   "explanation": "正確概念：he 用 Does 開頭；Does 後面的動詞用原形 like\n破誤：「Does he likes to play volleyball?」：前面已經有 Does，like 不能再加 s；「Do he like to play volleyball?」：he 要用 Does 來問；「Do he likes to play volleyball?」：Do 和 likes 都用錯了。\n回頭讀：Unit 1 Sentence Practice（課本 p.14）。",
   "verify": {
@@ -419,16 +419,16 @@
    },
    {
     "text": "play／play",
-    "misconception": "hiking 是 -ing 結尾的活動，不用 play",
+    "misconception": "hiking 是休閒活動，搭配 go，不用 play",
     "trap": "搭配混淆"
    }
   ],
   "hints": [
-   "看空格後面的字：哪一個是 -ing 結尾？哪一個是球類運動？",
+   "看空格後面的字：哪一個是休閒活動？哪一個是球類運動？",
    "想想 swimming、camping 前面用哪個字，baseball、tennis 前面又用哪個字。",
    "球類運動用的字，也有「玩」的意思。"
   ],
-  "explanation": "正確概念：-ing 結尾的活動用 go：go hiking；球類運動用 play：play badminton\n破誤：「play／go」：兩個字放反了；「go／go」：badminton 是球類運動，不用 go；「play／play」：hiking 是 -ing 結尾的活動，不用 play。\n回頭讀：Unit 1 Grammar Tips（課本 p.12）。",
+  "explanation": "正確概念：hiking、swimming、camping 等休閒活動常搭配 go；badminton、tennis 等球類運動搭配 play\n破誤：「play／go」：兩個字放反了；「go／go」：badminton 是球類運動，不用 go；「play／play」：hiking 是休閒活動，搭配 go，不用 play。\n回頭讀：Unit 1 Grammar Tips（課本 p.12）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Grammar Tips（課本 p.12）；聽力對話與閱讀短文為自行編寫"
@@ -446,14 +446,14 @@
   "answer": "I like to play tennis.",
   "distractors": [
    {
-    "text": "Yes, I like tennis.",
-    "misconception": "What 開頭的問句要說出運動，不能用 Yes 回答",
-    "trap": "疑問詞混淆"
+    "text": "I like to watch tennis.",
+    "misconception": "watch 是看比賽，問的是喜歡「打」什麼運動",
+    "trap": "細節混淆"
    },
    {
     "text": "Yes, she likes to play tennis.",
-    "misconception": "What 問句不能用 Yes 回答，而且問的不是她",
-    "trap": "疑問詞混淆"
+    "misconception": "問的是 you（你），不是 she（她）",
+    "trap": "人稱混淆"
    },
    {
     "text": "She likes to play tennis.",
@@ -462,11 +462,11 @@
    }
   ],
   "hints": [
-   "先聽第一個字是什麼。",
-   "這是 What 開頭的問句，不能用 Yes 或 No 回答。",
-   "問的是「你」，回答要從「我」開始。"
+   "先聽問句想知道什麼。",
+   "要回答自己喜歡從事的運動，不是別人的。",
+   "從 I 開始回答，再注意動詞是「打」還是「看」。"
   ],
-  "explanation": "正確概念：問 What sports do you like to play?，要說出自己喜歡的運動：I like to play tennis.\n破誤：「Yes, I like tennis.」：What 開頭的問句要說出運動，不能用 Yes 回答；「Yes, she likes to play tennis.」：What 問句不能用 Yes 回答，而且問的不是她；「She likes to play tennis.」：問的是 you，要說自己，不是說她。\n回頭讀：Unit 1 Sentence A（課本 p.12）。",
+  "explanation": "正確概念：問 What sports do you like to play?，要說出自己喜歡從事的運動：I like to play tennis.\n破誤：「I like to watch tennis.」：watch 是看比賽，問的是喜歡「打」什麼運動；「Yes, she likes to play tennis.」：問的是 you（你），不是 she（她）；「She likes to play tennis.」：問的是 you，要說自己，不是說她。\n回頭讀：Unit 1 Sentence A（課本 p.12）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Sentence A（課本 p.12）；聽力對話與閱讀短文為自行編寫"

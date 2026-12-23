@@ -28,7 +28,7 @@
    "課本把長長的香腸和一個歐洲國家放在一起。",
    "這個國家的國旗是黑、紅、金三色。"
   ],
-  "explanation": "正確概念：Sausages are the most famous food in Germany. 香腸是德國最有名的食物\n破誤：「Japan」：課本介紹日本的食物是 sushi；「Mexico」：課本介紹墨西哥的食物是 tacos；「South Korea」：課本介紹南韓的食物是 bibimbap。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
+  "explanation": "正確概念：Sausages are the most famous food in Germany. 依課本的介紹，香腸是德國最有名的食物\n破誤：「Japan」：課本介紹日本的食物是 sushi；「Mexico」：課本介紹墨西哥的食物是 tacos；「South Korea」：課本介紹南韓的食物是 bibimbap。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 3 Sentence A（課本 p.40）；聽力對話與閱讀短文為自行編寫"

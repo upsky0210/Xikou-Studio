@@ -8,7 +8,7 @@ q('L01-Q1', '聽力：聽音選字', '請聽英文，選出你聽到的運動。
   [['baseball', '音近字', '結尾都是 ball，只聽結尾就作答'],
    ['basketball', '音近字', '結尾都是 ball，沒聽清楚前面'],
    ['badminton', '音近字', '記得有三個音節，但沒聽出開頭和結尾']],
-  ['先聽結尾，再聽開頭。', '開頭的音要用上面的牙齒輕咬下嘴唇。', '這個字的開頭和 very 一樣。'],
+  ['先聽結尾，再聽開頭。', '開頭的音，上排牙齒輕輕碰到下唇，喉嚨會振動。', '這個字的開頭和 very 一樣。'],
   { concept: '念的是 volleyball（排球），開頭是 v 的音；baseball、basketball、badminton 開頭都是 b 的音', ref: VOC });
 q('L01-Q2', '聽力：聽音選字', '請聽英文，選出你聽到的運動。', listen('table tennis', 0.8), 'table tennis',
   [['tennis', '漏聽開頭', '只聽到後面的 tennis，漏了前面還有一個字'],
@@ -50,9 +50,9 @@ q('L01-Q7', '聽力：聽短對話', '請聽對話。Zoe 喜歡做什麼運動�
 
 q('L02-Q1', '句型：喜歡做什麼運動', '選出正確的字填入空格：「My sister ____ table tennis.」', null, 'likes to play',
   [['like to play', '第三人稱混淆', 'My sister 是一個人，like 要加 s'],
-   ['likes play', '句型混淆', 'likes 和 play 中間少了 to'],
-   ['like play', '句型混淆', 'like 沒有加 s，也少了 to']],
-  ['先看主詞是「我」還是「別人」。', 'My sister 可以換成 she，動詞要跟著變。', '說喜歡「做」一件事時，兩個動詞中間還要有一個小字。'],
+   ['likes to plays', '動詞形式混淆', 'to 後面的 play 用原形，不加 s'],
+   ['like to plays', '第三人稱混淆', 's 加錯位置，要加在 like，不是 play']],
+  ['先看主詞是「我」還是「別人」。', 'My sister 可以換成 she，第一個動詞要跟著變。', '再看 to 後面的動詞，要用原形。'],
   { concept: '主詞 My sister 是第三人稱單數，用 likes；後面接 to 加原形動詞 play', ref: 'Unit 1 Sentence A（課本 p.12）、Sentence Practice（課本 p.14）' });
 q('L02-Q2', '句型：問別人喜歡的運動', '選出正確的字填入空格：「What sports ____ Cindy like to play?」', null, 'does',
   [['do', '第三人稱混淆', 'do 用在 you、we、they，Cindy 是一個人'],
@@ -70,20 +70,20 @@ q('L02-Q4', '文法：選出正確的句子', '下面哪一句英文完全正確
   [['Does he likes to play volleyball?', '助動詞後用原形', '前面已經有 Does，like 不能再加 s'],
    ['Do he like to play volleyball?', '第三人稱混淆', 'he 要用 Does 來問'],
    ['Do he likes to play volleyball?', '第三人稱混淆', 'Do 和 likes 都用錯了']],
-  ['先看開頭：he 要配哪一個助動詞？', '再看 like：助動詞後面的動詞要用什麼形式？', '一個問句裡，s 只會出現在助動詞上。'],
+  ['先看開頭：he 要配哪一個助動詞？', '再看 like：助動詞後面的動詞要用什麼形式？', '這一句的 s 已經在 Does 上了，後面的 like 用原形。'],
   { concept: 'he 用 Does 開頭；Does 後面的動詞用原形 like', ref: 'Unit 1 Sentence Practice（課本 p.14）' });
 q('L02-Q5', '文法：play 和 go', '依序選出兩個空格的字：「On Sundays, I like to ____ hiking and ____ badminton.」', null, 'go／play',
   [['play／go', '搭配混淆', '兩個字放反了'],
    ['go／go', '搭配混淆', 'badminton 是球類運動，不用 go'],
-   ['play／play', '搭配混淆', 'hiking 是 -ing 結尾的活動，不用 play']],
-  ['看空格後面的字：哪一個是 -ing 結尾？哪一個是球類運動？', '想想 swimming、camping 前面用哪個字，baseball、tennis 前面又用哪個字。', '球類運動用的字，也有「玩」的意思。'],
-  { concept: '-ing 結尾的活動用 go：go hiking；球類運動用 play：play badminton', ref: 'Unit 1 Grammar Tips（課本 p.12）' });
+   ['play／play', '搭配混淆', 'hiking 是休閒活動，搭配 go，不用 play']],
+  ['看空格後面的字：哪一個是休閒活動？哪一個是球類運動？', '想想 swimming、camping 前面用哪個字，baseball、tennis 前面又用哪個字。', '球類運動用的字，也有「玩」的意思。'],
+  { concept: 'hiking、swimming、camping 等休閒活動常搭配 go；badminton、tennis 等球類運動搭配 play', ref: 'Unit 1 Grammar Tips（課本 p.12）' });
 q('L02-Q6', '聽力：聽問句選回答', '請聽問句，選出最合適的回答。', listen('What sports do you like to play?', 0.9), 'I like to play tennis.',
-  [['Yes, I like tennis.', '疑問詞混淆', 'What 開頭的問句要說出運動，不能用 Yes 回答'],
-   ['Yes, she likes to play tennis.', '疑問詞混淆', 'What 問句不能用 Yes 回答，而且問的不是她'],
+  [['I like to watch tennis.', '細節混淆', 'watch 是看比賽，問的是喜歡「打」什麼運動'],
+   ['Yes, she likes to play tennis.', '人稱混淆', '問的是 you（你），不是 she（她）'],
    ['She likes to play tennis.', '人稱混淆', '問的是 you，要說自己，不是說她']],
-  ['先聽第一個字是什麼。', '這是 What 開頭的問句，不能用 Yes 或 No 回答。', '問的是「你」，回答要從「我」開始。'],
-  { concept: '問 What sports do you like to play?，要說出自己喜歡的運動：I like to play tennis.', ref: 'Unit 1 Sentence A（課本 p.12）' });
+  ['先聽問句想知道什麼。', '要回答自己喜歡從事的運動，不是別人的。', '從 I 開始回答，再注意動詞是「打」還是「看」。'],
+  { concept: '問 What sports do you like to play?，要說出自己喜歡從事的運動：I like to play tennis.', ref: 'Unit 1 Sentence A（課本 p.12）' });
 q('L02-Q7', '句型：看表格選句子', '依上面的表格，哪一句正確？',
   table(['名字', '喜歡', '不喜歡'], [['Zoe', 'baseball', 'soccer'], ['David', 'soccer', 'tennis'], ['Kate', 'tennis', 'baseball']], '運動小調查'), "David doesn't like to play tennis.",
   [['Kate likes to play baseball.', '表格讀錯', 'baseball 在 Kate 的「不喜歡」那一欄'],

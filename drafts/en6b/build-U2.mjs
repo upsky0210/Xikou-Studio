@@ -79,7 +79,7 @@ q('L05-Q5', '文法：時間詞', "依序選出兩個空格的時間：「____, 
   ['先看兩句的動詞，哪一句已經發生、哪一句還沒？', 'stayed 有 -ed，going to 是打算要做。', 'last 是「上一個」，next 是「下一個」。'],
   { concept: "stayed 是過去式，配 Last Friday；I'm going to 是未來，配 Next week", ref: 'Unit 2 Grammar Tips（課本 p.25）' });
 q('L05-Q6', '聽力：聽問句選回答', '請聽問句，選出最合適的回答。', listen('What are you going to do this afternoon?', 0.9), "I'm going to have a haircut.",
-  [['Yes, I am. I have a haircut.', '疑問詞混淆', 'What 開頭的問句不能用 Yes 回答'],
+  [['Yes, I am. I have a haircut.', '疑問詞混淆', '這是在回答是不是，沒有說出打算做什麼'],
    ['He had a haircut yesterday.', '時態與時間詞不合', '問的是「你」今天下午的計畫，這句說的是他昨天做的事'],
    ['He is going to have a haircut.', '人稱混淆', '問的是 you，要說自己，不是說他']],
   ['先聽第一個字，再聽最後的時間。', '問的是還沒做的事，回答也要用一樣的句型。', '問「你」，就用「我」開頭回答。'],

@@ -49,12 +49,12 @@ q('L11-Q7', '聽力：聽短對話', '請聽對話。Peter 覺得他的咖啡怎
   ['對話裡有兩樣飲料，先分清楚是誰的。', 'Peter 回答咖啡，Cindy 回答果汁。', '聽 Peter 說的 too 後面那個字，開頭是 b 的音。'],
   { concept: "Peter 說 It's too bitter.，咖啡太苦了", ref: 'Unit 4 Sentence A（課本 p.52）' });
 
-q('L12-Q1', "文法：It's 和 They're", '「How are the chips?」選出正確的字填入回答：「____ salty.」', null, "They're",
-  [["It's", '單複數混淆', "chips 是複數，不能用 It's"],
-   ["He's", '代名詞混淆', "He's 說的是一個男生"],
-   ["We're", '代名詞混淆', "We're 說的是我們"]],
-  ['先看問句問的是什麼東西。', 'chips 字尾有 s，是複數。', '問句用 are，回答的 be 動詞也是 are。'],
-  { concept: "chips 是複數，用 They're（They are）回答", ref: 'Unit 4 Grammar Tips（課本 p.52）' });
+q('L12-Q1', "文法：用 They're 回答", '「How are the chips?」請用代名詞代替 the chips，選出正確的字填入回答：「____ salty.」', null, "They're",
+  [['They is', 'be 動詞與主詞不合', 'They 要配 are，不配 is'],
+   ['Them are', '代名詞混淆', 'Them 不能放在句子開頭當主詞，要用 They'],
+   ['Them is', '代名詞混淆', 'Them 不能當主詞，複數也不配 is']],
+  ['先看問句問的是什麼東西。', 'chips 字尾有 s，是複數，想想要用哪個代名詞當主詞。', '回答裡要有主詞，也要有 be 動詞；問句的 be 動詞是 are。'],
+  { concept: "chips 是複數，當主詞的代名詞是 They，配 be 動詞 are，縮寫成 They're", ref: 'Unit 4 Grammar Tips（課本 p.52）' });
 q('L12-Q2', '句型：問食物的味道', '選出正確的字填入空格：「How ____ the sausages?」', null, 'are',
   [['is', '單複數混淆', 'sausages 是複數，不用 is'],
    ['do', '助動詞混淆', '句子裡沒有其他動詞，要用 be 動詞'],
@@ -81,7 +81,7 @@ q('L12-Q5', "文法：It's 和 They're", '依序選出兩個空格的字：「Ho
   { concept: "How is …? 用 It's 回答；How are …? 用 They're 回答", ref: 'Unit 4 Grammar Tips（課本 p.52）' });
 q('L12-Q6', '聽力：聽問句選回答', '請聽問句，選出最合適的回答。', listen('How is the curry?', 0.9), "It's too spicy.",
   [["They're too spicy.", '單複數混淆', "問的是 is the curry，要用 It's 回答"],
-   ['Yes, it is.', '疑問詞混淆', 'How 開頭的問句不能用 Yes 回答'],
+   ['Yes, it is.', '疑問詞混淆', '這是在回答是不是，沒有說出味道如何'],
    ["It's on the table.", '疑問詞混淆', '這是回答 Where 的問句']],
   ['先聽第一個字是 How 還是 Where。', 'How 問的是怎麼樣，要說出味道。', '問的是一樣東西，回答也要用單數。'],
   { concept: "問咖哩怎麼樣，用 It's 加上味道回答", ref: 'Unit 4 Story（課本 p.49）、Sentence A（課本 p.52）' });

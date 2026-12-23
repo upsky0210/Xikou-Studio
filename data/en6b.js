@@ -56,7 +56,7 @@ const EN6B = {
      ],
      [
       "先聽結尾，再聽開頭。",
-      "開頭的音要用上面的牙齒輕咬下嘴唇。",
+      "開頭的音，上排牙齒輕輕碰到下唇，喉嚨會振動。",
       "這個字的開頭和 very 一樣。"
      ],
      "正確概念：念的是 volleyball（排球），開頭是 v 的音；baseball、basketball、badminton 開頭都是 b 的音\n破誤：「baseball」：結尾都是 ball，只聽結尾就作答；「basketball」：結尾都是 ball，沒聽清楚前面；「badminton」：記得有三個音節，但沒聽出開頭和結尾。\n回頭讀：Unit 1 Vocabulary（課本 pp.10–11）。",
@@ -186,15 +186,15 @@ const EN6B = {
      "likes to play",
      [
       "like to play",
-      "likes play",
-      "like play"
+      "likes to plays",
+      "like to plays"
      ],
      [
       "先看主詞是「我」還是「別人」。",
-      "My sister 可以換成 she，動詞要跟著變。",
-      "說喜歡「做」一件事時，兩個動詞中間還要有一個小字。"
+      "My sister 可以換成 she，第一個動詞要跟著變。",
+      "再看 to 後面的動詞，要用原形。"
      ],
-     "正確概念：主詞 My sister 是第三人稱單數，用 likes；後面接 to 加原形動詞 play\n破誤：「like to play」：My sister 是一個人，like 要加 s；「likes play」：likes 和 play 中間少了 to；「like play」：like 沒有加 s，也少了 to。\n回頭讀：Unit 1 Sentence A（課本 p.12）、Sentence Practice（課本 p.14）。"
+     "正確概念：主詞 My sister 是第三人稱單數，用 likes；後面接 to 加原形動詞 play\n破誤：「like to play」：My sister 是一個人，like 要加 s；「likes to plays」：to 後面的 play 用原形，不加 s；「like to plays」：s 加錯位置，要加在 like，不是 play。\n回頭讀：Unit 1 Sentence A（課本 p.12）、Sentence Practice（課本 p.14）。"
     ],
     [
      "選出正確的字填入空格：「What sports ____ Cindy like to play?」",
@@ -237,7 +237,7 @@ const EN6B = {
      [
       "先看開頭：he 要配哪一個助動詞？",
       "再看 like：助動詞後面的動詞要用什麼形式？",
-      "一個問句裡，s 只會出現在助動詞上。"
+      "這一句的 s 已經在 Does 上了，後面的 like 用原形。"
      ],
      "正確概念：he 用 Does 開頭；Does 後面的動詞用原形 like\n破誤：「Does he likes to play volleyball?」：前面已經有 Does，like 不能再加 s；「Do he like to play volleyball?」：he 要用 Does 來問；「Do he likes to play volleyball?」：Do 和 likes 都用錯了。\n回頭讀：Unit 1 Sentence Practice（課本 p.14）。"
     ],
@@ -250,26 +250,26 @@ const EN6B = {
       "play／play"
      ],
      [
-      "看空格後面的字：哪一個是 -ing 結尾？哪一個是球類運動？",
+      "看空格後面的字：哪一個是休閒活動？哪一個是球類運動？",
       "想想 swimming、camping 前面用哪個字，baseball、tennis 前面又用哪個字。",
       "球類運動用的字，也有「玩」的意思。"
      ],
-     "正確概念：-ing 結尾的活動用 go：go hiking；球類運動用 play：play badminton\n破誤：「play／go」：兩個字放反了；「go／go」：badminton 是球類運動，不用 go；「play／play」：hiking 是 -ing 結尾的活動，不用 play。\n回頭讀：Unit 1 Grammar Tips（課本 p.12）。"
+     "正確概念：hiking、swimming、camping 等休閒活動常搭配 go；badminton、tennis 等球類運動搭配 play\n破誤：「play／go」：兩個字放反了；「go／go」：badminton 是球類運動，不用 go；「play／play」：hiking 是休閒活動，搭配 go，不用 play。\n回頭讀：Unit 1 Grammar Tips（課本 p.12）。"
     ],
     [
      "請聽問句，選出最合適的回答。",
      "I like to play tennis.",
      [
-      "Yes, I like tennis.",
+      "I like to watch tennis.",
       "Yes, she likes to play tennis.",
       "She likes to play tennis."
      ],
      [
-      "先聽第一個字是什麼。",
-      "這是 What 開頭的問句，不能用 Yes 或 No 回答。",
-      "問的是「你」，回答要從「我」開始。"
+      "先聽問句想知道什麼。",
+      "要回答自己喜歡從事的運動，不是別人的。",
+      "從 I 開始回答，再注意動詞是「打」還是「看」。"
      ],
-     "正確概念：問 What sports do you like to play?，要說出自己喜歡的運動：I like to play tennis.\n破誤：「Yes, I like tennis.」：What 開頭的問句要說出運動，不能用 Yes 回答；「Yes, she likes to play tennis.」：What 問句不能用 Yes 回答，而且問的不是她；「She likes to play tennis.」：問的是 you，要說自己，不是說她。\n回頭讀：Unit 1 Sentence A（課本 p.12）。",
+     "正確概念：問 What sports do you like to play?，要說出自己喜歡從事的運動：I like to play tennis.\n破誤：「I like to watch tennis.」：watch 是看比賽，問的是喜歡「打」什麼運動；「Yes, she likes to play tennis.」：問的是 you（你），不是 she（她）；「She likes to play tennis.」：問的是 you，要說自己，不是說她。\n回頭讀：Unit 1 Sentence A（課本 p.12）。",
      {
       "listen": "What sports do you like to play?",
       "rate": 0.9
@@ -683,7 +683,7 @@ const EN6B = {
       "問的是還沒做的事，回答也要用一樣的句型。",
       "問「你」，就用「我」開頭回答。"
      ],
-     "正確概念：問 What are you going to do …?，用 I'm going to … 說出自己的計畫\n破誤：「Yes, I am. I have a haircut.」：What 開頭的問句不能用 Yes 回答；「He had a haircut yesterday.」：問的是「你」今天下午的計畫，這句說的是他昨天做的事；「He is going to have a haircut.」：問的是 you，要說自己，不是說他。\n回頭讀：Unit 2 Sentence A（課本 p.24）。",
+     "正確概念：問 What are you going to do …?，用 I'm going to … 說出自己的計畫\n破誤：「Yes, I am. I have a haircut.」：這是在回答是不是，沒有說出打算做什麼；「He had a haircut yesterday.」：問的是「你」今天下午的計畫，這句說的是他昨天做的事；「He is going to have a haircut.」：問的是 you，要說自己，不是說他。\n回頭讀：Unit 2 Sentence A（課本 p.24）。",
      {
       "listen": "What are you going to do this afternoon?",
       "rate": 0.9
@@ -919,16 +919,16 @@ const EN6B = {
      "依序選出兩個空格的字：「Peter ____ at home last night. He ____ at home tomorrow, too.」",
      "stayed／is going to stay",
      [
+      "is going to stay／stayed",
       "stays／is going to stay",
-      "stayed／stayed",
-      "stays／stayed"
+      "stayed／is going to stayed"
      ],
      [
       "先圈出兩句的時間詞。",
-      "last night 已經過去，tomorrow 還沒到。",
-      "已經過去的動詞加 -ed，還沒到的用 be going to。"
+      "last night 表示過去，tomorrow 表示未來。",
+      "stay 是規則動詞，過去式加 -ed；be going to 後面的動詞用原形。"
      ],
-     "正確概念：last night 用過去式 stayed；tomorrow 用 is going to stay\n破誤：「stays／is going to stay」：last night 是過去，要用過去式；「stayed／stayed」：tomorrow 還沒到，不能用過去式；「stays／stayed」：兩個時間都沒有配對。\n回頭讀：Unit 2 Grammar Tips（課本 p.25）。"
+     "正確概念：last night 表示過去，stay 是規則動詞，過去式是 stayed（不是每個動詞都加 -ed，例如 go 的過去式是 went）；tomorrow 表示未來，用 be going to 加原形動詞：is going to stay\n破誤：「is going to stay／stayed」：兩個放反了，last night 是過去，tomorrow 是未來；「stays／is going to stay」：last night 是過去，要用過去式，不用 stays；「stayed／is going to stayed」：be going to 後面用原形動詞，不用過去式。\n回頭讀：Unit 2 Grammar Tips（課本 p.25）。"
     ],
     [
      "下面四個字，哪一個字的母音是短母音？可以按喇叭聽每個字。",
@@ -950,18 +950,18 @@ const EN6B = {
     ],
     [
      "請聽英文，選出意思正確的中文。",
-     "Betty 喜歡打羽毛球，但今天要去圖書館讀書。",
+     "Betty 喜歡打羽球，但今天要去圖書館讀書。",
      [
-      "Betty 喜歡打棒球，但今天要去圖書館讀書。",
-      "Betty 喜歡打羽毛球，但今天要待在家裡。",
-      "Betty 喜歡打棒球，但今天要待在家裡。"
+      "Betty 喜歡打籃球，但今天要去圖書館讀書。",
+      "Betty 喜歡打羽球，但今天要去同學家讀書。",
+      "Betty 喜歡打籃球，但今天要去同學家讀書。"
      ],
      [
       "句子分成兩半，but 前面說喜好，後面說計畫。",
       "運動的字結尾沒有 ball。",
-      "最後的地點有很多書。"
+      "最後的地點有很多書可以借。"
      ],
-     "正確概念：likes to play badminton 是喜歡打羽毛球；is going to study in the library 是打算去圖書館讀書\n破誤：「Betty 喜歡打棒球，但今天要去圖書館讀書。」：把 badminton 聽成也是 b 開頭的 baseball；「Betty 喜歡打羽毛球，但今天要待在家裡。」：把 study 聽成 stay，也沒聽到地點；「Betty 喜歡打棒球，但今天要待在家裡。」：運動和今天的計畫都沒聽清楚。\n回頭讀：Review 1 Sentence Review（課本 p.31）。",
+     "正確概念：likes to play badminton 是喜歡打羽球（羽毛球）；is going to study in the library 是打算去圖書館讀書\n破誤：「Betty 喜歡打籃球，但今天要去圖書館讀書。」：把 badminton 聽成也是 b 開頭的 basketball；「Betty 喜歡打羽球，但今天要去同學家讀書。」：只聽到 study，沒聽清楚地點是 library；「Betty 喜歡打籃球，但今天要去同學家讀書。」：運動和地點都沒聽清楚。\n回頭讀：Review 1 Sentence Review（課本 p.31）。",
      {
       "listen": "Betty likes to play badminton, but she's going to study in the library today.",
       "rate": 0.9
@@ -1006,10 +1006,10 @@ const EN6B = {
      ],
      [
       "先聽開頭，再數一數有幾個音節。",
-      "開頭是 s 的音，一共有三個音節。",
-      "中間沒有 w 的音。"
+      "開頭是 s 的音，一共有三個音節，再比較第一個母音。",
+      "第一個母音和 sandwich 的 a 不同，中間的音節也沒有 w 的音。"
      ],
-     "正確概念：念的是 sausages（香腸），有三個音節；sandwiches 中間多了 n、d、w 的音\n破誤：「sandwiches」：開頭是 s、結尾也很像，沒聽清楚中間；「sushi」：開頭都是 s，沒聽到最後；「tacos」：只聽到結尾有 s 的音。\n回頭讀：Unit 3 Vocabulary（課本 pp.38–39）。",
+     "正確概念：念的是 sausages（香腸），有三個音節；sandwiches 的第一個母音不同，中間的音節有 w 的音\n破誤：「sandwiches」：也是三個音節，但第一個母音不同，中間的音節有 w 的音；「sushi」：開頭都是 s 的音，但只有兩個音節；「tacos」：只聽到結尾有 s 的音。\n回頭讀：Unit 3 Vocabulary（課本 pp.38–39）。",
      {
       "listen": "sausages",
       "rate": 0.8
@@ -1096,7 +1096,7 @@ const EN6B = {
       "食物的開頭是 h 的音。",
       "國家的名字念了三個字母。"
      ],
-     "正確概念：Hamburgers 是漢堡，the USA 是美國\n破誤：「漢堡是英國最有名的食物。」：英國是 the UK；「披薩是美國最有名的食物。」：沒聽清楚第一個字，披薩是 pizza；「披薩是英國最有名的食物。」：食物和國家都沒聽清楚。\n回頭讀：Unit 3 Writing：More Words（課本 p.43）。",
+     "正確概念：Hamburgers 是漢堡，the USA 是美國；「最有名」是課本的介紹\n破誤：「漢堡是英國最有名的食物。」：英國是 the UK；「披薩是美國最有名的食物。」：沒聽清楚第一個字，披薩是 pizza；「披薩是英國最有名的食物。」：食物和國家都沒聽清楚。\n回頭讀：Unit 3 Writing：More Words（課本 p.43）。",
      {
       "listen": "Hamburgers are the most famous food in the USA.",
       "rate": 0.9
@@ -1207,7 +1207,7 @@ const EN6B = {
      "正確概念：bibimbap 不可數，用 is；sausages 是複數，用 are\n破誤：「are／is」：兩個放反了；「is／is」：Sausages 有 s，是複數，要用 are；「are／are」：Bibimbap 不可數，要用 is。\n回頭讀：Unit 3 Grammar Tips（課本 p.40）。"
     ],
     [
-     "請聽問句，選出最合適的回答。",
+     "依課本 Unit 3 的介紹，請聽問句，選出最合適的回答。",
      "Sausages are the most famous.",
      [
       "Yes, I'd like to try some.",
@@ -1219,7 +1219,7 @@ const EN6B = {
       "問的是 food，回答要說出一種食物。",
       "句尾的國家在歐洲，國名開頭的音和 jet 一樣。"
      ],
-     "正確概念：問德國最有名的食物，課本的答案是 Sausages are the most famous food in Germany.\n破誤：「Yes, I'd like to try some.」：What 開頭的問句不能用 Yes 回答；「Germany is a big country.」：問的是食物，不是國家的大小；「I'm from Germany, not Japan.」：問的是食物，不是你來自哪裡。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
+     "正確概念：依課本的介紹，德國最有名的食物是香腸：Sausages are the most famous food in Germany.\n破誤：「Yes, I'd like to try some.」：這是回答想不想吃，沒有說出是哪一種食物；「Germany is a big country.」：問的是食物，不是國家的大小；「I'm from Germany, not Japan.」：問的是食物，不是你來自哪裡。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
      {
       "listen": "What is the most famous food in Germany?",
       "rate": 0.9
@@ -1286,9 +1286,9 @@ const EN6B = {
      [
       "開頭有兩個子音，一個一個聽。",
       "開頭先是 k 的音，再聽後面是 l 還是 r。",
-      "第二個音，舌頭要往後捲。"
+      "第二個音，和 red 的開頭一樣。"
      ],
-     "正確概念：念的是 crown（皇冠），開頭是 cr；clown（小丑）開頭是 cl\n破誤：「cl」：l 的舌頭要頂住上面的牙齒後面，r 的舌頭要往後捲；「pr」：第二個音對了，但開頭是 k 的音，不是 p；「pl」：兩個音都沒有聽清楚。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.46）。",
+     "正確概念：念的是 crown（皇冠），開頭是 cr；clown（小丑）開頭是 cl\n破誤：「cl」：cl 的第二個音像 class，cr 的第二個音像 cry；「pr」：第二個音對了，但開頭是 k 的音，不是 p；「pl」：兩個音都沒有聽清楚。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.46）。",
      {
       "listen": "crown",
       "rate": 0.8
@@ -1305,7 +1305,7 @@ const EN6B = {
      [
       "四個字開頭都是 g，要聽第二個音。",
       "有三個字的第二個音是 l。",
-      "找一找哪個字念的時候舌頭要往後捲。"
+      "找一找哪個字的第二個音，和 red 的開頭一樣。"
      ],
      "正確概念：glass、glad、glue 開頭是 gl；grass（草）開頭是 gr\n破誤：「glass」：glass 開頭是 gl，和 glad、glue 一樣；「glad」：glad 開頭是 gl，和另外兩個字一樣；「glue」：glue 開頭是 gl，和另外兩個字一樣。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.46）。",
      {
@@ -1354,33 +1354,33 @@ const EN6B = {
      "pho",
      [
       "ramen",
-      "hamburgers",
-      "sausages"
+      "hamburger",
+      "sausage"
      ],
      [
       "先看 Riddle 1 說自己來自哪裡。",
       "再看它是什麼樣子：一碗熱熱的 noodle soup。",
       "這個字只有三個字母。"
      ],
-     "正確概念：Riddle 1 來自 Vietnam（越南），是一碗熱湯麵，答案是 pho（河粉）\n破誤：「ramen」：拉麵也是湯麵，但課本介紹的是日本的食物，謎語說來自越南；「hamburgers」：漢堡是 Riddle 2 的答案；「sausages」：香腸是 Riddle 3 的答案。\n回頭讀：Unit 3 Reading（課本 pp.44–45）、More Words（課本 p.43）。",
+     "正確概念：Riddle 1 來自 Vietnam（越南），是一碗熱湯麵，答案是 pho（河粉）\n破誤：「ramen」：拉麵也是湯麵，但課本介紹的是日本的食物，謎語說來自越南；「hamburger」：漢堡是 Riddle 2 的答案；「sausage」：香腸是 Riddle 3 的答案。\n回頭讀：Unit 3 Reading（課本 pp.44–45）、More Words（課本 p.43）。",
      {
       "passage": "Riddle 1: I'm from Vietnam. I'm a bowl of hot noodle soup. I have beef and green vegetables.\nRiddle 2: I'm from the USA. I'm round. There is meat inside my soft bread.\nRiddle 3: I'm from Germany. I'm long. You can eat me with bread or rice."
      }
     ],
     [
-     "依上面的謎語，哪一個細節可以告訴我們 Riddle 2 的答案是 hamburgers？",
-     "There is meat inside my soft bread.",
+     "Riddle 2 說的是漢堡（hamburger）。依這則謎語的內容，哪一個食材組合最能支持這個答案？",
+     "meat and soft bread",
      [
-      "I'm long, and I'm from Germany.",
-      "You can eat me with bread or rice.",
-      "I'm a bowl of hot noodle soup."
+      "noodles and hot soup",
+      "noodles and vegetables",
+      "bread and rice"
      ],
      [
       "先回到 Riddle 2，不要看到別則去了。",
-      "想一想漢堡是什麼做成的。",
-      "漢堡外面軟軟的，裡面夾著肉。"
+      "在這則謎語裡，找出和「吃的東西」有關的字。",
+      "看 inside 這個字：什麼東西夾在什麼東西裡面？"
      ],
-     "正確概念：Riddle 2 說 There is meat inside my soft bread.，軟麵包裡夾著肉，就是漢堡\n破誤：「I'm long, and I'm from Germany.」：這是 Riddle 3 的細節，說的是香腸；「You can eat me with bread or rice.」：這是 Riddle 3 的細節，雖然也有 bread；「I'm a bowl of hot noodle soup.」：這是 Riddle 1 的細節，說的是湯麵。\n回頭讀：Reading Skills：Find Details（課本 p.5）、Unit 3 Reading（課本 p.45）。",
+     "正確概念：Riddle 2 說 There is meat inside my soft bread.，軟麵包裡夾著肉，就是漢堡\n破誤：「noodles and hot soup」：這是 Riddle 1 的食材，說的是湯麵；「noodles and vegetables」：這也是 Riddle 1 的食材，不是漢堡；「bread and rice」：這是 Riddle 3 說可以搭配香腸一起吃的東西。\n回頭讀：Reading Skills：Find Details（課本 p.5）、Unit 3 Reading（課本 p.45）。",
      {
       "passage": "Riddle 1: I'm from Vietnam. I'm a bowl of hot noodle soup. I have beef and green vegetables.\nRiddle 2: I'm from the USA. I'm round. There is meat inside my soft bread.\nRiddle 3: I'm from Germany. I'm long. You can eat me with bread or rice."
      }
@@ -1546,19 +1546,19 @@ const EN6B = {
    "intro": "How is the bibimbap? It's spicy. How are the chips? They're salty. Is the bibimbap salty?",
    "q": [
     [
-     "「How are the chips?」選出正確的字填入回答：「____ salty.」",
+     "「How are the chips?」請用代名詞代替 the chips，選出正確的字填入回答：「____ salty.」",
      "They're",
      [
-      "It's",
-      "He's",
-      "We're"
+      "They is",
+      "Them are",
+      "Them is"
      ],
      [
       "先看問句問的是什麼東西。",
-      "chips 字尾有 s，是複數。",
-      "問句用 are，回答的 be 動詞也是 are。"
+      "chips 字尾有 s，是複數，想想要用哪個代名詞當主詞。",
+      "回答裡要有主詞，也要有 be 動詞；問句的 be 動詞是 are。"
      ],
-     "正確概念：chips 是複數，用 They're（They are）回答\n破誤：「It's」：chips 是複數，不能用 It's；「He's」：He's 說的是一個男生；「We're」：We're 說的是我們。\n回頭讀：Unit 4 Grammar Tips（課本 p.52）。"
+     "正確概念：chips 是複數，當主詞的代名詞是 They，配 be 動詞 are，縮寫成 They're\n破誤：「They is」：They 要配 are，不配 is；「Them are」：Them 不能放在句子開頭當主詞，要用 They；「Them is」：Them 不能當主詞，複數也不配 is。\n回頭讀：Unit 4 Grammar Tips（課本 p.52）。"
     ],
     [
      "選出正確的字填入空格：「How ____ the sausages?」",
@@ -1633,7 +1633,7 @@ const EN6B = {
       "How 問的是怎麼樣，要說出味道。",
       "問的是一樣東西，回答也要用單數。"
      ],
-     "正確概念：問咖哩怎麼樣，用 It's 加上味道回答\n破誤：「They're too spicy.」：問的是 is the curry，要用 It's 回答；「Yes, it is.」：How 開頭的問句不能用 Yes 回答；「It's on the table.」：這是回答 Where 的問句。\n回頭讀：Unit 4 Story（課本 p.49）、Sentence A（課本 p.52）。",
+     "正確概念：問咖哩怎麼樣，用 It's 加上味道回答\n破誤：「They're too spicy.」：問的是 is the curry，要用 It's 回答；「Yes, it is.」：這是在回答是不是，沒有說出味道如何；「It's on the table.」：這是回答 Where 的問句。\n回頭讀：Unit 4 Story（課本 p.49）、Sentence A（課本 p.52）。",
      {
       "listen": "How is the curry?",
       "rate": 0.9
@@ -1837,7 +1837,7 @@ const EN6B = {
       "課本把長長的香腸和一個歐洲國家放在一起。",
       "這個國家的國旗是黑、紅、金三色。"
      ],
-     "正確概念：Sausages are the most famous food in Germany. 香腸是德國最有名的食物\n破誤：「Japan」：課本介紹日本的食物是 sushi；「Mexico」：課本介紹墨西哥的食物是 tacos；「South Korea」：課本介紹南韓的食物是 bibimbap。\n回頭讀：Unit 3 Sentence A（課本 p.40）。"
+     "正確概念：Sausages are the most famous food in Germany. 依課本的介紹，香腸是德國最有名的食物\n破誤：「Japan」：課本介紹日本的食物是 sushi；「Mexico」：課本介紹墨西哥的食物是 tacos；「South Korea」：課本介紹南韓的食物是 bibimbap。\n回頭讀：Unit 3 Sentence A（課本 p.40）。"
     ],
     [
      "Cindy 做巧克力蛋糕時忘了加糖，吃起來像沒加糖的黑咖啡。選出最合適的字填入：「The cake is ____.」",

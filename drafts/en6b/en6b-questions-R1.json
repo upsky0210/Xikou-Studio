@@ -113,27 +113,27 @@
   "answer": "stayed／is going to stay",
   "distractors": [
    {
+    "text": "is going to stay／stayed",
+    "misconception": "兩個放反了，last night 是過去，tomorrow 是未來",
+    "trap": "時態與時間詞不合"
+   },
+   {
     "text": "stays／is going to stay",
-    "misconception": "last night 是過去，要用過去式",
+    "misconception": "last night 是過去，要用過去式，不用 stays",
     "trap": "時態與時間詞不合"
    },
    {
-    "text": "stayed／stayed",
-    "misconception": "tomorrow 還沒到，不能用過去式",
-    "trap": "時態與時間詞不合"
-   },
-   {
-    "text": "stays／stayed",
-    "misconception": "兩個時間都沒有配對",
-    "trap": "時態與時間詞不合"
+    "text": "stayed／is going to stayed",
+    "misconception": "be going to 後面用原形動詞，不用過去式",
+    "trap": "動詞形式混淆"
    }
   ],
   "hints": [
    "先圈出兩句的時間詞。",
-   "last night 已經過去，tomorrow 還沒到。",
-   "已經過去的動詞加 -ed，還沒到的用 be going to。"
+   "last night 表示過去，tomorrow 表示未來。",
+   "stay 是規則動詞，過去式加 -ed；be going to 後面的動詞用原形。"
   ],
-  "explanation": "正確概念：last night 用過去式 stayed；tomorrow 用 is going to stay\n破誤：「stays／is going to stay」：last night 是過去，要用過去式；「stayed／stayed」：tomorrow 還沒到，不能用過去式；「stays／stayed」：兩個時間都沒有配對。\n回頭讀：Unit 2 Grammar Tips（課本 p.25）。",
+  "explanation": "正確概念：last night 表示過去，stay 是規則動詞，過去式是 stayed（不是每個動詞都加 -ed，例如 go 的過去式是 went）；tomorrow 表示未來，用 be going to 加原形動詞：is going to stay\n破誤：「is going to stay／stayed」：兩個放反了，last night 是過去，tomorrow 是未來；「stays／is going to stay」：last night 是過去，要用過去式，不用 stays；「stayed／is going to stayed」：be going to 後面用原形動詞，不用過去式。\n回頭讀：Unit 2 Grammar Tips（課本 p.25）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 2 Grammar Tips（課本 p.25）；聽力對話與閱讀短文為自行編寫"
@@ -185,30 +185,30 @@
    "listen": "Betty likes to play badminton, but she's going to study in the library today.",
    "rate": 0.9
   },
-  "answer": "Betty 喜歡打羽毛球，但今天要去圖書館讀書。",
+  "answer": "Betty 喜歡打羽球，但今天要去圖書館讀書。",
   "distractors": [
    {
-    "text": "Betty 喜歡打棒球，但今天要去圖書館讀書。",
-    "misconception": "把 badminton 聽成也是 b 開頭的 baseball",
+    "text": "Betty 喜歡打籃球，但今天要去圖書館讀書。",
+    "misconception": "把 badminton 聽成也是 b 開頭的 basketball",
     "trap": "音近字"
    },
    {
-    "text": "Betty 喜歡打羽毛球，但今天要待在家裡。",
-    "misconception": "把 study 聽成 stay，也沒聽到地點",
-    "trap": "音近字"
+    "text": "Betty 喜歡打羽球，但今天要去同學家讀書。",
+    "misconception": "只聽到 study，沒聽清楚地點是 library",
+    "trap": "細節聽錯"
    },
    {
-    "text": "Betty 喜歡打棒球，但今天要待在家裡。",
-    "misconception": "運動和今天的計畫都沒聽清楚",
+    "text": "Betty 喜歡打籃球，但今天要去同學家讀書。",
+    "misconception": "運動和地點都沒聽清楚",
     "trap": "細節聽錯"
    }
   ],
   "hints": [
    "句子分成兩半，but 前面說喜好，後面說計畫。",
    "運動的字結尾沒有 ball。",
-   "最後的地點有很多書。"
+   "最後的地點有很多書可以借。"
   ],
-  "explanation": "正確概念：likes to play badminton 是喜歡打羽毛球；is going to study in the library 是打算去圖書館讀書\n破誤：「Betty 喜歡打棒球，但今天要去圖書館讀書。」：把 badminton 聽成也是 b 開頭的 baseball；「Betty 喜歡打羽毛球，但今天要待在家裡。」：把 study 聽成 stay，也沒聽到地點；「Betty 喜歡打棒球，但今天要待在家裡。」：運動和今天的計畫都沒聽清楚。\n回頭讀：Review 1 Sentence Review（課本 p.31）。",
+  "explanation": "正確概念：likes to play badminton 是喜歡打羽球（羽毛球）；is going to study in the library 是打算去圖書館讀書\n破誤：「Betty 喜歡打籃球，但今天要去圖書館讀書。」：把 badminton 聽成也是 b 開頭的 basketball；「Betty 喜歡打羽球，但今天要去同學家讀書。」：只聽到 study，沒聽清楚地點是 library；「Betty 喜歡打籃球，但今天要去同學家讀書。」：運動和地點都沒聽清楚。\n回頭讀：Review 1 Sentence Review（課本 p.31）。",
   "verify": {
    "kind": "judge",
    "basis": "Review 1 Sentence Review（課本 p.31）；聽力對話與閱讀短文為自行編寫"

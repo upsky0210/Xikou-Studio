@@ -6,7 +6,7 @@ q('L14-Q1', '字彙：食物和國家', '依課本的介紹，選出正確的國
    ['Mexico', '國家配對錯誤', '課本介紹墨西哥的食物是 tacos'],
    ['South Korea', '國家配對錯誤', '課本介紹南韓的食物是 bibimbap']],
   ['先想想 sausages 是什麼食物。', '課本把長長的香腸和一個歐洲國家放在一起。', '這個國家的國旗是黑、紅、金三色。'],
-  { concept: 'Sausages are the most famous food in Germany. 香腸是德國最有名的食物', ref: 'Unit 3 Sentence A（課本 p.40）' });
+  { concept: 'Sausages are the most famous food in Germany. 依課本的介紹，香腸是德國最有名的食物', ref: 'Unit 3 Sentence A（課本 p.40）' });
 q('L14-Q2', '字彙：看情境選味道', 'Cindy 做巧克力蛋糕時忘了加糖，吃起來像沒加糖的黑咖啡。選出最合適的字填入：「The cake is ____.」', null, 'bitter',
   [['sweet', '情境不合', '忘了加糖，就不會甜'],
    ['salty', '情境不合', '情境沒有提到加鹽'],
