@@ -13,6 +13,7 @@ window.SHELVES = [
   { id: '6a', title: '六上教材', color: '#2f55d4', art: 'castle' },
   { id: '6b', title: '六下教材', color: '#7c3aed', art: 'nightmarket', hidden: true },   // 2026-12-23 老師：先放著，2027-01-25 或 02-01 再開放
   { id: '5a', title: '五上教材', color: '#0f8a6c', art: 'fort' },
+  { id: '5b', title: '五下教材', color: '#be185d', art: 'isle', hidden: true },   // 2026-12-24 老師：先藏著，哪一天開放再問
   { id: '4a', title: '四上教材', color: '#c2410c', art: 'clocktower' },
 ];
 window.openShelves = () => window.SHELVES.filter((s) => !s.hidden);
@@ -30,6 +31,8 @@ window.BOOKS = [
   { id: 'ns5', shelf: '5a', title: '五上自然', pub: '南一版', file: 'data/ns5.js', global: 'NS5', color: '#15803d' },
   { id: 'ss5', shelf: '5a', title: '五上社會', pub: '南一版', file: 'data/ss5.js', global: 'SS5', color: '#b45309' },
   { id: 'en5', shelf: '5a', title: '五上英語', pub: '康軒版', file: 'data/en5.js', global: 'EN5', color: '#6d28d9' },
+  { id: 'ck5b', shelf: '5b', title: '五下國語', pub: '康軒版', file: 'data/ck5b.js', global: 'CK5B', color: '#be185d' },
+  { id: 'en5b', shelf: '5b', title: '五下英語', pub: '康軒版', file: 'data/en5b.js', global: 'EN5B', color: '#6d28d9' },
   { id: 'en4', shelf: '4a', title: '四上英語', pub: '康軒版', file: 'data/en4.js', global: 'EN4', color: '#4f46e5' },
   { id: 'mk4', shelf: '4a', title: '四上數學', pub: '康軒版', file: 'data/mk4.js', global: 'MK4', color: '#0369a1' },
   { id: 'ns4', shelf: '4a', title: '四上自然', pub: '南一版', file: 'data/ns4.js', global: 'NS4', color: '#65a30d' },

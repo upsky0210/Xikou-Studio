@@ -1,0 +1,257 @@
+[
+ {
+  "id": "L07-Q1",
+  "level": "L07",
+  "type": "字彙：依情境選時間",
+  "stem": "今天是星期三，Helen 星期一在動物園。選出最合適的時間：「Helen was at the zoo ____.」",
+  "attachment": null,
+  "answer": "two days ago",
+  "distractors": [
+   {
+    "text": "yesterday",
+    "misconception": "星期三的昨天是星期二",
+    "trap": "時間算錯"
+   },
+   {
+    "text": "two hours ago",
+    "misconception": "她是兩「天」前在動物園，不是兩小時前",
+    "trap": "單位混淆"
+   },
+   {
+    "text": "an hour ago",
+    "misconception": "一小時前還是星期三",
+    "trap": "時間算錯"
+   }
+  ],
+  "hints": [
+   "從星期三往回數，要數幾天才到星期一？",
+   "數到的是「天」，不是「小時」。",
+   "星期二是 yesterday，再往前一天呢？"
+  ],
+  "explanation": "正確概念：從星期三往回數兩天是星期一，所以是 two days ago（兩天前）\n破誤：「yesterday」：星期三的昨天是星期二；「two hours ago」：她是兩「天」前在動物園，不是兩小時前；「an hour ago」：一小時前還是星期三。\n回頭讀：Unit 1 Vocabulary（課本 pp.18–19）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 1 Vocabulary（課本 pp.18–19）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L07-Q2",
+  "level": "L07",
+  "type": "字彙：看說明選地點",
+  "stem": "館裡展出恐龍的骨頭和很久以前的陶器，旁邊有牌子說明它們的歷史。參觀的人只能看，不能帶走。這是哪裡？",
+  "attachment": null,
+  "answer": "museum",
+  "distractors": [
+   {
+    "text": "library",
+    "misconception": "圖書館主要是看書、借書的地方",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "movie theater",
+    "misconception": "電影院是看電影的地方",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "supermarket",
+    "misconception": "超市的東西可以買回家",
+    "trap": "字義混淆"
+   }
+  ],
+  "hints": [
+   "把線索找出來：展出什麼？可以帶走嗎？",
+   "這裡展出古老、珍貴的東西。",
+   "這個字的開頭和結尾都是 m。"
+  ],
+  "explanation": "正確概念：展出古老、珍貴的物品給人參觀的地方是 museum（博物館）\n破誤：「library」：圖書館主要是看書、借書的地方；「movie theater」：電影院是看電影的地方；「supermarket」：超市的東西可以買回家。\n回頭讀：Unit 2 Vocabulary（課本 pp.32–33）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Vocabulary（課本 pp.32–33）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L07-Q3",
+  "level": "L07",
+  "type": "句型：was 和 were",
+  "stem": "依序選出兩個空格的字：「Where ____ Penny two hours ago?」「She and her dad ____ at the park.」",
+  "attachment": null,
+  "answer": "was／were",
+  "distractors": [
+   {
+    "text": "were／was",
+    "misconception": "兩個剛好放反了",
+    "trap": "主詞搭配混淆"
+   },
+   {
+    "text": "was／was",
+    "misconception": "She and her dad 是兩個人，要用 were",
+    "trap": "主詞搭配混淆"
+   },
+   {
+    "text": "were／were",
+    "misconception": "Penny 是一個人，要用 was",
+    "trap": "主詞搭配混淆"
+   }
+  ],
+  "hints": [
+   "先看兩句的主詞：各是幾個人？",
+   "Penny 是一個人；She and her dad 是兩個人。",
+   "一個人（he、she）的過去式用哪一個？"
+  ],
+  "explanation": "正確概念：Penny 是一個人，用 was；She and her dad 是兩個人，用 were\n破誤：「were／was」：兩個剛好放反了；「was／was」：She and her dad 是兩個人，要用 were；「were／were」：Penny 是一個人，要用 was。\n回頭讀：Unit 1 Grammar Tips（課本 p.22）、Review 1（課本 pp.43–46）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 1 Grammar Tips（課本 p.22）、Review 1（課本 pp.43–46）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L07-Q4",
+  "level": "L07",
+  "type": "閱讀技巧：排出先後",
+  "stem": "依上面的短文，Raj 星期六去這些地方的先後順序是哪一個？",
+  "attachment": {
+   "passage": "Raj's Busy Saturday\nIt was a busy day! At seven at night, I was at the night market with Dev. In the morning, I was at the sports center. My team was great! Before the night market, I was at the restaurant with my family. Oh, and at two in the afternoon, I was at the library.\n（before 在……之前）"
+  },
+  "answer": "運動中心→圖書館→餐廳→夜市",
+  "distractors": [
+   {
+    "text": "夜市→運動中心→餐廳→圖書館",
+    "misconception": "這是短文寫出來的順序，不是真正發生的先後",
+    "trap": "順序混淆"
+   },
+   {
+    "text": "運動中心→餐廳→圖書館→夜市",
+    "misconception": "去餐廳是在夜市之前，圖書館是下午兩點，比餐廳更早",
+    "trap": "順序混淆"
+   },
+   {
+    "text": "圖書館→運動中心→餐廳→夜市",
+    "misconception": "運動中心是早上，圖書館是下午兩點",
+    "trap": "順序混淆"
+   }
+  ],
+  "hints": [
+   "短文沒有照時間寫，先把每個地方的時間圈出來。",
+   "從早上開始排：早上、下午兩點、晚上七點。",
+   "Before the night market 是說「去夜市以前」，要放在夜市前面。"
+  ],
+  "explanation": "正確概念：早上在 sports center，下午兩點在 library，去夜市以前在 restaurant，晚上七點在 night market\n破誤：「夜市→運動中心→餐廳→圖書館」：這是短文寫出來的順序，不是真正發生的先後；「運動中心→餐廳→圖書館→夜市」：去餐廳是在夜市之前，圖書館是下午兩點，比餐廳更早；「圖書館→運動中心→餐廳→夜市」：運動中心是早上，圖書館是下午兩點。\n回頭讀：Reading Skills：Sequence（課本 p.10）、Review 1 Reading（課本 pp.43–46）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Reading Skills：Sequence（課本 p.10）、Review 1 Reading（課本 pp.43–46）：「Before the night market」緊接在晚上七點的夜市之前；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L07-Q5",
+  "level": "L07",
+  "type": "發音：開頭的音相同",
+  "stem": "哪一組的兩個字，開頭的音相同？可以按喇叭聽每一組。",
+  "attachment": {
+   "speakOptions": true
+  },
+  "answer": "phone, fish",
+  "distractors": [
+   {
+    "text": "knife, kite",
+    "misconception": "knife 的 k 不發音，開頭念 n；kite 開頭念 k",
+    "trap": "不發音的字母"
+   },
+   {
+    "text": "wrong, wet",
+    "misconception": "wrong 的 w 不發音，開頭念 r；wet 開頭念 w",
+    "trap": "不發音的字母"
+   },
+   {
+    "text": "photo, park",
+    "misconception": "photo 的 ph 念 f 的音；park 開頭念 p",
+    "trap": "拼字規則混淆"
+   }
+  ],
+  "hints": [
+   "不要只看拼字，要聽開頭的音。",
+   "kn 的 k 不發音，wr 的 w 也不發音。",
+   "ph 兩個字母在一起，念哪一個音？"
+  ],
+  "explanation": "正確概念：phone 的 ph 念 f 的音，和 fish 開頭一樣\n破誤：「knife, kite」：knife 的 k 不發音，開頭念 n；kite 開頭念 k；「wrong, wet」：wrong 的 w 不發音，開頭念 r；wet 開頭念 w；「photo, park」：photo 的 ph 念 f 的音；park 開頭念 p。\n回頭讀：Unit 1 Phonics（課本 pp.26–27）、Unit 2 Phonics（課本 pp.40–41）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 1 Phonics（課本 pp.26–27）、Unit 2 Phonics（課本 pp.40–41）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L07-Q6",
+  "level": "L07",
+  "type": "聽力：聽句子選意思",
+  "stem": "請聽英文，選出意思正確的中文。",
+  "attachment": {
+   "listen": "Alice was at the bookstore two days ago, but Bill was at home.",
+   "rate": 0.9
+  },
+  "answer": "Alice 兩天前在書店，Bill 在家。",
+  "distractors": [
+   {
+    "text": "Alice 兩小時前在書店，Bill 在家。",
+    "misconception": "聽到 two 就選了，後面是 days，不是 hours",
+    "trap": "時間聽錯"
+   },
+   {
+    "text": "Alice 兩天前在家，Bill 在書店。",
+    "misconception": "兩個人的地點弄反了",
+    "trap": "人物混淆"
+   },
+   {
+    "text": "Alice 兩小時前在家，Bill 在書店。",
+    "misconception": "時間和地點都弄錯了",
+    "trap": "細節聽錯"
+   }
+  ],
+  "hints": [
+   "句子說了兩個人，分開聽。",
+   "先聽 Alice 在哪裡，再聽時間。",
+   "時間說的是「天」；but 後面才是 Bill。"
+  ],
+  "explanation": "正確概念：Alice 兩天前（two days ago）在書店，Bill 在家（at home）\n破誤：「Alice 兩小時前在書店，Bill 在家。」：聽到 two 就選了，後面是 days，不是 hours；「Alice 兩天前在家，Bill 在書店。」：兩個人的地點弄反了；「Alice 兩小時前在家，Bill 在書店。」：時間和地點都弄錯了。\n回頭讀：Review 1（課本 pp.43–46）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Review 1（課本 pp.43–46）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L07-Q7",
+  "level": "L07",
+  "type": "聽力：聽短對話",
+  "stem": "請聽對話。Alice 昨天在哪裡？",
+  "attachment": {
+   "listen": "Bill: Were you at the park yesterday, Helen? Helen: No, I wasn't. I was at the movie theater. Bill: Was Alice with you? Helen: No, she wasn't. She was at the museum.",
+   "rate": 0.9
+  },
+  "answer": "博物館",
+  "distractors": [
+   {
+    "text": "電影院",
+    "misconception": "在電影院的是 Helen，不是 Alice",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "公園",
+    "misconception": "這是 Bill 問 Helen 的地方，Helen 回答 No",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "圖書館",
+    "misconception": "圖書館是 library，對話沒有說到",
+    "trap": "中文意思混淆"
+   }
+  ],
+  "hints": [
+   "題目問的是 Alice，不是 Helen。",
+   "對話後半段，Helen 說的 she 是誰？",
+   "She was at the … 後面那個字，開頭和結尾都是 m 的音。"
+  ],
+  "explanation": "正確概念：Helen 說 Alice 沒有和她在一起，She was at the museum.，Alice 在博物館\n破誤：「電影院」：在電影院的是 Helen，不是 Alice；「公園」：這是 Bill 問 Helen 的地方，Helen 回答 No；「圖書館」：圖書館是 library，對話沒有說到。\n回頭讀：Unit 2 Sentence B（課本 p.35）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 2 Sentence B（課本 p.35）；聽力對話與閱讀短文為自行編寫"
+  }
+ }
+]
