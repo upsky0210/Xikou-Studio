@@ -1,0 +1,791 @@
+[
+ {
+  "id": "L08-Q1",
+  "level": "L08",
+  "type": "聽力：聽音選字",
+  "stem": "請聽英文，選出你聽到的衣物。",
+  "attachment": {
+   "listen": "sweater",
+   "rate": 0.8
+  },
+  "answer": "sweater",
+  "distractors": [
+   {
+    "text": "skirt",
+    "misconception": "開頭都是 s 的音，但 skirt 只有一個音節",
+    "trap": "音近字"
+   },
+   {
+    "text": "sneakers",
+    "misconception": "開頭都是 s 的音，都有兩個音節，中間的母音不一樣",
+    "trap": "音近字"
+   },
+   {
+    "text": "shirt",
+    "misconception": "只聽到 er 的音就選了，沒有聽清楚開頭",
+    "trap": "音近字"
+   }
+  ],
+  "hints": [
+   "先聽有幾個音節。",
+   "開頭是 s 的音，接著嘴巴要嘟起來。",
+   "天氣冷的時候會穿它，念起來有兩個音節。"
+  ],
+  "explanation": "正確概念：念的是 sweater（毛衣），開頭是 sw，有兩個音節\n破誤：「skirt」：開頭都是 s 的音，但 skirt 只有一個音節；「sneakers」：開頭都是 s 的音，都有兩個音節，中間的母音不一樣；「shirt」：只聽到 er 的音就選了，沒有聽清楚開頭。\n回頭讀：Unit 3 Vocabulary（課本 pp.52–53）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Vocabulary（課本 pp.52–53）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L08-Q2",
+  "level": "L08",
+  "type": "聽力：聽音選字",
+  "stem": "請聽英文，選出你聽到的衣物。",
+  "attachment": {
+   "listen": "socks",
+   "rate": 0.8
+  },
+  "answer": "socks",
+  "distractors": [
+   {
+    "text": "shorts",
+    "misconception": "結尾都有 s 的音，開頭和中間的音不一樣",
+    "trap": "音近字"
+   },
+   {
+    "text": "sneakers",
+    "misconception": "開頭都是 s 的音，但 sneakers 有兩個音節",
+    "trap": "音近字"
+   },
+   {
+    "text": "skirts",
+    "misconception": "開頭和結尾都有 s 的音，中間不一樣",
+    "trap": "音近字"
+   }
+  ],
+  "hints": [
+   "先聽有幾個音節。",
+   "開頭是 s 的音，中間的母音和 box 一樣。",
+   "它穿在腳上，外面還要再穿鞋子。"
+  ],
+  "explanation": "正確概念：念的是 socks（襪子），中間的母音和 box 一樣\n破誤：「shorts」：結尾都有 s 的音，開頭和中間的音不一樣；「sneakers」：開頭都是 s 的音，但 sneakers 有兩個音節；「skirts」：開頭和結尾都有 s 的音，中間不一樣。\n回頭讀：Unit 3 Vocabulary（課本 pp.52–53）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Vocabulary（課本 pp.52–53）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L08-Q3",
+  "level": "L08",
+  "type": "聽力：聽音選意思",
+  "stem": "請聽英文，選出意思正確的中文。",
+  "attachment": {
+   "listen": "skirt",
+   "rate": 0.8
+  },
+  "answer": "裙子",
+  "distractors": [
+   {
+    "text": "T 恤",
+    "misconception": "T 恤是 T-shirt，後面的 shirt 和 skirt 很像",
+    "trap": "音近字"
+   },
+   {
+    "text": "短褲",
+    "misconception": "短褲是 shorts，結尾有 s 的音",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "毛衣",
+    "misconception": "毛衣是 sweater，有兩個音節",
+    "trap": "字義混淆"
+   }
+  ],
+  "hints": [
+   "先聽開頭的音。",
+   "開頭是 sk，和 sky 一樣。",
+   "故事裡，媽媽覺得粉紅色的那一件很可愛。"
+  ],
+  "explanation": "正確概念：念的是 skirt（裙子），開頭是 sk；shirt 的開頭是 sh\n破誤：「T 恤」：T 恤是 T-shirt，後面的 shirt 和 skirt 很像；「短褲」：短褲是 shorts，結尾有 s 的音；「毛衣」：毛衣是 sweater，有兩個音節。\n回頭讀：Unit 3 Vocabulary（課本 pp.52–53）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Vocabulary（課本 pp.52–53）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L08-Q4",
+  "level": "L08",
+  "type": "字彙：看中文選英文",
+  "stem": "「短褲」的英文是哪一個？",
+  "attachment": null,
+  "answer": "shorts",
+  "distractors": [
+   {
+    "text": "pants",
+    "misconception": "pants 是長褲",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "socks",
+    "misconception": "socks 是襪子",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "sweater",
+    "misconception": "sweater 是毛衣，穿在上半身",
+    "trap": "字義混淆"
+   }
+  ],
+  "hints": [
+   "想一想「短的」英文怎麼說。",
+   "有兩隻褲管的衣物，英文字尾要有 s。",
+   "把「短的」那個字後面加上 s。"
+  ],
+  "explanation": "正確概念：短褲是 shorts，short 是「短的」；長褲是 pants\n破誤：「pants」：pants 是長褲；「socks」：socks 是襪子；「sweater」：sweater 是毛衣，穿在上半身。\n回頭讀：Unit 3 Vocabulary（課本 pp.52–53）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Vocabulary（課本 pp.52–53）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L08-Q5",
+  "level": "L08",
+  "type": "字彙：看情境選衣物",
+  "stem": "Eric 星期六要去爬山，要走很長的路。他需要一雙好走、不容易滑倒的鞋子。他應該穿什麼？",
+  "attachment": null,
+  "answer": "sneakers",
+  "distractors": [
+   {
+    "text": "sweater",
+    "misconception": "sweater 是毛衣，不是穿在腳上的",
+    "trap": "音近字"
+   },
+   {
+    "text": "pants",
+    "misconception": "pants 是長褲，不是鞋子",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "socks",
+    "misconception": "socks 是襪子，穿在鞋子裡面",
+    "trap": "字義混淆"
+   }
+  ],
+  "hints": [
+   "他需要的東西穿在身體的哪裡？",
+   "找一個意思是鞋子的字。",
+   "這個字的開頭是 sn，結尾有 s。"
+  ],
+  "explanation": "正確概念：走長路、運動穿的鞋子是 sneakers（運動鞋）\n破誤：「sweater」：sweater 是毛衣，不是穿在腳上的；「pants」：pants 是長褲，不是鞋子；「socks」：socks 是襪子，穿在鞋子裡面。\n回頭讀：Unit 3 Vocabulary（課本 pp.52–53）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Vocabulary（課本 pp.52–53）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L08-Q6",
+  "level": "L08",
+  "type": "聽力：聽句子選意思",
+  "stem": "請聽英文，選出意思正確的中文。",
+  "attachment": {
+   "listen": "The dress is seven hundred dollars, and the pants are five hundred dollars.",
+   "rate": 0.85
+  },
+  "answer": "洋裝 700 元，長褲 500 元。",
+  "distractors": [
+   {
+    "text": "洋裝 700 元，短褲 500 元。",
+    "misconception": "把 pants 聽成 shorts",
+    "trap": "音近字"
+   },
+   {
+    "text": "裙子 700 元，長褲 500 元。",
+    "misconception": "把 dress 聽成 skirt",
+    "trap": "音近字"
+   },
+   {
+    "text": "裙子 700 元，短褲 500 元。",
+    "misconception": "價錢聽對了，兩件衣物都聽錯了",
+    "trap": "細節聽錯"
+   }
+  ],
+  "hints": [
+   "句子說了兩件衣物，分開聽。",
+   "and 前面是第一件和它的價錢，後面是第二件和它的價錢。",
+   "第一件的開頭是 dr；第二件的開頭是 p 的音。"
+  ],
+  "explanation": "正確概念：The dress is seven hundred dollars（洋裝 700 元），the pants are five hundred dollars（長褲 500 元）\n破誤：「洋裝 700 元，短褲 500 元。」：把 pants 聽成 shorts；「裙子 700 元，長褲 500 元。」：把 dress 聽成 skirt；「裙子 700 元，短褲 500 元。」：價錢聽對了，兩件衣物都聽錯了。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence（課本 pp.54–55）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L08-Q7",
+  "level": "L08",
+  "type": "聽力：聽短對話",
+  "stem": "請聽對話。Bob 最後買了什麼？要付多少元？",
+  "attachment": {
+   "listen": "Bob: How much is the T-shirt, Judy? Judy: It's two hundred dollars. Bob: How much are the socks? Judy: They're ninety dollars. Bob: OK. I want the socks, please.",
+   "rate": 0.85
+  },
+  "answer": "襪子，90 元",
+  "distractors": [
+   {
+    "text": "T 恤，200 元",
+    "misconception": "這是 Bob 先問的，但他最後沒有買",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "襪子，200 元",
+    "misconception": "東西對了，200 元是 T 恤的價錢",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "T 恤，90 元",
+    "misconception": "90 元是襪子的價錢，他也沒有買 T 恤",
+    "trap": "對話資訊錯置"
+   }
+  ],
+  "hints": [
+   "Bob 問了兩樣東西的價錢。",
+   "聽最後一句：I want ... 後面是什麼？",
+   "找到他要買的東西，再回想那一樣東西的價錢。"
+  ],
+  "explanation": "正確概念：Bob 說 I want the socks, please.，襪子是 They're ninety dollars.，要付 90 元\n破誤：「T 恤，200 元」：這是 Bob 先問的，但他最後沒有買；「襪子，200 元」：東西對了，200 元是 T 恤的價錢；「T 恤，90 元」：90 元是襪子的價錢，他也沒有買 T 恤。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence（課本 pp.54–55）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L09-Q1",
+  "level": "L09",
+  "type": "句型：問價錢",
+  "stem": "選出正確的字填入空格：「How ____ the pants?」（問長褲多少錢）",
+  "attachment": null,
+  "answer": "much are",
+  "distractors": [
+   {
+    "text": "much is",
+    "misconception": "pants 是複數的字，不能用 is",
+    "trap": "be 動詞混淆"
+   },
+   {
+    "text": "many are",
+    "misconception": "How many 問的是數量，不是價錢",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "many is",
+    "misconception": "疑問詞和 be 動詞都不對",
+    "trap": "疑問詞混淆"
+   }
+  ],
+  "hints": [
+   "問價錢，How 的後面要接哪一個字？",
+   "再看 pants：結尾有 s，是複數的字。",
+   "複數的字要配 is 還是 are？"
+  ],
+  "explanation": "正確概念：問價錢用 How much；pants 是複數的字，用 are\n破誤：「much is」：pants 是複數的字，不能用 is；「many are」：How many 問的是數量，不是價錢；「many is」：疑問詞和 be 動詞都不對。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence（課本 pp.54–55）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L09-Q2",
+  "level": "L09",
+  "type": "句型：回答價錢",
+  "stem": "依序選出兩個空格的字：「The sweater is nice. ____ five hundred dollars. The socks are cute. ____ eighty dollars.」",
+  "attachment": null,
+  "answer": "It's／They're",
+  "distractors": [
+   {
+    "text": "They're／It's",
+    "misconception": "兩個放反了",
+    "trap": "單複數混淆"
+   },
+   {
+    "text": "It's／It's",
+    "misconception": "第一個對了，但是 socks 是複數的字",
+    "trap": "單複數混淆"
+   },
+   {
+    "text": "They're／They're",
+    "misconception": "第二個對了，但是 sweater 只有一件",
+    "trap": "單複數混淆"
+   }
+  ],
+  "hints": [
+   "第一格說的是 sweater，第二格說的是 socks。",
+   "一件的東西用 It，複數的字用 They。",
+   "看前一句用的是 is 還是 are，也能幫你判斷。"
+  ],
+  "explanation": "正確概念：The sweater 是一件，用 It's；The socks 是複數的字，用 They're\n破誤：「They're／It's」：兩個放反了；「It's／It's」：第一個對了，但是 socks 是複數的字；「They're／They're」：第二個對了，但是 sweater 只有一件。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence（課本 pp.54–55）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L09-Q3",
+  "level": "L09",
+  "type": "句型：回答多少錢",
+  "stem": "一件裙子的價錢是 320 元。有人問：「How much is the skirt?」要怎麼回答？",
+  "attachment": null,
+  "answer": "It's three hundred and twenty dollars.",
+  "distractors": [
+   {
+    "text": "They're three hundred and twenty dollars.",
+    "misconception": "價錢對了，但是 the skirt 是一件，不用 They",
+    "trap": "單複數混淆"
+   },
+   {
+    "text": "It's three hundred and twelve dollars.",
+    "misconception": "twelve 是 12，這樣是 312 元",
+    "trap": "數字混淆"
+   },
+   {
+    "text": "They're three hundred and twelve dollars.",
+    "misconception": "開頭和價錢都不對",
+    "trap": "數字混淆"
+   }
+  ],
+  "hints": [
+   "問句裡是 is the skirt，回答要用哪一個字開頭？",
+   "300 是 three hundred，再看 20 怎麼說。",
+   "twelve 和 twenty 很像，哪一個是 20？"
+  ],
+  "explanation": "正確概念：the skirt 是一件，用 It's；320 是 three hundred and twenty\n破誤：「They're three hundred and twenty dollars.」：價錢對了，但是 the skirt 是一件，不用 They；「It's three hundred and twelve dollars.」：twelve 是 12，這樣是 312 元；「They're three hundred and twelve dollars.」：開頭和價錢都不對。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence（課本 pp.54–55）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L09-Q4",
+  "level": "L09",
+  "type": "文法：選出正確的句子",
+  "stem": "下面哪一句英文完全正確？",
+  "attachment": null,
+  "answer": "How much are these shorts?",
+  "distractors": [
+   {
+    "text": "How much is these shorts?",
+    "misconception": "these shorts 是複數，不能用 is",
+    "trap": "be 動詞混淆"
+   },
+   {
+    "text": "How much are this shorts?",
+    "misconception": "shorts 是複數的字，要用 these",
+    "trap": "單複數混淆"
+   },
+   {
+    "text": "How much is this shorts?",
+    "misconception": "shorts 是複數的字，不能配 is 和 this",
+    "trap": "兩處錯誤"
+   }
+  ],
+  "hints": [
+   "shorts 的結尾有 s，是複數的字。",
+   "複數的字，前面用 this 還是 these？",
+   "複數的字，be 動詞用 is 還是 are？兩個地方都要對。"
+  ],
+  "explanation": "正確概念：shorts 是複數的字，前面用 these，be 動詞用 are\n破誤：「How much is these shorts?」：these shorts 是複數，不能用 is；「How much are this shorts?」：shorts 是複數的字，要用 these；「How much is this shorts?」：shorts 是複數的字，不能配 is 和 this。\n回頭讀：Unit 3 Grammar Tips（課本 pp.56–57）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Grammar Tips（課本 pp.56–57）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L09-Q5",
+  "level": "L09",
+  "type": "文法：為什麼用 are",
+  "stem": "一件長褲的英文是 pants，為什麼要說「The pants are blue.」，不用 is？",
+  "attachment": null,
+  "answer": "長褲有兩隻褲管，英文把它當成複數",
+  "distractors": [
+   {
+    "text": "長褲比裙子長，英文把長的衣物當成複數",
+    "misconception": "用 is 還是 are，和衣物的長短沒有關係",
+    "trap": "文法規則混淆"
+   },
+   {
+    "text": "句子說的是顏色，說顏色的時候都要用 are",
+    "misconception": "說顏色也可以用 is，例如 The dress is blue.",
+    "trap": "文法規則混淆"
+   },
+   {
+    "text": "pants 的開頭是 p，開頭是 p 的字要用 are",
+    "misconception": "開頭是哪一個字母，和 is、are 沒有關係",
+    "trap": "文法規則混淆"
+   }
+  ],
+  "hints": [
+   "想想看 pants 和 shorts 長得有什麼一樣的地方？",
+   "裙子說 The skirt is ...，長褲為什麼不一樣？",
+   "數一數，一件長褲有幾個可以讓腳穿過去的地方。"
+  ],
+  "explanation": "正確概念：長褲、短褲都有兩隻褲管，英文當成複數，所以用 are 和 they\n破誤：「長褲比裙子長，英文把長的衣物當成複數」：用 is 還是 are，和衣物的長短沒有關係；「句子說的是顏色，說顏色的時候都要用 are」：說顏色也可以用 is，例如 The dress is blue.；「pants 的開頭是 p，開頭是 p 的字要用 are」：開頭是哪一個字母，和 is、are 沒有關係。\n回頭讀：Unit 3 Grammar Tips（課本 pp.56–57）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Grammar Tips（課本 pp.56–57）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L09-Q6",
+  "level": "L09",
+  "type": "聽力：聽問句選回答",
+  "stem": "請聽問句，選出最合適的回答。",
+  "attachment": {
+   "listen": "How much are the sneakers?",
+   "rate": 0.9
+  },
+  "answer": "They're eight hundred dollars.",
+  "distractors": [
+   {
+    "text": "It's eight hundred dollars.",
+    "misconception": "sneakers 是複數的字，不用 It",
+    "trap": "單複數混淆"
+   },
+   {
+    "text": "They're under the table in my room.",
+    "misconception": "這是在回答鞋子在哪裡",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "It's under the table in my room.",
+    "misconception": "開頭不對，也沒有說價錢",
+    "trap": "疑問詞混淆"
+   }
+  ],
+  "hints": [
+   "先聽 How 後面是哪一個字，是問什麼？",
+   "問的是價錢，要找有 dollars 的回答。",
+   "sneakers 是一雙鞋子，要用哪一個字開頭？"
+  ],
+  "explanation": "正確概念：How much are …? 問複數東西的價錢，回答 They're eight hundred dollars.\n破誤：「It's eight hundred dollars.」：sneakers 是複數的字，不用 It；「They're under the table in my room.」：這是在回答鞋子在哪裡；「It's under the table in my room.」：開頭不對，也沒有說價錢。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence（課本 pp.54–55）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L09-Q7",
+  "level": "L09",
+  "type": "句型：看價目表選句子",
+  "stem": "依上面的價目表，哪一句正確？",
+  "attachment": {
+   "t": [
+    [
+     "衣物",
+     "價錢"
+    ],
+    [
+     "T-shirt",
+     "250 元"
+    ],
+    [
+     "sweater",
+     "650 元"
+    ],
+    [
+     "shorts",
+     "380 元"
+    ],
+    [
+     "socks",
+     "60 元"
+    ]
+   ],
+   "cap": "小星服飾店"
+  },
+  "answer": "The shorts are three hundred and eighty dollars.",
+  "distractors": [
+   {
+    "text": "The sweater is two hundred and fifty dollars.",
+    "misconception": "250 元是 T-shirt 的價錢",
+    "trap": "表格讀錯"
+   },
+   {
+    "text": "The T-shirt is six hundred and fifty dollars.",
+    "misconception": "650 元是 sweater 的價錢",
+    "trap": "表格讀錯"
+   },
+   {
+    "text": "The socks are sixteen dollars.",
+    "misconception": "sixteen 是 16，60 是 sixty",
+    "trap": "數字混淆"
+   }
+  ],
+  "hints": [
+   "先看句子說的是哪一件衣物，找到那一列。",
+   "再把英文的價錢換成數字，和表格比一比。",
+   "小心 -teen 和 -ty 結尾的數字，不一樣大。"
+  ],
+  "explanation": "正確概念：shorts 那一列是 380 元，也就是 three hundred and eighty dollars\n破誤：「The sweater is two hundred and fifty dollars.」：250 元是 T-shirt 的價錢；「The T-shirt is six hundred and fifty dollars.」：650 元是 sweater 的價錢；「The socks are sixteen dollars.」：sixteen 是 16，60 是 sixty。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence（課本 pp.54–55）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L10-Q1",
+  "level": "L10",
+  "type": "聽力：聽音辨開頭",
+  "stem": "請聽英文，這個字的開頭是哪兩個字母？",
+  "attachment": {
+   "listen": "truck",
+   "rate": 0.8
+  },
+  "answer": "tr",
+  "distractors": [
+   {
+    "text": "dr",
+    "misconception": "dr 開頭時喉嚨會振動，像 drum",
+    "trap": "音近混淆"
+   },
+   {
+    "text": "gr",
+    "misconception": "gr 開頭是 g 的音，像 grass",
+    "trap": "音近混淆"
+   },
+   {
+    "text": "cr",
+    "misconception": "cr 開頭是 c 的音，像 crab",
+    "trap": "音近混淆"
+   }
+  ],
+  "hints": [
+   "四個選項的第二個字母都是 r，只要聽第一個音。",
+   "開頭的音是氣音，喉嚨不振動，舌尖在上排牙齒的後面。",
+   "這是一種載貨的車子，和 tree 的開頭一樣。"
+  ],
+  "explanation": "正確概念：念的是 truck（卡車），開頭是 tr，和 tree、train 一樣\n破誤：「dr」：dr 開頭時喉嚨會振動，像 drum；「gr」：gr 開頭是 g 的音，像 grass；「cr」：cr 開頭是 c 的音，像 crab。\n回頭讀：Unit 3 Phonics（課本 pp.60–61）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Phonics（課本 pp.60–61）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L10-Q2",
+  "level": "L10",
+  "type": "發音：找出開頭不同的字",
+  "stem": "下面四個字，哪一個字的開頭和其他三個不同？可以按喇叭聽每個字。",
+  "attachment": {
+   "speakOptions": true
+  },
+  "answer": "tree",
+  "distractors": [
+   {
+    "text": "draw",
+    "misconception": "draw 的開頭是 dr，和另外兩個字一樣",
+    "trap": "音近混淆"
+   },
+   {
+    "text": "drum",
+    "misconception": "drum 的開頭是 dr，和另外兩個字一樣",
+    "trap": "音近混淆"
+   },
+   {
+    "text": "dress",
+    "misconception": "dress 的開頭是 dr，和另外兩個字一樣",
+    "trap": "音近混淆"
+   }
+  ],
+  "hints": [
+   "每個字都聽一次，只注意開頭。",
+   "有三個字的開頭是 dr，喉嚨會振動。",
+   "開頭不同的那個字，第一個音是氣音。"
+  ],
+  "explanation": "正確概念：draw、drum、dress 的開頭都是 dr；tree 的開頭是 tr\n破誤：「draw」：draw 的開頭是 dr，和另外兩個字一樣；「drum」：drum 的開頭是 dr，和另外兩個字一樣；「dress」：dress 的開頭是 dr，和另外兩個字一樣。\n回頭讀：Unit 3 Phonics（課本 pp.60–61）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Phonics（課本 pp.60–61）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L10-Q3",
+  "level": "L10",
+  "type": "拼讀：填入開頭的字母",
+  "stem": "「____agonfly」是蜻蜓，它的開頭念起來和 draw 一樣。空格要填哪兩個字母？",
+  "attachment": null,
+  "answer": "dr",
+  "distractors": [
+   {
+    "text": "tr",
+    "misconception": "tr 是 truck 的開頭，第一個音是氣音",
+    "trap": "拼讀混淆"
+   },
+   {
+    "text": "br",
+    "misconception": "br 是 brown 的開頭，嘴唇要先閉起來",
+    "trap": "拼讀混淆"
+   },
+   {
+    "text": "gr",
+    "misconception": "gr 是 green 的開頭，聲音從喉嚨後面發出來",
+    "trap": "拼讀混淆"
+   }
+  ],
+  "hints": [
+   "先念 draw，聽聽看開頭的兩個音。",
+   "第一個音，舌尖在上排牙齒的後面，喉嚨會振動。",
+   "蜻蜓這個字的前面，和「龍」的英文一樣。"
+  ],
+  "explanation": "正確概念：dragonfly（蜻蜓）和 draw（畫圖）的開頭都是 dr\n破誤：「tr」：tr 是 truck 的開頭，第一個音是氣音；「br」：br 是 brown 的開頭，嘴唇要先閉起來；「gr」：gr 是 green 的開頭，聲音從喉嚨後面發出來。\n回頭讀：Unit 3 Phonics（課本 pp.60–61）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Phonics（課本 pp.60–61）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L10-Q4",
+  "level": "L10",
+  "type": "聽力：聽音選字",
+  "stem": "請聽英文，選出你聽到的字。",
+  "attachment": {
+   "listen": "drum",
+   "rate": 0.8
+  },
+  "answer": "drum",
+  "distractors": [
+   {
+    "text": "truck",
+    "misconception": "中間的母音一樣，開頭是 tr，結尾是 k 的音",
+    "trap": "音近字"
+   },
+   {
+    "text": "draw",
+    "misconception": "開頭一樣，後面的母音不一樣",
+    "trap": "音近字"
+   },
+   {
+    "text": "train",
+    "misconception": "開頭是 tr，中間的母音也不一樣",
+    "trap": "音近字"
+   }
+  ],
+  "hints": [
+   "先聽開頭，再聽中間的母音。",
+   "開頭和 dress 一樣，中間的母音和 bus 一樣。",
+   "結尾時嘴唇會閉起來。它是一種可以打的樂器。"
+  ],
+  "explanation": "正確概念：念的是 drum（鼓）：開頭是 dr，中間是短音 u，結尾是 m\n破誤：「truck」：中間的母音一樣，開頭是 tr，結尾是 k 的音；「draw」：開頭一樣，後面的母音不一樣；「train」：開頭是 tr，中間的母音也不一樣。\n回頭讀：Unit 3 Phonics（課本 pp.60–61）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Phonics（課本 pp.60–61）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L10-Q5",
+  "level": "L10",
+  "type": "閱讀：找出原因",
+  "stem": "依上面的短文，Sally 為什麼沒有買藍色的毛衣？",
+  "attachment": {
+   "passage": "Ren and Sally are at Star Shop. Ren's old sneakers are too small. The white sneakers are seven hundred and eighty dollars. They look good on him. Sally likes a blue sweater. It's six hundred dollars. But she has five sweaters at home. She doesn't need a new one. She buys socks."
+  },
+  "answer": "家裡已經有五件毛衣了",
+  "distractors": [
+   {
+    "text": "家裡已經有藍色的毛衣了",
+    "misconception": "短文說她有五件，沒有說是什麼顏色",
+    "trap": "文意推論過度"
+   },
+   {
+    "text": "毛衣太小了，她已經穿不下",
+    "misconception": "太小的是 Ren 的舊運動鞋",
+    "trap": "細節讀錯"
+   },
+   {
+    "text": "毛衣太貴了，錢不夠",
+    "misconception": "短文說了價錢，但沒有說她的錢不夠",
+    "trap": "文意推論過度"
+   }
+  ],
+  "hints": [
+   "先找到說 sweater 的那幾句。",
+   "But 的後面，常常會說出原因。",
+   "她家裡有幾件？她「需要」新的嗎？"
+  ],
+  "explanation": "正確概念：短文說 But she has five sweaters at home. She doesn't need a new one.，家裡已經有五件，不需要新的\n破誤：「家裡已經有藍色的毛衣了」：短文說她有五件，沒有說是什麼顏色；「毛衣太小了，她已經穿不下」：太小的是 Ren 的舊運動鞋；「毛衣太貴了，錢不夠」：短文說了價錢，但沒有說她的錢不夠。\n回頭讀：Unit 3 Reading（課本 pp.58–59）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Reading（課本 pp.58–59）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L10-Q6",
+  "level": "L10",
+  "type": "閱讀技巧：看懂疑問詞",
+  "stem": "讀完上面的短文，老師問了兩個問題：「How much are the sneakers?」和「What does Sally buy?」這兩題各在問什麼？",
+  "attachment": {
+   "passage": "Ren and Sally are at Star Shop. Ren's old sneakers are too small. The white sneakers are seven hundred and eighty dollars. They look good on him. Sally likes a blue sweater. It's six hundred dollars. But she has five sweaters at home. She doesn't need a new one. She buys socks."
+  },
+  "answer": "運動鞋的價錢／Sally 買的東西",
+  "distractors": [
+   {
+    "text": "運動鞋的數量／Sally 買的東西",
+    "misconception": "問數量要用 How many，不是 How much",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "運動鞋的價錢／Sally 去的商店",
+    "misconception": "問在哪裡要用 Where，不是 What",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "運動鞋的數量／Sally 去的商店",
+    "misconception": "兩個疑問詞的意思都看錯了",
+    "trap": "疑問詞混淆"
+   }
+  ],
+  "hints": [
+   "先看每一題最前面的疑問詞。",
+   "How much 的回答裡，會有 dollars。",
+   "What 問的是「什麼」，不是「哪裡」。"
+  ],
+  "explanation": "正確概念：How much 問價錢；What 問什麼東西，What does Sally buy? 是問 Sally 買什麼\n破誤：「運動鞋的數量／Sally 買的東西」：問數量要用 How many，不是 How much；「運動鞋的價錢／Sally 去的商店」：問在哪裡要用 Where，不是 What；「運動鞋的數量／Sally 去的商店」：兩個疑問詞的意思都看錯了。\n回頭讀：Reading Skills：Question Words（課本 pp.10–11）、Unit 3 Reading（課本 pp.58–59）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Reading Skills：Question Words（課本 pp.10–11）、Unit 3 Reading（課本 pp.58–59）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L10-Q7",
+  "level": "L10",
+  "type": "故事：最後買了什麼",
+  "stem": "這題問的是課本的故事。Amy 最後買了什麼，穿去參加 Uncle John 的婚禮？多少錢？",
+  "attachment": null,
+  "answer": "長褲，600 元",
+  "distractors": [
+   {
+    "text": "短褲，450 元",
+    "misconception": "媽媽說短褲不適合穿去婚禮",
+    "trap": "故事細節混淆"
+   },
+   {
+    "text": "洋裝，900 元",
+    "misconception": "Amy 說她不要裙子，也不要洋裝",
+    "trap": "故事細節混淆"
+   },
+   {
+    "text": "長褲，900 元",
+    "misconception": "衣物對了，900 元是黃色洋裝的價錢",
+    "trap": "故事細節混淆"
+   }
+  ],
+  "hints": [
+   "Amy 說她不要裙子和洋裝，短褲又不適合。",
+   "她說 I want to wear ... to the wedding.",
+   "最後問價錢時，回答是 They're six hundred dollars."
+  ],
+  "explanation": "正確概念：Amy 說 I want to wear pants to the wedding.，價錢是 They're six hundred dollars.\n破誤：「短褲，450 元」：媽媽說短褲不適合穿去婚禮；「洋裝，900 元」：Amy 說她不要裙子，也不要洋裝；「長褲，900 元」：衣物對了，900 元是黃色洋裝的價錢。\n回頭讀：Unit 3 Story（課本 pp.49–51）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Story（課本 pp.49–51）；聽力對話與閱讀短文為自行編寫"
+  }
+ }
+]

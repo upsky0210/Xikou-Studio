@@ -1,0 +1,282 @@
+[
+ {
+  "id": "L14-Q1",
+  "level": "L14",
+  "type": "字彙：看說明選衣物",
+  "stem": "它穿在腳上，外面還要再穿鞋子。左腳一隻，右腳一隻。這是什麼？",
+  "attachment": null,
+  "answer": "socks",
+  "distractors": [
+   {
+    "text": "sneakers",
+    "misconception": "sneakers 就是鞋子，穿在最外面",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "shorts",
+    "misconception": "shorts 是短褲，不是穿在腳掌上",
+    "trap": "音近字"
+   },
+   {
+    "text": "skirt",
+    "misconception": "skirt 是裙子，只有一件，不分左右",
+    "trap": "音近字"
+   }
+  ],
+  "hints": [
+   "它穿在鞋子的裡面還是外面？",
+   "一次要穿兩隻，所以字尾有 s。",
+   "這個字只有一個音節，中間的母音和 box 一樣。"
+  ],
+  "explanation": "正確概念：穿在鞋子裡面的是 socks（襪子）\n破誤：「sneakers」：sneakers 就是鞋子，穿在最外面；「shorts」：shorts 是短褲，不是穿在腳掌上；「skirt」：skirt 是裙子，只有一件，不分左右。\n回頭讀：Unit 3 Vocabulary（課本 pp.52–53）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Vocabulary（課本 pp.52–53）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q2",
+  "level": "L14",
+  "type": "字彙：看說明選東西",
+  "stem": "它戴在手腕上，看一眼就知道現在幾點幾分。這是什麼？",
+  "attachment": null,
+  "answer": "watch",
+  "distractors": [
+   {
+    "text": "glasses",
+    "misconception": "glasses 是眼鏡，戴在臉上",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "smartphone",
+    "misconception": "手機也能看時間，但不是戴在手腕上的",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "jacket",
+    "misconception": "jacket 是外套，穿在身上",
+    "trap": "字義混淆"
+   }
+  ],
+  "hints": [
+   "先看它戴在身體的哪裡。",
+   "這個字也有「看」的意思。",
+   "開頭和 water 一樣，只有一個音節。"
+  ],
+  "explanation": "正確概念：戴在手腕上看時間的是 watch（手錶）\n破誤：「glasses」：glasses 是眼鏡，戴在臉上；「smartphone」：手機也能看時間，但不是戴在手腕上的；「jacket」：jacket 是外套，穿在身上。\n回頭讀：Unit 4 Vocabulary（課本 pp.66–67）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 4 Vocabulary（課本 pp.66–67）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q3",
+  "level": "L14",
+  "type": "句型：Whose 和 How much",
+  "stem": "看回答，依序選出兩個空格的字：「A: ____ sweater is it? B: It's Ren's sweater. A: ____ is it? B: It's five hundred dollars.」",
+  "attachment": null,
+  "answer": "Whose／How much",
+  "distractors": [
+   {
+    "text": "Who／How much",
+    "misconception": "Who 是「誰」，後面不能直接接 sweater",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "Whose／How many",
+    "misconception": "How many 問數量，但回答說的是價錢",
+    "trap": "疑問詞混淆"
+   },
+   {
+    "text": "Who／How many",
+    "misconception": "兩個疑問詞都不對",
+    "trap": "疑問詞混淆"
+   }
+  ],
+  "hints": [
+   "第一個回答說的是「Ren 的」，要問「誰的」。",
+   "第二個回答有 dollars，是在說價錢。",
+   "「誰的」和「誰」的寫法不一樣，注意字尾。"
+  ],
+  "explanation": "正確概念：回答是 Ren's，用 Whose 問；回答是幾元，用 How much 問\n破誤：「Who／How much」：Who 是「誰」，後面不能直接接 sweater；「Whose／How many」：How many 問數量，但回答說的是價錢；「Who／How many」：兩個疑問詞都不對。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）、Unit 4 Sentence（課本 pp.68–69）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 3 Sentence（課本 pp.54–55）、Unit 4 Sentence（課本 pp.68–69）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q4",
+  "level": "L14",
+  "type": "閱讀技巧：看訂購單找細節",
+  "stem": "看上面的訂購單回答：「Whose shorts are blue? How much are they?」",
+  "attachment": {
+   "t": [
+    [
+     "誰買的",
+     "東西",
+     "價錢"
+    ],
+    [
+     "Wendy",
+     "blue shorts",
+     "180 元"
+    ],
+    [
+     "David",
+     "black shorts",
+     "210 元"
+    ],
+    [
+     "David",
+     "blue umbrella",
+     "90 元"
+    ],
+    [
+     "Jane",
+     "blue sweater",
+     "460 元"
+    ]
+   ],
+   "cap": "網路商店訂購單"
+  },
+  "answer": "Wendy 的，180 元",
+  "distractors": [
+   {
+    "text": "David 的，210 元",
+    "misconception": "David 的短褲是黑色的",
+    "trap": "細節讀錯"
+   },
+   {
+    "text": "Wendy 的，210 元",
+    "misconception": "人對了，210 元是 David 短褲的價錢",
+    "trap": "細節讀錯"
+   },
+   {
+    "text": "David 的，90 元",
+    "misconception": "這一列是藍色的雨傘，不是短褲",
+    "trap": "細節讀錯"
+   }
+  ],
+  "hints": [
+   "先看懂問題：問誰的什麼東西？什麼顏色？多少錢？",
+   "先找到 shorts，有兩列。",
+   "兩列 shorts 裡面，哪一列是 blue？"
+  ],
+  "explanation": "正確概念：blue shorts 只有第一列：Wendy 買的，180 元\n破誤：「David 的，210 元」：David 的短褲是黑色的；「Wendy 的，210 元」：人對了，210 元是 David 短褲的價錢；「David 的，90 元」：這一列是藍色的雨傘，不是短褲。\n回頭讀：Reading Skills：Find Details（課本 pp.10–11）、Review 2（課本 pp.78–79）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Reading Skills：Find Details（課本 pp.10–11）、Review 2（課本 pp.78–79）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q5",
+  "level": "L14",
+  "type": "發音：找出開頭相同的一組",
+  "stem": "哪一組的兩個字，開頭的兩個字母都相同？",
+  "attachment": null,
+  "answer": "spoon、spin",
+  "distractors": [
+   {
+    "text": "star、ski",
+    "misconception": "star 的開頭是 st，ski 的開頭是 sk",
+    "trap": "拼讀混淆"
+   },
+   {
+    "text": "train、drain",
+    "misconception": "train 的開頭是 tr，drain 的開頭是 dr",
+    "trap": "拼讀混淆"
+   },
+   {
+    "text": "storm、spy",
+    "misconception": "storm 的開頭是 st，spy 的開頭是 sp",
+    "trap": "拼讀混淆"
+   }
+  ],
+  "hints": [
+   "一組一組看，每個字只看前面兩個字母。",
+   "有的只差第一個字母，有的只差第二個字母。",
+   "小聲念念看，兩個字的前兩個音都要一樣。"
+  ],
+  "explanation": "正確概念：spoon 和 spin 的開頭都是 sp；其他三組的開頭都不一樣\n破誤：「star、ski」：star 的開頭是 st，ski 的開頭是 sk；「train、drain」：train 的開頭是 tr，drain 的開頭是 dr；「storm、spy」：storm 的開頭是 st，spy 的開頭是 sp。\n回頭讀：Review 2 Write, Read, and Play（課本 p.80）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Review 2 Write, Read, and Play（課本 p.80）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q6",
+  "level": "L14",
+  "type": "聽力：聽句子選意思",
+  "stem": "請聽英文，選出意思正確的中文。",
+  "attachment": {
+   "listen": "It's David's new watch. It's four hundred dollars.",
+   "rate": 0.85
+  },
+  "answer": "David 的新手錶是 400 元。",
+  "distractors": [
+   {
+    "text": "David 的新外套是 400 元。",
+    "misconception": "東西聽錯了，watch 是手錶",
+    "trap": "細節聽錯"
+   },
+   {
+    "text": "Eric 的新手錶是 500 元。",
+    "misconception": "名字和價錢都聽錯了",
+    "trap": "細節聽錯"
+   },
+   {
+    "text": "David 的新手錶是 500 元。",
+    "misconception": "把 four 聽成 five",
+    "trap": "數字混淆"
+   }
+  ],
+  "hints": [
+   "先聽是誰的東西，再聽是什麼東西。",
+   "這樣東西戴在手腕上。",
+   "最後聽 hundred 前面的數字，是 four 還是 five？"
+  ],
+  "explanation": "正確概念：David's new watch（David 的新手錶）、four hundred dollars（400 元）\n破誤：「David 的新外套是 400 元。」：東西聽錯了，watch 是手錶；「Eric 的新手錶是 500 元。」：名字和價錢都聽錯了；「David 的新手錶是 500 元。」：把 four 聽成 five。\n回頭讀：Review 2 Listen and Number（課本 p.77）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Review 2 Listen and Number（課本 p.77）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L14-Q7",
+  "level": "L14",
+  "type": "聽力：聽短對話",
+  "stem": "請聽對話。Wendy 自己的鑰匙在哪裡？",
+  "attachment": {
+   "listen": "Eric: Are they your keys, Wendy? Wendy: No, they aren't. My keys are in my jacket. Eric: Whose keys are they? Wendy: They're Judy's keys. This is her backpack. Let's put the keys in it.",
+   "rate": 0.9
+  },
+  "answer": "在 Wendy 的外套裡",
+  "distractors": [
+   {
+    "text": "在 Judy 的外套裡",
+    "misconception": "外套是對的，但是 Wendy 說的是 my jacket",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "在 Wendy 的背包裡",
+    "misconception": "背包是 Judy 的，不是 Wendy 的",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "在 Judy 的背包裡",
+    "misconception": "要放進背包的是 Judy 的鑰匙，不是 Wendy 的",
+    "trap": "對話資訊錯置"
+   }
+  ],
+  "hints": [
+   "對話裡有兩串鑰匙，先分清楚是誰的。",
+   "Wendy 說 My keys are in ...，後面是什麼？",
+   "那是天氣冷的時候會穿的東西。是誰的呢？"
+  ],
+  "explanation": "正確概念：Wendy 說 My keys are in my jacket.，她的鑰匙在自己的外套裡\n破誤：「在 Judy 的外套裡」：外套是對的，但是 Wendy 說的是 my jacket；「在 Wendy 的背包裡」：背包是 Judy 的，不是 Wendy 的；「在 Judy 的背包裡」：要放進背包的是 Judy 的鑰匙，不是 Wendy 的。\n回頭讀：Unit 4 Sentence（課本 pp.68–69）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Unit 4 Sentence（課本 pp.68–69）；聽力對話與閱讀短文為自行編寫"
+  }
+ }
+]

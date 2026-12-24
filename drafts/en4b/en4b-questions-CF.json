@@ -1,0 +1,255 @@
+[
+ {
+  "id": "L15-Q1",
+  "level": "L15",
+  "type": "聽力：聽句子選意思",
+  "stem": "請聽英文，選出意思正確的中文。",
+  "attachment": {
+   "listen": "I turn off the lights. I turn off the fans.",
+   "rate": 0.9
+  },
+  "answer": "我關掉電燈和電風扇。",
+  "distractors": [
+   {
+    "text": "我打開電燈和電風扇。",
+    "misconception": "turn on 才是打開，turn off 是關掉",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "我關掉電燈和電視。",
+    "misconception": "第二樣東西聽錯了，fans 是電風扇",
+    "trap": "細節聽錯"
+   },
+   {
+    "text": "我打開電燈和電視。",
+    "misconception": "動作和第二樣東西都聽錯了",
+    "trap": "細節聽錯"
+   }
+  ],
+  "hints": [
+   "有兩句話，動作是一樣的。",
+   "turn on 和 turn off 的意思相反，注意聽後面那個字。",
+   "第二樣東西在天氣熱的時候會吹出風來。"
+  ],
+  "explanation": "正確概念：turn off 是關掉，lights 是電燈，fans 是電風扇\n破誤：「我打開電燈和電風扇。」：turn on 才是打開，turn off 是關掉；「我關掉電燈和電視。」：第二樣東西聽錯了，fans 是電風扇；「我打開電燈和電視。」：動作和第二樣東西都聽錯了。\n回頭讀：Earth Day Reading（課本 pp.82–85）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Earth Day Reading（課本 pp.82–85）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L15-Q2",
+  "level": "L15",
+  "type": "字彙：認識 3R",
+  "stem": "把用過的紙和塑膠瓶收集起來，送到工廠做成新的東西。這是 3R 裡的哪一個？",
+  "attachment": null,
+  "answer": "recycle",
+  "distractors": [
+   {
+    "text": "reuse",
+    "misconception": "reuse 是把同一樣東西再拿來用一次，沒有送去工廠重做",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "reduce",
+    "misconception": "reduce 是減少，少用一點、少丟一點",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "promise",
+    "misconception": "promise 是承諾，不是 3R 裡的字",
+    "trap": "字義混淆"
+   }
+  ],
+  "hints": [
+   "三個 R 的字，開頭都是 re-。",
+   "「減少」、「再使用」、「回收」，這裡說的是哪一個？",
+   "東西送去工廠重做，像繞了一圈又回來。這個字裡面有 cycle（循環）。"
+  ],
+  "explanation": "正確概念：收集起來做成新的東西是 recycle（回收）\n破誤：「reuse」：reuse 是把同一樣東西再拿來用一次，沒有送去工廠重做；「reduce」：reduce 是減少，少用一點、少丟一點；「promise」：promise 是承諾，不是 3R 裡的字。\n回頭讀：Earth Day Vocabulary（課本 p.81）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Earth Day Vocabulary（課本 p.81）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L15-Q3",
+  "level": "L15",
+  "type": "字彙：分辨 3R 的做法",
+  "stem": "下面哪一個做法是 reuse（再使用）？",
+  "attachment": null,
+  "answer": "把空罐子洗乾淨，拿來當筆筒",
+  "distractors": [
+   {
+    "text": "把空罐子壓扁，交給回收車",
+    "misconception": "這是 recycle（回收），罐子會被做成新的東西",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "離開教室前，把電燈關掉",
+    "misconception": "這是 reduce（減少），少用一點電",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "洗手的時候，把水開小一點",
+    "misconception": "這是 reduce（減少），少用一點水",
+    "trap": "字義混淆"
+   }
+  ],
+  "hints": [
+   "re- 有「再一次」的意思，use 是「使用」。",
+   "找一找，哪一個做法是同一樣東西又拿來用？",
+   "東西沒有丟掉，也沒有送走，換了一種用法。"
+  ],
+  "explanation": "正確概念：空罐子沒有丟掉，換一種用法繼續用，是 reuse（再使用）\n破誤：「把空罐子壓扁，交給回收車」：這是 recycle（回收），罐子會被做成新的東西；「離開教室前，把電燈關掉」：這是 reduce（減少），少用一點電；「洗手的時候，把水開小一點」：這是 reduce（減少），少用一點水。\n回頭讀：Earth Day Vocabulary（課本 p.81）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Earth Day Vocabulary（課本 p.81）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L15-Q4",
+  "level": "L15",
+  "type": "課本短文：自己帶東西",
+  "stem": "這題問的是課本的短文 Caring for the Earth。為了照顧地球，短文裡的人出門時自己帶了哪兩樣東西？",
+  "attachment": null,
+  "answer": "a shopping bag and a water bottle",
+  "distractors": [
+   {
+    "text": "a shopping bag and a big umbrella",
+    "misconception": "購物袋對了，短文沒有說到雨傘",
+    "trap": "細節讀錯"
+   },
+   {
+    "text": "a big umbrella and a water bottle",
+    "misconception": "水壺對了，短文沒有說到雨傘",
+    "trap": "細節讀錯"
+   },
+   {
+    "text": "a big umbrella and an old jacket",
+    "misconception": "短文沒有說到雨傘；舊外套是送給別人的，不是帶出門用的",
+    "trap": "細節讀錯"
+   }
+  ],
+  "hints": [
+   "在課本短文裡找 I bring my ... 的句子，有兩句。",
+   "有一樣可以裝買來的東西，不用再拿塑膠袋。",
+   "另一樣可以裝水，不用再買瓶裝水。"
+  ],
+  "explanation": "正確概念：短文說 I bring my shopping bag. 和 I bring my water bottle.，可以少用塑膠袋和塑膠瓶\n破誤：「a shopping bag and a big umbrella」：購物袋對了，短文沒有說到雨傘；「a big umbrella and a water bottle」：水壺對了，短文沒有說到雨傘；「a big umbrella and an old jacket」：短文沒有說到雨傘；舊外套是送給別人的，不是帶出門用的。\n回頭讀：Earth Day Reading（課本 p.84）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Earth Day Reading（課本 p.84）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L15-Q5",
+  "level": "L15",
+  "type": "閱讀：找出事實",
+  "stem": "依上面的短文，他們在海邊做什麼？",
+  "attachment": {
+   "passage": "Today is Earth Day. My class is at the beach. Ren picks up plastic bottles. Judy picks up cans and paper. We can recycle them. We don't buy water. We bring our water bottles. The beach is clean now. We are tired, but we are happy!"
+  },
+  "answer": "撿垃圾，把可以回收的東西收起來",
+  "distractors": [
+   {
+    "text": "種樹，讓海邊有更多綠色的植物",
+    "misconception": "種樹是課本短文說的，上面這篇沒有",
+    "trap": "細節讀錯"
+   },
+   {
+    "text": "撿貝殼，帶回學校做成美勞作品",
+    "misconception": "他們撿的是瓶子、罐子和紙，不是貝殼",
+    "trap": "文意推論過度"
+   },
+   {
+    "text": "賣瓶裝水，把賺到的錢捐出去",
+    "misconception": "短文說 We don't buy water.，沒有賣水",
+    "trap": "細節讀錯"
+   }
+  ],
+  "hints": [
+   "找出 picks up（撿起來）這兩個字，出現了兩次。",
+   "Ren 和 Judy 撿起來的是什麼東西？",
+   "We can recycle them. 這一句說那些東西可以怎麼處理？"
+  ],
+  "explanation": "正確概念：Ren 撿塑膠瓶，Judy 撿罐子和紙，We can recycle them.（可以拿去回收）\n破誤：「種樹，讓海邊有更多綠色的植物」：種樹是課本短文說的，上面這篇沒有；「撿貝殼，帶回學校做成美勞作品」：他們撿的是瓶子、罐子和紙，不是貝殼；「賣瓶裝水，把賺到的錢捐出去」：短文說 We don't buy water.，沒有賣水。\n回頭讀：Earth Day Reading（課本 pp.82–85）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Earth Day Reading（課本 pp.82–85）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L15-Q6",
+  "level": "L15",
+  "type": "應用：寫一個承諾",
+  "stem": "David 的房間常常沒有人，電燈卻一直亮著。他想寫一個地球日的承諾，改掉這個習慣。哪一句最適合？",
+  "attachment": null,
+  "answer": "I promise I will turn off the lights.",
+  "distractors": [
+   {
+    "text": "I promise I will turn on the lights.",
+    "misconception": "turn on 是打開，這樣會更浪費電",
+    "trap": "字義混淆"
+   },
+   {
+    "text": "I promise I will recycle paper.",
+    "misconception": "回收紙也很好，但是改不掉忘記關燈的習慣",
+    "trap": "文意不符"
+   },
+   {
+    "text": "I promise I will bring my water bottle.",
+    "misconception": "帶水壺也很好，但是和電燈沒有關係",
+    "trap": "文意不符"
+   }
+  ],
+  "hints": [
+   "先想一想，David 的問題是什麼？",
+   "四句都有 I promise I will，要看後面的做法。",
+   "和電燈有關的有兩句，一句是打開，一句是關掉。"
+  ],
+  "explanation": "正確概念：他忘了關燈，承諾要寫 turn off the lights（關掉電燈）\n破誤：「I promise I will turn on the lights.」：turn on 是打開，這樣會更浪費電；「I promise I will recycle paper.」：回收紙也很好，但是改不掉忘記關燈的習慣；「I promise I will bring my water bottle.」：帶水壺也很好，但是和電燈沒有關係。\n回頭讀：Earth Day Promise（課本 pp.86–87）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Earth Day Promise（課本 pp.86–87）；聽力對話與閱讀短文為自行編寫"
+  }
+ },
+ {
+  "id": "L15-Q7",
+  "level": "L15",
+  "type": "聽力：聽短對話",
+  "stem": "請聽對話。Bob 在家裡做了什麼照顧地球的事？",
+  "attachment": {
+   "listen": "Sally: I go to school by bus. How about you, Bob? Bob: I walk to school, and I recycle paper at home. Sally: Good! I give away my old clothes. Bob: Great! Let's take good care of the Earth.",
+   "rate": 0.9
+  },
+  "answer": "回收紙",
+  "distractors": [
+   {
+    "text": "把舊衣服送給別人",
+    "misconception": "這是 Sally 做的事",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "走路上學",
+    "misconception": "這也是 Bob 做的，但不是在家裡做的事",
+    "trap": "對話資訊錯置"
+   },
+   {
+    "text": "搭公車上學",
+    "misconception": "這是 Sally 做的事，也不是在家裡",
+    "trap": "對話資訊錯置"
+   }
+  ],
+  "hints": [
+   "先分清楚哪一句是 Bob 說的。",
+   "Bob 說了兩件事，只有一件是 at home。",
+   "聽 at home 前面的那個動作，是 3R 裡的一個字。"
+  ],
+  "explanation": "正確概念：Bob 說 I recycle paper at home.，他在家裡回收紙\n破誤：「把舊衣服送給別人」：這是 Sally 做的事；「走路上學」：這也是 Bob 做的，但不是在家裡做的事；「搭公車上學」：這是 Sally 做的事，也不是在家裡。\n回頭讀：Earth Day Reading（課本 pp.82–85）。",
+  "verify": {
+   "kind": "judge",
+   "basis": "Earth Day Reading（課本 pp.82–85）；聽力對話與閱讀短文為自行編寫"
+  }
+ }
+]
