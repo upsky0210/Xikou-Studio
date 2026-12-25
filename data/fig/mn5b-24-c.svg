@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" font-family="PingFang TC, 'Microsoft JhengHei', 'Noto Sans TC', sans-serif" font-size="20" font-weight="700">
+<rect width="300" height="300" fill="#fff"/>
+<path d="M150,40 L59,235.67 A92,29.44 0 1 0 241,235.67 Z" fill="#d8ebfb" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M59,235.67 A92,29.44 0 0 1 241,235.67" fill="none" stroke="#5b6b7b" stroke-width="1.8" stroke-dasharray="7 5"/><line x1="150" y1="40" x2="193.19" y2="265.99" stroke="#d6452f" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 6"/><circle cx="150" cy="40" r="5" fill="#d6452f"/>
+</svg>

@@ -36,6 +36,7 @@ window.BOOKS = [
   { id: 'en5', shelf: '5a', title: '五上英語', pub: '康軒版', file: 'data/en5.js', global: 'EN5', color: '#6d28d9' },
   { id: 'ck5b', shelf: '5b', title: '五下國語', pub: '康軒版', file: 'data/ck5b.js', global: 'CK5B', color: '#be185d' },
   { id: 'en5b', shelf: '5b', title: '五下英語', pub: '康軒版', file: 'data/en5b.js', global: 'EN5B', color: '#6d28d9' },
+  { id: 'mn5b', shelf: '5b', title: '五下數學', pub: '南一版', file: 'data/mn5b.js', global: 'MN5B', color: '#0e7490' },
   { id: 'en4', shelf: '4a', title: '四上英語', pub: '康軒版', file: 'data/en4.js', global: 'EN4', color: '#4f46e5' },
   { id: 'mk4', shelf: '4a', title: '四上數學', pub: '康軒版', file: 'data/mk4.js', global: 'MK4', color: '#0369a1' },
   { id: 'ns4', shelf: '4a', title: '四上自然', pub: '南一版', file: 'data/ns4.js', global: 'NS4', color: '#65a30d' },
