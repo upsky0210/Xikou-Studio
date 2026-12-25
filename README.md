@@ -210,7 +210,8 @@ iPad 的描述檔（Web Clip）網址填 `https://upsky0210.github.io/Xikou-Stud
 改了畫面（`js/ui.js`、`css/`、`index.html`）或題庫，推上去以前跑一次自動試玩，最後印「自動試玩全部通過」才算好：
 
 ```bash
-node tools/smoke-test.mjs          # 約 1～2 分鐘
+node tools/smoke-test.mjs          # 約 3 分鐘
+node tools/smoke-test.mjs --only phone --part 1   # 只跑手機的上半（2 是下半，desktop 是電腦）；四份同時跑約 1 分鐘
 node tools/smoke-test.mjs --all    # 再把每一題在手機畫面答一遍，要跑很久（改了很多題目時）
 node tools/smoke-test.mjs --books en4,ns5   # 只答這幾本書的每一題，手機和電腦各一遍（可以分組同時跑，不要超過 6 組）
 ```

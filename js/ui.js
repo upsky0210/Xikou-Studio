@@ -51,6 +51,7 @@
     redo: svg('M12 3.2a8.8 8.8 0 1 1-8.5 11.1l3-.8A5.7 5.7 0 1 0 8 8.1l2.4 2.4H2.6V2.7l3.2 3.2A8.8 8.8 0 0 1 12 3.2z'),
     star: svg('M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2l-6.2 3.7 1.6-7L2 9.2l7.1-.6z'),
     flag: svg('M4.5 2h2.4v20H4.5zm3.6 1.2h12.4l-2.9 4.6 2.9 4.6H8.1z'),
+    bell: svg('M12 1.5c.9 0 1.6.7 1.6 1.6v.6a6.6 6.6 0 0 1 5 6.4v5.1l2 2.6v1.2H3.4v-1.2l2-2.6v-5.1a6.6 6.6 0 0 1 5-6.4v-.6c0-.9.7-1.6 1.6-1.6zM9.2 20.3h5.6a2.8 2.8 0 0 1-5.6 0z'),
   };
 
   /* ---------- 英語聽力：用瀏覽器內建的英語語音朗讀（不錄音、不上網） ----------
@@ -441,7 +442,8 @@
     // 一進站先選角色（共用的 iPad：每次打開網站，下一位同學都可以重選），選好了再問要不要登入
     let asked = false;
     try { asked = sessionStorage.getItem('xk-hero-asked') === '1'; sessionStorage.setItem('xk-hero-asked', '1'); } catch { asked = true; }
-    if (!asked) openHeroPick(true, () => { if (!Save.user) openLogin(true); });
+    if (!asked) openHeroPick(true, () => { if (Save.user) showNotice(); else openLogin(true); });
+    else showNotice();
     titleWorld((last ? shelfBooks(last.id)[0] : window.BOOKS[0]).id);
   }
 
@@ -1270,6 +1272,38 @@
     $('#crClose', modal).focus();
   }
 
+  /* ---------- 公告版（2026-12-25）：每次登入後跳出來，已經登入的人是打開網站時跳出來 ----------
+     內容寫在 js/notices.js。勾「看過了」，這個帳號在這台裝置就不再跳，等有新的公告再出現。
+     選單的「公告」隨時看得到，過期的也在裡面。 */
+  const NOTICE_KEY = 'xk-notice-';     // xk-notice-{uid} → 看過的公告 id
+  let noticeDue = false;               // 這次登入的公告還沒看：別的視窗開著，或畫面重畫把它關掉了，就等下次回首頁再出現
+  const notices = () => { const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10); return (window.NOTICES || []).filter((n) => n.date <= today).map((n) => ({ ...n, on: !n.until || n.until >= today })); };
+  const noticeSeen = () => { try { return JSON.parse(localStorage.getItem(NOTICE_KEY + Save.user.uid)) || []; } catch { return []; } };
+  function showNotice() {
+    if (!noticeDue || !Save.user || run || document.querySelector('.modal')) return;
+    const list = notices().filter((n) => n.on), seen = noticeSeen();
+    if (list.some((n) => !seen.includes(n.id))) openNotice(list, true);
+    else noticeDue = false;
+  }
+  function openNotice(list, auto) {
+    const modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.innerHTML = `<section class="win notice" role="dialog" aria-label="公告"><div class="ribbon gold">${ICON.bell} 公告</div>
+      ${list.map((n) => `<article><h3>${esc(n.title)}</h3><time datetime="${esc(n.date)}">${n.date.split('-').map(Number).slice(1).join(' 月 ')} 日</time>${n.text.map((t) => `<p>${esc(t)}</p>`).join('')}</article>`).join('') || '<p class="login-tip">現在沒有公告。</p>'}
+      ${auto ? '<label class="notice-seen"><input type="checkbox" id="ntSeen">看過了，有新的公告再出現</label>' : ''}
+      <button class="btn gold wide" type="button" id="ntClose" data-esc>${auto ? '知道了' : '關閉'}</button></section>`;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', (e) => {
+      if (e.target !== modal && !e.target.closest('#ntClose')) return;
+      if (auto) {
+        noticeDue = false;
+        if ($('#ntSeen', modal).checked) { try { localStorage.setItem(NOTICE_KEY + Save.user.uid, JSON.stringify(list.map((n) => n.id))); } catch { /* 私密模式：下次再跳一次 */ } }
+      }
+      modal.remove();
+    });
+    $('#ntClose', modal).focus();
+  }
+
   /* ---------- 路由 ---------- */
   async function route() {
     const seq = ++routeSeq;
@@ -1329,7 +1363,7 @@
       <p class="sum">${welcome ? '歡迎！先' : ''}選一位夥伴陪你闖關<small>選好的角色只記在這台裝置上</small></p>
       <div class="heroes">${HEROES.map((h) => `<button class="hcard${h.id === now ? ' on' : ''}" type="button" data-hero="${h.id}" aria-pressed="${h.id === now}">
         <img src="img/hero-${h.id}.webp" alt=""><b>${esc(h.name)}</b><small>${esc(h.desc)}</small>${h.id === now ? `<span class="now">${ICON.check} 目前</span>` : ''}</button>`).join('')}</div>
-      <button class="btn wide" type="button" id="hpClose">${welcome ? '先用' + esc(heroName()) : '關閉'}</button></section>`;
+      <button class="btn wide" type="button" id="hpClose" data-esc>${welcome ? '先用' + esc(heroName()) : '關閉'}</button></section>`;
     document.body.appendChild(modal);
     const close = () => { modal.remove(); if (after) after(); };
     modal.addEventListener('click', (e) => {
@@ -1361,6 +1395,9 @@
     const hp = $('#heroPickBtn');
     hp.innerHTML = `${ICON.hero} 換角色（貓劍士／兔探險家）`;
     hp.onclick = () => { open(false); openHeroPick(); };
+    const nb = $('#noticeBtn');
+    nb.innerHTML = `${ICON.bell} 公告`;
+    nb.onclick = () => { open(false); openNotice(notices()); };
     const cb = $('#creditsMenuBtn');
     cb.innerHTML = `${ICON.star} 製作資訊（CREDITS）`;
     cb.onclick = () => { open(false); openCredits(); };
@@ -1391,7 +1428,7 @@
   // 鍵盤：A～D 或 1～4 選答案、H 看提示、Enter 下一題、Esc 關面板
   function setupKeys() {
     document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'checkbox')) return;
       const k = e.key.toLowerCase();
       if (document.body.classList.contains('mode-play')) {
         const idx = 'abcd'.indexOf(k) >= 0 ? 'abcd'.indexOf(k) : '1234'.indexOf(k);
@@ -1400,7 +1437,7 @@
         else if (k === 'enter' && document.activeElement === document.body) { const b = $('#next'); if (b) b.click(); }
       } else if (k === 'escape') {
         const m = document.querySelector('body > .modal');
-        if (m) m.remove();
+        if (m) { const b = m.querySelector('[data-esc]'); if (b) b.click(); else m.remove(); }     // data-esc：關掉以後還有下一步的視窗，按 Esc 等於按那個按鈕
         else { const c = $('#zClose'); if (c) c.click(); }
       }
     });
@@ -1441,7 +1478,7 @@
       <button class="btn gold big wide" id="loginBtn" type="button" disabled>${G_ICON}<span>準備中…</span></button>
       <p class="login-tip">學生請用 <b>@st.skps.tp.edu.tw</b> 的帳號<br>換一台平板登入，進度也會跟著你</p>
       <p class="login-err" id="loginErr" hidden></p>
-      <button class="login-guest" id="guestBtn" type="button">先不登入（進度只存在這台裝置）</button></section>`;
+      <button class="login-guest" id="guestBtn" type="button" data-esc>先不登入（進度只存在這台裝置）</button></section>`;
     document.body.appendChild(modal);
     const close = () => { modal.remove(); loginOpen = false; document.removeEventListener('visibilitychange', back); removeEventListener('focus', back); };
     const btn = $('#loginBtn', modal), err = $('#loginErr', modal);
@@ -1493,7 +1530,9 @@
     toast(`${ICON.hero} 已登入：${esc(Save.user.name)}，進度會存到雲端`);
     await checkGuest();
     loadClasses();
-    route();
+    noticeDue = true;
+    await route();
+    showNotice();      // 不是在首頁登入的（例如「我們班」）也看得到
   }
 
   // 選單裡的「登入／登出」（登入之後要重設一次）
@@ -1592,7 +1631,9 @@
     }
     window.addEventListener('hashchange', route);
     loadClasses();
-    route();
+    noticeDue = !!Save.user;
+    await route();
+    showNotice();
   }
 
   window.UI = { start };

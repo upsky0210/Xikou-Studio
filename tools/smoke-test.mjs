@@ -3,6 +3,7 @@
 //       node tools/smoke-test.mjs --all        （再加：手機畫面把每一本書的每一題都答一遍，檢查題目、圖、三段提示、詳解排得下，要跑很久）
 //       node tools/smoke-test.mjs --books mn6,ck6 --only phone （只答這幾本書的每一題，不跑主流程；可以開 3～4 個視窗分組同時跑）
 //       node tools/smoke-test.mjs --only phone （只跑手機；desktop 只跑電腦）
+//       node tools/smoke-test.mjs --only phone --part 1 （只跑主流程的上半；2 是下半。手機、電腦各兩半，四個同時跑約 1 分鐘）
 //       node tools/smoke-test.mjs --selftest （故意在首頁塞進太寬的區塊、壞掉的圖、太小的按鈕，確認檢查抓得到）
 //       找不到 Edge 時用 --browser 指定瀏覽器路徑（Chrome 也可以）
 // 跑的流程：選角色 → 訪客 → 選寵物蛋 → 教材頁 → 進一本書 → 闖完一關（第 1 題故意答錯，蛋孵出來）→ 寵物小屋 → 隔天的錯題複習 → 每日修練場 → 我們班（示範）
@@ -22,10 +23,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ''; };
 const BOOKS = arg('--books').split(',').filter(Boolean);
-const SHOTS = path.join(ROOT, 'smoke-shots', ...(BOOKS.length ? ['books-' + BOOKS.join('-') + (arg('--only') ? '-' + arg('--only') : '')] : arg('--only') ? ['main-' + arg('--only')] : []));   // 分組同時跑時各放各的
+const SHOTS = path.join(ROOT, 'smoke-shots', ...(BOOKS.length ? ['books-' + BOOKS.join('-') + (arg('--only') ? '-' + arg('--only') : '')] : arg('--only') ? ['main-' + arg('--only') + arg('--part')] : []));   // 分組同時跑時各放各的
 const ALL = process.argv.includes('--all');
 const SELFTEST = process.argv.includes('--selftest');
 const ONLY = arg('--only');
+const PART = arg('--part');      // 1＝只跑上半、2＝只跑下半；沒寫就整個跑
 const BROWSER = arg('--browser') || [
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
@@ -235,6 +237,12 @@ async function tour() {
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: view.width, height: view.height, deviceScaleFactor: view.scale, mobile: view.mobile });
   // 假的時鐘：localStorage 的 xk-test-shift 毫秒，讓「隔天」的錯題複習可以馬上測
   await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { try { const shift = +localStorage.getItem('xk-test-shift') || 0; if (shift) { const real = Date.now.bind(Date); Date.now = () => real() + shift; } } catch {} })();` });
+  // 假的登入：有 localStorage 的 xk-test-login 才會動，不連 Firebase（測登入後的公告版）；沒登入時 u 是空的
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { try { if (!localStorage.getItem('xk-test-login')) return; let S;
+    Object.defineProperty(window, 'Save', { configurable: true, get: () => S, set: (v) => { S = v;
+      Object.defineProperty(v, 'user', { get: () => JSON.parse(localStorage.getItem('xk-test-login')).u });
+      v.init = async () => {}; v.prepare = async () => true;
+      v.signIn = async () => { localStorage.setItem('xk-test-login', JSON.stringify({ u: { uid: 'test', email: 'test@example.com', name: '測試同學' } })); return v.user; }; } }); } catch {} })();` });
   await cdp.send('Page.navigate', { url: SITE });
 
   step = '一開站：選角色';
@@ -264,6 +272,12 @@ async function tour() {
     return;
   }
 
+  if (PART !== '2') await tourPlay();
+  if (PART !== '1') await tourSite();
+}
+
+// 上半：選寵物、闖關、錯題複習、修練場、我們班
+async function tourPlay() {
   step = '選寵物蛋';
   await click('#rpgPet', '選一顆寵物蛋');
   if (await waitFor(has('.pet-egg'), '選蛋視窗')) {
@@ -383,6 +397,53 @@ async function tour() {
       await check(); await shot('我們班-結算');
     }
   }
+  await cdp.send('Page.navigate', { url: SITE });
+  await sleep(1000);
+
+}
+
+// 下半：公告版、每一本書的地圖和第 1 關說明、斷網
+async function tourSite() {
+  // 公告版：登入後跳出來；沒勾「看過了」下次還會跳，勾了就不跳；選單隨時看得到
+  step = '公告版：登入';
+  const NOTICE = has('.win.notice'), day = `(new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10))`;
+  const esc = async () => { for (const type of ['keyDown', 'keyUp']) await cdp.send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await sleep(200); };
+  // 放兩則測試用的公告：一則還在期限內、一則過期（真的公告會過期，不能拿來測）
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { if (!localStorage.getItem('xk-test-login')) return; const d = ${day}; let real;
+    Object.defineProperty(window, 'NOTICES', { configurable: true, get: () => [{ id: 't1', date: d, until: d, title: '測試公告：這是一個比較長的標題，看看會不會超出畫面', text: ['第一段文字。', '第二段文字比較長，用來看手機上換行以後的樣子好不好讀。'] }, { id: 't0', date: '2026-01-02', until: '2026-01-03', title: '過期的公告', text: ['過期了'] }], set: (v) => { real = v; } }); })();` });
+  await js(`localStorage.setItem('xk-test-login', '{"u":null}')`);
+  await cdp.send('Page.navigate', { url: SITE });
+  await sleep(1000);
+  if (await waitFor(has('#homeLogin'), '首頁的登入按鈕')) {
+    if (await js(NOTICE)) report('還沒登入就跳出公告');
+    await click('#homeLogin', '登入學校帳號');
+    await sleep(300); await esc();
+    if (await js(has('.win.login'))) report('登入視窗按 Esc 沒有關掉');
+    await click('#homeLogin', '登入學校帳號（Esc 關掉以後再按一次）');
+    if (await waitFor(has('#loginBtn:not(:disabled)'), '登入按鈕')) await click('#loginBtn', '用學校帳號登入');
+    if (await waitFor(NOTICE, '登入後的公告')) {
+      await sleep(300); await check(); await shot('公告版-登入後');
+      if (await js(`/過期的公告/.test(document.querySelector('.win.notice').innerText)`)) report('過期的公告還跳出來');
+      await go('#/s/6a'); await go('#/');
+      await waitFor(NOTICE, '還沒看完，回首頁再出現的公告');
+      await click('#ntClose', '知道了');
+      if (await js(NOTICE)) report('公告關不掉');
+    }
+    step = '公告版：再打開一次';
+    await cdp.send('Page.navigate', { url: SITE + '?again' });
+    await sleep(800);
+    if (await waitFor(NOTICE, '沒勾「看過了」，下次還要出現的公告')) { await click('.notice-seen', '看過了'); await esc(); if (await js(NOTICE)) report('公告按 Esc 沒有關掉'); }
+    step = '公告版：勾過「看過了」';
+    await cdp.send('Page.navigate', { url: SITE + '?seen' });
+    await waitFor(has('a.book.set'), '首頁'); await sleep(1200);
+    if (await js(NOTICE)) report('勾過「看過了」還跳出來');
+    await click('#menuBtn', '選單'); await shot('公告版-選單');
+    await click('#noticeBtn', '公告');
+    if (!(await js(`/測試公告[\\s\\S]*過期的公告/.test(document.querySelector('.win.notice')?.innerText || '')`))) report('選單的公告沒有列出全部');
+    await check(); await shot('公告版-從選單打開');
+    await click('#ntClose', '關閉');
+  }
+  await js(`localStorage.removeItem('xk-test-login'); localStorage.removeItem('xk-notice-test')`);
   await cdp.send('Page.navigate', { url: SITE });
   await sleep(1000);
 
