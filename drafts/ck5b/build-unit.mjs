@@ -2,6 +2,8 @@
 import { writeFileSync } from 'node:fs';
 export const P = 'passage';
 export const q = (type, stem, answer, wrong, hints, concept, basis, read, use) => ({ type, stem, answer, wrong, hints, concept, basis, read, use });
+// 詳解的「破誤」會再包一層「」，選項裡原本的「」要換成『』
+const inner = (t) => t.replace(/。$/, '').replace(/「/g, '『').replace(/」/g, '』');
 export function writeUnit(unit, lessons) {
   const out = [];
   for (const { level, passage, items } of lessons) {
@@ -11,7 +13,7 @@ export function writeUnit(unit, lessons) {
     items.forEach((x, i) => out.push({
       id: `${id}-Q${i + 1}`, level, type: x.type, stem: x.stem, attachment: x.use ? { passage } : null,
       answer: x.answer, distractors: x.wrong.map(([text, misconception]) => ({ text, misconception })), hints: x.hints,
-      explanation: `正確概念：${x.concept}\n破誤：${x.wrong.map(([t, m]) => `「${t.replace(/。$/, '')}」：${m}`).join('；')}。\n回頭讀：${x.read}。`,
+      explanation: `正確概念：${x.concept}\n破誤：${x.wrong.map(([t, m]) => `「${inner(t)}」：${m}`).join('；')}。\n回頭讀：${x.read}。`,
       verify: { kind: 'judge', basis: x.basis },
     }));
   }

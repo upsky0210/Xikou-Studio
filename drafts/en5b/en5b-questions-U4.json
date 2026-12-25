@@ -535,35 +535,35 @@
   "id": "L13-Q1",
   "level": "L13",
   "type": "聽力：聽音辨字母念法",
-  "stem": "請聽英文。這個字的開頭是字母 g，在這裡念哪一個音？",
+  "stem": "請聽英文。這個字是字母 g 開頭，念起來和哪一個字的開頭一樣？",
   "attachment": {
    "listen": "giant",
    "rate": 0.8
   },
-  "answer": "j 的音",
+  "answer": "juice",
   "distractors": [
    {
-    "text": "g 的音",
-    "misconception": "g 在 goat、gum 裡才念 g 的音",
+    "text": "goat",
+    "misconception": "goat 的 g 後面接 o，念法和 giant 的 g 不同",
     "trap": "軟硬音混淆"
    },
    {
-    "text": "k 的音",
-    "misconception": "k 的音像 cat 的開頭",
+    "text": "kite",
+    "misconception": "kite 的開頭是 k，念法和 giant 不同",
     "trap": "音近混淆"
    },
    {
-    "text": "z 的音",
-    "misconception": "z 的音像 zoo 的開頭",
+    "text": "zoo",
+    "misconception": "zoo 的開頭是 z，念法和 giant 不同",
     "trap": "音近混淆"
    }
   ],
   "hints": [
    "跟著念一次，注意開頭的音。",
    "這個字是「巨人」，g 後面接的是 i。",
-   "開頭的音和 jump 一樣。"
+   "把四個字都念一次，再和 giant 比一比開頭。"
   ],
-  "explanation": "正確概念：念的是 giant（巨人）。這一課的例字裡，g 後面接 e、i、y 時，念 j 的音\n破誤：「g 的音」：g 在 goat、gum 裡才念 g 的音；「k 的音」：k 的音像 cat 的開頭；「z 的音」：z 的音像 zoo 的開頭。\n回頭讀：Unit 4 Phonics（課本 pp.72–73）。",
+  "explanation": "正確概念：念的是 giant（巨人）。這一課的例字裡，g 後面接 e、i、y 時，念起來和 juice 的開頭一樣\n破誤：「goat」：goat 的 g 後面接 o，念法和 giant 的 g 不同；「kite」：kite 的開頭是 k，念法和 giant 不同；「zoo」：zoo 的開頭是 z，念法和 giant 不同。\n回頭讀：Unit 4 Phonics（課本 pp.72–73）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 4 Phonics（課本 pp.72–73）；聽力對話與閱讀短文為自行編寫"

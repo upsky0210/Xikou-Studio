@@ -950,12 +950,12 @@ const EN5B = {
      ],
      [
       "短文沒有照時間寫，先把每個地方的時間圈出來。",
-      "從早上開始排：早上、下午兩點、晚上七點。",
-      "Before the night market 是說「去夜市以前」，要放在夜市前面。"
+      "從 in the morning 開始，再往下找比較晚的時間。",
+      "two in the afternoon 和 six in the evening，哪一個比較早？"
      ],
-     "正確概念：早上在 sports center，下午兩點在 library，去夜市以前在 restaurant，晚上七點在 night market\n破誤：「夜市→運動中心→餐廳→圖書館」：這是短文寫出來的順序，不是真正發生的先後；「運動中心→餐廳→圖書館→夜市」：去餐廳是在夜市之前，圖書館是下午兩點，比餐廳更早；「圖書館→運動中心→餐廳→夜市」：運動中心是早上，圖書館是下午兩點。\n回頭讀：Reading Skills：Sequence（課本 p.10）、Review 1 Reading（課本 pp.43–46）。",
+     "正確概念：早上在 sports center，下午兩點在 library，傍晚六點在 restaurant，晚上七點在 night market\n破誤：「夜市→運動中心→餐廳→圖書館」：這是短文寫出來的順序，不是真正發生的先後；「運動中心→餐廳→圖書館→夜市」：圖書館是下午兩點，餐廳是傍晚六點，先去的是圖書館；「圖書館→運動中心→餐廳→夜市」：運動中心是早上，圖書館是下午兩點。\n回頭讀：Reading Skills：Sequence（課本 p.10）、Review 1 Reading（課本 pp.43–46）。",
      {
-      "passage": "Raj's Busy Saturday\nIt was a busy day! At seven at night, I was at the night market with Dev. In the morning, I was at the sports center. My team was great! Before the night market, I was at the restaurant with my family. Oh, and at two in the afternoon, I was at the library.\n（before 在……之前）"
+      "passage": "Raj's Busy Saturday\nIt was a busy day! At seven at night, I was at the night market with Dev. In the morning, I was at the sports center. My team was great! At six in the evening, I was at the restaurant with my family. Oh, and at two in the afternoon, I was at the library.\n（evening 傍晚、晚上）"
      }
     ],
     [
@@ -1718,19 +1718,19 @@ const EN5B = {
    "intro": "g 的兩種念法；讀短文，找出細節（Find Details）。",
    "q": [
     [
-     "請聽英文。這個字的開頭是字母 g，在這裡念哪一個音？",
-     "j 的音",
+     "請聽英文。這個字是字母 g 開頭，念起來和哪一個字的開頭一樣？",
+     "juice",
      [
-      "g 的音",
-      "k 的音",
-      "z 的音"
+      "goat",
+      "kite",
+      "zoo"
      ],
      [
       "跟著念一次，注意開頭的音。",
       "這個字是「巨人」，g 後面接的是 i。",
-      "開頭的音和 jump 一樣。"
+      "把四個字都念一次，再和 giant 比一比開頭。"
      ],
-     "正確概念：念的是 giant（巨人）。這一課的例字裡，g 後面接 e、i、y 時，念 j 的音\n破誤：「g 的音」：g 在 goat、gum 裡才念 g 的音；「k 的音」：k 的音像 cat 的開頭；「z 的音」：z 的音像 zoo 的開頭。\n回頭讀：Unit 4 Phonics（課本 pp.72–73）。",
+     "正確概念：念的是 giant（巨人）。這一課的例字裡，g 後面接 e、i、y 時，念起來和 juice 的開頭一樣\n破誤：「goat」：goat 的 g 後面接 o，念法和 giant 的 g 不同；「kite」：kite 的開頭是 k，念法和 giant 不同；「zoo」：zoo 的開頭是 z，念法和 giant 不同。\n回頭讀：Unit 4 Phonics（課本 pp.72–73）。",
      {
       "listen": "giant",
       "rate": 0.8
