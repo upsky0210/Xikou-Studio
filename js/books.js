@@ -51,5 +51,6 @@ window.BOOKS = [
   { id: 'en4b', shelf: '4b', title: '四下英語', pub: '康軒版', file: 'data/en4b.js', global: 'EN4B', color: '#4f46e5' },
   { id: 'ss4b', shelf: '4b', title: '四下社會', pub: '翰林版', file: 'data/ss4b.js', global: 'SS4B', color: '#c2410c' },
   { id: 'cn4b', shelf: '4b', title: '四下國語', pub: '南一版', file: 'data/cn4b.js', global: 'CN4B', color: '#e11d48' },
+  { id: 'ns4b', shelf: '4b', title: '四下自然', pub: '南一版', file: 'data/ns4b.js', global: 'NS4B', color: '#15803d' },
   { id: 'ns4', shelf: '4x', title: '四上自然（舊版）', pub: '康軒版', file: 'data/ns4.js', global: 'NS4', color: '#4d7c0f' },   // 2026-12-25 換成 ns4a；學生以前的紀錄還在，不要刪
 ];
