@@ -27,6 +27,7 @@ window.BOOKS = [
   { id: 'ck6b', shelf: '6b', title: '六下國語', pub: '康軒版', file: 'data/ck6b.js', global: 'CK6B', color: '#dc2626' },
   { id: 'en6b', shelf: '6b', title: '六下英語', pub: '康軒版', file: 'data/en6b.js', global: 'EN6B', color: '#6d28d9' },
   { id: 'sk6b', shelf: '6b', title: '六下社會', pub: '康軒版', file: 'data/sk6b.js', global: 'SK6B', color: '#b45309' },
+  { id: 'mn6b', shelf: '6b', title: '六下數學', pub: '南一版', file: 'data/mn6b.js', global: 'MN6B', color: '#1d4ed8' },
   { id: 'mn5', shelf: '5a', title: '五上數學', pub: '南一版', file: 'data/mn5.js', global: 'MN5', color: '#0e7490' },
   { id: 'ck5', shelf: '5a', title: '五上國語', pub: '康軒版', file: 'data/ck5.js', global: 'CK5', color: '#be185d' },
   { id: 'ns5', shelf: '5a', title: '五上自然', pub: '南一版', file: 'data/ns5.js', global: 'NS5', color: '#15803d' },
