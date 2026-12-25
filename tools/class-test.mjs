@@ -97,4 +97,11 @@ assert.deepEqual(plain(C.board(m, [doc('甲', { [C.dayOf(n2) - 3]: { d: 0, b: { 
 assert.deepEqual([none.wall, none.flags], [[], 0]);
 // 自己整理的好消息，過兩週以後放上看板，點數接得起來
 assert.equal(plain(C.board(m, [{ email: '甲', json: JSON.stringify({ ...C.pack(state, NOW), w: { ...C.pack(state, NOW).w, [MON]: 5 } }) }], '甲', B, NOW + 14 * 86400000)).wall[0].mon, MON);
+// 7. 換掉的舊書（books.js 的 retired）：以前過的關照算；還沒開放的書不算
+const bctx = { window: {} }; vm.createContext(bctx);
+vm.runInContext(fs.readFileSync(new URL('../js/books.js', import.meta.url), 'utf8'), bctx);
+const W = bctx.window, ids = (list) => { const on = list.map((s) => s.id); return W.BOOKS.filter((b) => on.includes(b.shelf)).map((b) => b.id); };
+const rec = [...ids(W.recordShelves())], pub = [...ids(W.openShelves())];
+assert.ok(rec.includes('ns4') && !pub.includes('ns4') && pub.includes('ns4a') && !rec.includes('mk4b'));
+assert.equal(plain(C.board(m, [doc('甲', { [DAY]: { d: 0, b: { ns4: [3, 1, 0], ns4a: [1, 0, 0], mk4b: [9, 0, 0] } } })], '甲', rec, NOW)).week, 5);
 console.log('我們班測試全部通過');

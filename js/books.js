@@ -16,8 +16,11 @@ window.SHELVES = [
   { id: '5b', title: '五下教材', color: '#be185d', art: 'isle', hidden: true },   // 2026-12-24 老師：先藏著，哪一天開放再問
   { id: '4a', title: '四上教材', color: '#c2410c', art: 'clocktower' },
   { id: '4b', title: '四下教材', color: '#0d9488', art: 'mountain', hidden: true },   // 2026-12-24 老師：先藏著，哪一天開放再問
+  { id: '4x', title: '收起來的舊書', color: '#64748b', art: 'volcano', hidden: true, retired: true },   // 2026-12-25 舊的四上自然（照康軒課本出的）換成南一版以後放這裡；學生以前拿到的 EXP、星光、徽章還會算
 ];
 window.openShelves = () => window.SHELVES.filter((s) => !s.hidden);
+/* retired: true ＝換掉的舊書：學生不會再看到，但以前過的關還要算（我們班的能量、老師頁查以前的進度）。還沒開放的書不算在裡面。 */
+window.recordShelves = () => window.SHELVES.filter((s) => !s.hidden || s.retired);
 window.BOOKS = [
   { id: 'mn6', shelf: '6a', title: '六上數學', pub: '南一版', file: 'data/mn6.js', global: 'MN6', color: '#1d4ed8' },
   { id: 'ns6', shelf: '6a', title: '六上自然', pub: '南一版', file: 'data/ns6.js', global: 'NS6', color: '#16a34a' },
@@ -41,11 +44,12 @@ window.BOOKS = [
   { id: 'ss5b', shelf: '5b', title: '五下社會', pub: '南一版', file: 'data/ss5b.js', global: 'SS5B', color: '#b45309' },
   { id: 'en4', shelf: '4a', title: '四上英語', pub: '康軒版', file: 'data/en4.js', global: 'EN4', color: '#4f46e5' },
   { id: 'mk4', shelf: '4a', title: '四上數學', pub: '康軒版', file: 'data/mk4.js', global: 'MK4', color: '#0369a1' },
-  { id: 'ns4', shelf: '4a', title: '四上自然', pub: '南一版', file: 'data/ns4.js', global: 'NS4', color: '#65a30d' },
+  { id: 'ns4a', shelf: '4a', title: '四上自然', pub: '南一版', file: 'data/ns4a.js', global: 'NS4A', color: '#65a30d' },
   { id: 'cn4', shelf: '4a', title: '四上國語', pub: '南一版', file: 'data/cn4.js', global: 'CN4', color: '#e11d48' },
   { id: 'ss4', shelf: '4a', title: '四上社會', pub: '翰林版', file: 'data/ss4.js', global: 'SS4', color: '#c2410c' },
   { id: 'mk4b', shelf: '4b', title: '四下數學', pub: '康軒版', file: 'data/mk4b.js', global: 'MK4B', color: '#0369a1' },
   { id: 'en4b', shelf: '4b', title: '四下英語', pub: '康軒版', file: 'data/en4b.js', global: 'EN4B', color: '#4f46e5' },
   { id: 'ss4b', shelf: '4b', title: '四下社會', pub: '翰林版', file: 'data/ss4b.js', global: 'SS4B', color: '#c2410c' },
   { id: 'cn4b', shelf: '4b', title: '四下國語', pub: '南一版', file: 'data/cn4b.js', global: 'CN4B', color: '#e11d48' },
+  { id: 'ns4', shelf: '4x', title: '四上自然（舊版）', pub: '康軒版', file: 'data/ns4.js', global: 'NS4', color: '#4d7c0f' },   // 2026-12-25 換成 ns4a；學生以前的紀錄還在，不要刪
 ];

@@ -1192,7 +1192,7 @@
     }
     if (seq !== routeSeq) return;
     const me = CLASS_DEMO ? window.ClassDemo.me : Save.user.email;
-    const shown = window.openShelves().map((s) => s.id);     // 還藏著的教材不出現在好消息裡
+    const shown = window.recordShelves().map((s) => s.id);     // 還沒開放的教材不出現在好消息裡；換掉的舊書照算，旗子才不會掉下來
     const v = OurClass.board(c.members, docs, me, window.BOOKS.filter((b) => shown.includes(b.shelf)).map((b) => b.id));
     const top = v.goals[2], pct = (n) => Math.min(100, (n / top) * 100);
     const name = (x) => (x.me ? `<b class="me">${esc(x.name)}（你）</b>` : `<b>${esc(x.name)}</b>`);
