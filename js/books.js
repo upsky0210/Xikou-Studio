@@ -45,4 +45,5 @@ window.BOOKS = [
   { id: 'mk4b', shelf: '4b', title: '四下數學', pub: '康軒版', file: 'data/mk4b.js', global: 'MK4B', color: '#0369a1' },
   { id: 'en4b', shelf: '4b', title: '四下英語', pub: '康軒版', file: 'data/en4b.js', global: 'EN4B', color: '#4f46e5' },
   { id: 'ss4b', shelf: '4b', title: '四下社會', pub: '翰林版', file: 'data/ss4b.js', global: 'SS4B', color: '#c2410c' },
+  { id: 'cn4b', shelf: '4b', title: '四下國語', pub: '南一版', file: 'data/cn4b.js', global: 'CN4B', color: '#e11d48' },
 ];
