@@ -47,7 +47,7 @@ window.BOOKS = [
   { id: 'ss5b', shelf: '5b', title: '五下社會', pub: '南一版', file: 'data/ss5b.js', global: 'SS5B', color: '#b45309', n: 18, draft: true },
   { id: 'en4', shelf: '4a', title: '四上英語', pub: '康軒版', file: 'data/en4.js', global: 'EN4', color: '#4f46e5', n: 14 },
   { id: 'mk4', shelf: '4a', title: '四上數學', pub: '康軒版', file: 'data/mk4.js', global: 'MK4', color: '#0369a1', n: 23 },
-  { id: 'ns4a', shelf: '4a', title: '四上自然', pub: '南一版', file: 'data/ns4a.js', global: 'NS4A', color: '#65a30d', n: 20, draft: true },
+  { id: 'ns4a', shelf: '4a', title: '四上自然', pub: '南一版', file: 'data/ns4a.js', global: 'NS4A', color: '#65a30d', n: 20 },
   { id: 'cn4', shelf: '4a', title: '四上國語', pub: '南一版', file: 'data/cn4.js', global: 'CN4', color: '#e11d48', n: 12 },
   { id: 'ss4', shelf: '4a', title: '四上社會', pub: '翰林版', file: 'data/ss4.js', global: 'SS4', color: '#c2410c', n: 13 },
   { id: 'mk4b', shelf: '4b', title: '四下數學', pub: '康軒版', file: 'data/mk4b.js', global: 'MK4B', color: '#0369a1', n: 25, draft: true },
