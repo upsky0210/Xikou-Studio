@@ -91,5 +91,74 @@
     return { add: now.filter((m) => !a.has(m.email)), gone: old.filter((m) => !b.has(m.email)) };
   }
 
-  window.ClassStats = { levelsOf, cell, bookSum, homework, missed, mainShelf, cleanName, maskName, diff };
+  /* ---------- 全校總覽（admin.html，2026-12-26） ---------- */
+  const isStudent = (email) => /@st\.skps\.tp\.edu\.tw$/.test(email);
+  // 那一刻在哪一週：台灣時間那一週星期一是第幾天（和 js/our-class.js 一樣）
+  const weekOf = (ms) => { const d = Math.floor((ms + 8 * 3600000) / 86400000); return d - ((d + 3) % 7); };
+
+  /* docs＝全部的進度 [{ email, name, s, at }]、classes＝老師們建立的班級、books＝載入好的課本。
+     - 進度跟著學生帳號，一人一份：同一班被好幾位老師各建一次，學生也只算一次。
+     - 同名的班級併成一班（courses＝併了哪幾門課）；一位學生可以在好幾個不同名的班。
+     - 教師網域的帳號、me（正在看的管理員）不算學生。
+     回傳 { people, classes, weeks, books, others 幾個不是學生的帳號 }
+       people：[{ email, name, s, at, classes: [班名], played, done, star, week 這週過幾關, books: { 書: { done, star, week, wrong } } }] */
+  function school(docs, classes, books, { now = Date.now(), me = '', weeks = 8 } = {}) {
+    const ppl = new Map(), rooms = new Map(), thisWeek = weekOf(now);
+    const add = (email, name) => { let p = ppl.get(email); if (!p) ppl.set(email, p = { email, name, s: null, at: 0, classes: [] }); return p; };
+    for (const c of classes) {
+      const name = String(c.name || '').trim();
+      if (!rooms.has(name)) rooms.set(name, { name, courses: [], emails: new Set() });
+      const r = rooms.get(name);
+      r.courses.push({ section: c.section || '', by: c.by || '', open: !!c.open });
+      for (const m of c.members) {
+        if (!isStudent(m.email) || m.email === me) continue;
+        r.emails.add(m.email);
+        const p = add(m.email, m.name);
+        if (!p.classes.includes(name)) p.classes.push(name);
+      }
+    }
+    let others = 0;
+    for (const d of docs) {
+      if (!isStudent(d.email) || d.email === me) { others++; continue; }
+      const p = add(d.email, cleanName({ fullName: d.name }) || d.email.split('@')[0]);
+      p.s = d.s; p.at = d.at;
+    }
+    const wk = Array.from({ length: weeks }, (_, i) => ({ mon: thisWeek - 7 * i, who: 0, levels: 0 }));
+    const sums = new Map(books.map((b) => [b.id, { id: b.id, who: 0, done: 0, star: 0, week: 0 }]));
+    for (const p of ppl.values()) {
+      Object.assign(p, { played: false, done: 0, star: 0, week: 0, books: {} });
+      if (!p.s) continue;
+      const per = new Map();       // 哪一週過了幾關
+      for (const b of books) {
+        const x = { done: 0, star: 0, week: 0 };
+        let tried = false;
+        for (const l of levelsOf(b)) {
+          const kept = saved(p.s, b.id, l.id);
+          if (!kept) continue;
+          const c = cell(p.s, b.id, l);
+          if (c.done || (kept.q || []).some((q) => q.ok || q.first === true || q.first === false)) tried = true;
+          if (c.star) x.star++;
+          if (!c.done) continue;
+          x.done++;
+          if (!c.doneAt) continue;
+          const w = weekOf(c.doneAt);
+          per.set(w, (per.get(w) || 0) + 1);
+          if (w === thisWeek) x.week++;
+        }
+        if (!tried) continue;
+        const t = sums.get(b.id);
+        p.books[b.id] = x; p.played = true; t.who++;
+        for (const k of ['done', 'star', 'week']) { p[k] += x[k]; t[k] += x[k]; }
+      }
+      for (const w of wk) if (per.has(w.mon)) { w.who++; w.levels += per.get(w.mon); }
+    }
+    const people = [...ppl.values()], tally = (name, list, courses) => ({ name, courses, total: list.length, played: list.filter((p) => p.played).length,
+      active: list.filter((p) => p.week).length, week: list.reduce((a, p) => a + p.week, 0), done: list.reduce((a, p) => a + p.done, 0), star: list.reduce((a, p) => a + p.star, 0) });
+    const byName = (a, b) => a.name.localeCompare(b.name, 'zh-Hant', { numeric: true });
+    return { people, others, weeks: wk, books: [...sums.values()],
+      classes: [...rooms.values()].map((r) => tally(r.name, [...r.emails].map((e) => ppl.get(e)), r.courses)).sort(byName),
+      loose: tally('', people.filter((p) => !p.classes.length), []), all: tally('', people, []) };
+  }
+
+  window.ClassStats = { school, weekOf, isStudent, levelsOf, cell, bookSum, homework, missed, mainShelf, cleanName, maskName, diff };
 })();

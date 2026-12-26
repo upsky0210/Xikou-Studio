@@ -450,17 +450,17 @@
     /* ---------- 老師頁（teacher.html，2026-12-19） ----------
        只有老師帳號（skps.tp.edu.tw，加上 staff 名單裡的管理員）讀得到，規則見 firestore.rules 的 classes 和 progress。
        班級＝Classroom 的一門課：{ id, name, section, by 誰建立的, members: [{ email, name }], open 「我們班」有沒有打開給學生看, at 更新時間 } */
-    /* 這個帳號的身分：{ teacher 能不能看老師頁, all 能不能列出整個網域的課程 }。
+    /* 這個帳號的身分：{ teacher 能不能看老師頁, all 能不能列出整個網域的課程, staff 在不在管理員名單（全校總覽 admin.html 用） }。
        教師網域的帳號都是老師；另外看資料庫的 staff 名單（學校管理員，只能在 Firebase 控制台加，見 firestore.rules）。 */
     async role() {
-      if (!user) return { teacher: false, all: false };
+      if (!user) return { teacher: false, all: false, staff: false };
       const teacher = TEACHER.test(user.email);
       try {
         await boot();
         const snap = await timeout(fb.F.getDoc(fb.F.doc(fb.db, 'staff', user.email)), 10000);
-        return snap.exists() ? { teacher: true, all: snap.data().all === true } : { teacher, all: false };
+        return snap.exists() ? { teacher: true, all: snap.data().all === true, staff: true } : { teacher, all: false, staff: false };
       } catch (e) {
-        if (teacher || e.code === 'permission-denied') return { teacher, all: false };
+        if (teacher || e.code === 'permission-denied') return { teacher, all: false, staff: e.code === 'permission-denied' ? false : null };   // null＝沒連上，不知道在不在名單
         throw e;                                       // 連不上網路，不能說人家不是老師
       }
     },
@@ -522,6 +522,17 @@
         }
       }
       return out;
+    },
+    // 全校的進度（admin.html）：[{ email, name, s, at }]，同一個帳號有兩份時用比較新的。一次讀全部，一位學生算一次讀取
+    async progressAll() {
+      await boot();
+      const snap = await timeout(fb.F.getDocs(fb.F.collection(fb.db, COL)), 60000), out = new Map();
+      for (const d of snap.docs) {
+        const x = d.data(), email = String(x.email || '').toLowerCase(), s = valid(json(x.json)), old = out.get(email);
+        const at = x.updatedAt && x.updatedAt.toMillis ? x.updatedAt.toMillis() : x.at || 0;
+        if (email && s && (!old || at > old.at)) out.set(email, { email, name: String(x.name || ''), s, at });
+      }
+      return [...out.values()];
     },
 
     /* 清除進度。登入時要記下清除的時間（reset），不然合併時會被雲端或別台裝置的舊進度補回來。 */

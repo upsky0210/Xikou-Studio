@@ -61,4 +61,28 @@ assert.deepEqual(['王', '王明', '王小明', '歐陽小明'].map(C.maskName),
 const d = plain(C.diff([{ email: 'a' }, { email: 'b' }], [{ email: 'b' }, { email: 'c' }]));
 assert.deepEqual([d.add, d.gone], [[{ email: 'c' }], [{ email: 'a' }]]);
 
+// 6. 全校總覽：三位老師各建一次 603（兩門叫「603」、一門叫「603 自然」），學生只算一次；老師和管理員不算；沒分班的另外列
+const at = (n) => `${n}@st.skps.tp.edu.tw`, doc = (n, k) => ({ email: at(n), name: n + n, s: k.s, at: NOW });
+const mon = C.weekOf(NOW), roster = (...n) => n.map((x) => ({ email: at(x), name: x }));
+const empty = { s: { v: 1, books: {} } };
+const sc = plain(C.school([doc('甲甲', A), doc('乙乙', B), doc('丁丁', A), doc('戊戊', empty), doc('管理', A), { email: 't@skps.tp.edu.tw', name: '師', s: A.s, at: NOW }],
+  [{ name: '603', by: 'a', members: roster('甲甲', '乙乙', '丙丙') }, { name: '603 ', by: 'b', open: true, members: roster('甲甲', '乙乙', '丙丙') }, { name: '603 自然', by: 'c', members: roster('甲甲', '乙乙') }],
+  [book], { now: NOW, me: at('管理') }));
+assert.equal(sc.people.length, 5);
+assert.equal(sc.others, 2);
+assert.deepEqual(sc.classes.map((c) => [c.name, c.courses.length, c.total, c.played, c.done]), [['603', 2, 3, 2, 4], ['603 自然', 1, 2, 2, 4]]);
+assert.deepEqual([sc.loose.total, sc.loose.played, sc.all.total, sc.all.played, sc.all.done, sc.all.star], [2, 1, 5, 3, 7, 5]);
+assert.deepEqual(sc.books, [{ id: 'tt', who: 3, done: 7, star: 5, week: sc.all.week }]);
+assert.deepEqual(sc.people.find((p) => p.email === at('甲甲')).classes, ['603', '603 自然']);
+assert.equal(sc.people.find((p) => p.email === at('丁丁')).name, '丁丁');        // 沒有名單的用 Google 名稱，重複的只留一次
+// 每週：關數加起來＝有記時間的過關數；人數一週一人算一次
+assert.equal(sc.weeks.length, 8);
+assert.equal(sc.weeks[0].mon, mon);
+assert.equal(sc.weeks.reduce((a, w) => a + w.levels, 0), 7);
+assert.equal(sc.weeks[0].levels, sc.all.week);
+assert.ok(sc.weeks.every((w) => w.who <= 3));
+// 星期一 00:00（台灣時間）換週；1970-01-05 是星期一
+assert.equal(C.weekOf(4 * DAY - 8 * 3600000), 4);
+assert.equal(C.weekOf(4 * DAY - 8 * 3600000 - 1), -3);
+
 console.log('老師頁測試全部通過');

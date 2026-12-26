@@ -1,5 +1,5 @@
 /* 老師頁的示範資料（teacher.html?demo=1）：假的班級、假的學生、假的進度。把 window.Save 整個換掉，不登入也不連雲端。
-   網址再加 &admin=1：看管理員的樣子（列出整個網域的課程）。 */
+   網址再加 &admin=1：看管理員的樣子（列出整個網域的課程）。全校總覽（admin.html?demo=1）也用這一份。 */
 (function () {
   let seed = 20261219;
   const rnd = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; };
@@ -10,10 +10,14 @@
     { id: 'demo1', name: '示範五年一班', section: '', by: me, members, at: now - 3 * DAY },
     { id: 'demo2', name: '示範五年三班', section: '別的老師建立的', by: 'other@skps.tp.edu.tw', members: members.slice(0, 5), at: now - 9 * DAY },
   ];
+  // 全校總覽：同一班被自然科任老師又建了一次；還有幾位不在任何班級、一位老師自己的帳號
+  const SCHOOL = /admin\.html$/.test(location.pathname);
+  if (SCHOOL) list.push({ id: 'demo1b', name: '示範五年一班', section: '自然', by: 'science@skps.tp.edu.tw', members, at: now - 2 * DAY });
+  const loose = SCHOOL ? ['小夏', '小秋', '小冬'].map((n, i) => ({ email: `demo${50 + i}@st.skps.tp.edu.tw`, name: '示範' + n })).concat({ email: 'demo-t@skps.tp.edu.tw', name: '示範老師乙' }) : [];
   const progress = new Map();
   async function make() {
     const books = await Promise.all(window.BOOKS.filter((b) => b.shelf === '5a').map((b) => window.Loader.loadBook(b.id)));
-    members.forEach((m, k) => {
+    members.concat(loose).forEach((m, k) => {
       if (k % 9 === 4) return;                                     // 有幾位還沒玩過
       const s = { v: 1, books: {} }, skill = 0.45 + rnd() * 0.5;
       for (const book of books) {
@@ -48,11 +52,12 @@
     async init() { await make(); },
     async signIn(scopes) { window.Save.user = user; if (scopes) window.Save.googleToken = 'demo'; return user; },
     async signOut() { window.Save.user = null; return 'ok'; },
-    async role() { return { teacher: true, all: admin }; },
+    async role() { return { teacher: true, all: admin, staff: SCHOOL }; },
     async classes() { return copy(list); },
     async saveClass(c) { list = list.filter((x) => x.id !== c.id).concat({ ...copy(c), by: c.by || me, at: Date.now() }); },
     async openClass(c, on) { list.find((x) => x.id === c.id).open = on; },
     async dropClass(id) { list = list.filter((x) => x.id !== id); },
+    async progressAll() { return members.concat(loose).filter((m) => progress.has(m.email)).map((m) => ({ email: m.email, name: m.name + m.name, ...progress.get(m.email) })); },
     async progressOf(emails) { return new Map(emails.filter((e) => progress.has(e)).map((e) => [e, progress.get(e)])); },
   };
 })();
