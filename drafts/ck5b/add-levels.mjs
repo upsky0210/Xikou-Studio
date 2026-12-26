@@ -37,6 +37,9 @@ const plan = [
   [3, '神農嘗百草', '第十二課', '炎帝怎麼認識草藥。練形近字、詞義，看作者怎麼塑造人物。'],
   [3, '單元四統整', '學習地圖四', '認識三類神話，還有寫想像故事的方法。'],
 ].map(([z, name, lesson, intro], i) => ({ id: 'ck5b-' + String(i + 1).padStart(2, '0'), z, name, lesson, draft: true, intro, q: [] }));
+// 這兩關的第 6 題不是考主旨，用自己的標籤
+const QTAGS = { 'ck5b-08': ['朗讀符號', '短文閱讀'], 'ck5b-16': ['情節安排', '短文閱讀'] };
+for (const x of plan) if (QTAGS[x.id]) x.qTags = QTAGS[x.id];
 for (const x of plan) if (!book.levels.some((l) => l.id === x.id)) book.levels.push(x);
 book.levels.sort((a, b) => a.id.localeCompare(b.id));
 writeFileSync(file, HEAD + 'const CK5B = ' + JSON.stringify(book, null, 1) + ';\n');
