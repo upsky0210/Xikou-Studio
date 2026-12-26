@@ -17,7 +17,7 @@ q('L15-Q3', '字彙：分辨 3R 的做法', '下面哪一個做法是 reuse（�
   ['re- 有「再一次」的意思，use 是「使用」。', '找一找，哪一個做法是同一樣東西又拿來用？', '東西沒有丟掉，也沒有送走，換了一種用法。'],
   { concept: '空罐子沒有丟掉，換一種用法繼續用，是 reuse（再使用）', ref: VOC });
 q('L15-Q4', '課本短文：自己帶東西', '這題問的是課本的短文 Caring for the Earth。為了照顧地球，短文裡的人出門時自己帶了哪兩樣東西？', null, 'a shopping bag and a water bottle',
-  [['a shopping bag and a big umbrella', '細節讀錯', '購物袋對了，短文沒有說到雨傘'], ['a big umbrella and a water bottle', '細節讀錯', '水壺對了，短文沒有說到雨傘'], ['a big umbrella and an old jacket', '細節讀錯', '短文沒有說到雨傘；舊外套是送給別人的，不是帶出門用的']],
+  [['a shopping bag and an old jacket', '細節讀錯', '購物袋對了；舊外套是送給別人的，不是帶出門用的'], ['a plastic bag and a water bottle', '細節讀錯', '水壺對了；自己帶購物袋，就是為了不用塑膠袋'], ['a lunch box and an old jacket', '細節讀錯', '短文沒有說到便當盒；舊外套是送給別人的']],
   ['在課本短文裡找 I bring my ... 的句子，有兩句。', '有一樣可以裝買來的東西，不用再拿塑膠袋。', '另一樣可以裝水，不用再買瓶裝水。'],
   { concept: '短文說 I bring my shopping bag. 和 I bring my water bottle.，可以少用塑膠袋和塑膠瓶', ref: 'Earth Day Reading（課本 p.84）' });
 const beach = passage("Today is Earth Day. My class is at the beach. Ren picks up plastic bottles. Judy picks up cans and paper. We can recycle them. We don't buy water. We bring our water bottles. The beach is clean now. We are tired, but we are happy!");

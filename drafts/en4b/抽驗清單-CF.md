@@ -100,9 +100,9 @@
 
 **干擾項**
 
-- a shopping bag and a big umbrella　←　【細節讀錯】購物袋對了，短文沒有說到雨傘
-- a big umbrella and a water bottle　←　【細節讀錯】水壺對了，短文沒有說到雨傘
-- a big umbrella and an old jacket　←　【細節讀錯】短文沒有說到雨傘；舊外套是送給別人的，不是帶出門用的
+- a shopping bag and an old jacket　←　【細節讀錯】購物袋對了；舊外套是送給別人的，不是帶出門用的
+- a plastic bag and a water bottle　←　【細節讀錯】水壺對了；自己帶購物袋，就是為了不用塑膠袋
+- a lunch box and an old jacket　←　【細節讀錯】短文沒有說到便當盒；舊外套是送給別人的
 
 **提示**
 
@@ -112,7 +112,7 @@
 
 **詳解**：正確概念：短文說 I bring my shopping bag. 和 I bring my water bottle.，可以少用塑膠袋和塑膠瓶
 
-破誤：「a shopping bag and a big umbrella」：購物袋對了，短文沒有說到雨傘；「a big umbrella and a water bottle」：水壺對了，短文沒有說到雨傘；「a big umbrella and an old jacket」：短文沒有說到雨傘；舊外套是送給別人的，不是帶出門用的。
+破誤：「a shopping bag and an old jacket」：購物袋對了；舊外套是送給別人的，不是帶出門用的；「a plastic bag and a water bottle」：水壺對了；自己帶購物袋，就是為了不用塑膠袋；「a lunch box and an old jacket」：短文沒有說到便當盒；舊外套是送給別人的。
 
 回頭讀：Earth Day Reading（課本 p.84）。
 

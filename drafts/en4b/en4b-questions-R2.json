@@ -171,33 +171,36 @@
  {
   "id": "L14-Q5",
   "level": "L14",
-  "type": "發音：找出開頭相同的一組",
-  "stem": "哪一組的兩個字，開頭的兩個字母都相同？",
-  "attachment": null,
-  "answer": "spoon、spin",
+  "type": "聽力：找出開頭相同的一組",
+  "stem": "請聽三組英文字，每組有兩個字。哪一組的兩個字，開頭的兩個音完全相同？",
+  "attachment": {
+   "listen": "One. star, ski. Two. train, drain. Three. spoon, spin.",
+   "rate": 0.75
+  },
+  "answer": "第三組",
   "distractors": [
    {
-    "text": "star、ski",
-    "misconception": "star 的開頭是 st，ski 的開頭是 sk",
-    "trap": "拼讀混淆"
+    "text": "第一組",
+    "misconception": "第一組是 star 和 ski，開頭是 st 和 sk",
+    "trap": "音近混淆"
    },
    {
-    "text": "train、drain",
-    "misconception": "train 的開頭是 tr，drain 的開頭是 dr",
-    "trap": "拼讀混淆"
+    "text": "第二組",
+    "misconception": "第二組是 train 和 drain，開頭是 tr 和 dr",
+    "trap": "音近混淆"
    },
    {
-    "text": "storm、spy",
-    "misconception": "storm 的開頭是 st，spy 的開頭是 sp",
-    "trap": "拼讀混淆"
+    "text": "三組都不相同",
+    "misconception": "沒有聽出第三組 spoon 和 spin 的開頭都是 sp",
+    "trap": "音近混淆"
    }
   ],
   "hints": [
-   "一組一組看，每個字只看前面兩個字母。",
-   "有的只差第一個字母，有的只差第二個字母。",
-   "小聲念念看，兩個字的前兩個音都要一樣。"
+   "聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。",
+   "有的組是第一個音不同，有的組是第二個音不同，兩個音都要注意。",
+   "有一組的兩個字，s 的後面都要閉一下嘴唇。是第幾組？"
   ],
-  "explanation": "正確概念：spoon 和 spin 的開頭都是 sp；其他三組的開頭都不一樣\n破誤：「star、ski」：star 的開頭是 st，ski 的開頭是 sk；「train、drain」：train 的開頭是 tr，drain 的開頭是 dr；「storm、spy」：storm 的開頭是 st，spy 的開頭是 sp。\n回頭讀：Review 2 Write, Read, and Play（課本 p.80）。",
+  "explanation": "正確概念：第三組是 spoon 和 spin，開頭都是 sp；另外兩組的開頭都不一樣\n破誤：「第一組」：第一組是 star 和 ski，開頭是 st 和 sk；「第二組」：第二組是 train 和 drain，開頭是 tr 和 dr；「三組都不相同」：沒有聽出第三組 spoon 和 spin 的開頭都是 sp。\n回頭讀：Review 2 Write, Read, and Play（課本 p.80）。",
   "verify": {
    "kind": "judge",
    "basis": "Review 2 Write, Read, and Play（課本 p.80）；聽力對話與閱讀短文為自行編寫"

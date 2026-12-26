@@ -55,11 +55,11 @@ const EN4B = {
       "park"
      ],
      [
-      "先數一數有幾個音節。",
-      "開頭是 b 的音，後面還有兩個音節。",
+      "先聽開頭，再聽這個字的結尾。",
+      "開頭是 b 的音，結尾的音和 happy 的結尾一樣。",
       "想想賣麵包和蛋糕的店，念念看是不是一樣。"
      ],
-     "正確概念：念的是 bakery（麵包店），有三個音節；bank 只有一個音節\n破誤：「bank」：開頭都是 ba，沒有聽完後面的音；「bookstore」：只聽到開頭是 b 的音就選了；「park」：把開頭的 b 聽成 p。\n回頭讀：Unit 1 Vocabulary（課本 pp.20–21）。",
+     "正確概念：念的是 bakery（麵包店），結尾的音和 happy 一樣；bank 的結尾是 k 的音\n破誤：「bank」：開頭都是 ba，沒有聽完後面的音；「bookstore」：只聽到開頭是 b 的音就選了；「park」：把開頭的 b 聽成 p。\n回頭讀：Unit 1 Vocabulary（課本 pp.20–21）。",
      {
       "listen": "bakery",
       "rate": 0.8
@@ -260,7 +260,7 @@ const EN4B = {
      "請聽問句，選出最合適的回答。",
      "He's going to the hospital.",
      [
-      "I'm going to the bookstore.",
+      "I'm going to the hospital.",
       "He's in the bookstore.",
       "I'm in the bookstore."
      ],
@@ -269,7 +269,7 @@ const EN4B = {
       "問的是你的哥哥或弟弟，回答要用哪一個字開頭？",
       "句子的最後還有 going，問的是他正要去的地方。"
      ],
-     "正確概念：Where is your brother going? 問他要去哪裡，回答 He's going to the hospital.\n破誤：「I'm going to the bookstore.」：問的是 your brother，不是問你自己；「He's in the bookstore.」：這是在回答他「在哪裡」，不是「要去哪裡」；「I'm in the bookstore.」：人不對，也沒有回答要去哪裡。\n回頭讀：Unit 1 Sentence A（課本 p.22）。",
+     "正確概念：Where is your brother going? 問他要去哪裡，回答 He's going to the hospital.\n破誤：「I'm going to the hospital.」：問的是 your brother，不是問你自己；「He's in the bookstore.」：這是在回答他「在哪裡」，不是「要去哪裡」；「I'm in the bookstore.」：人不對，也沒有回答要去哪裡。\n回頭讀：Unit 1 Sentence A（課本 p.22）。",
      {
       "listen": "Where is your brother going?",
       "rate": 0.9
@@ -336,7 +336,7 @@ const EN4B = {
      [
       "四個選項的第二個字母都是 l，只要聽第一個音。",
       "開頭的音，兩片嘴唇先閉起來，喉嚨會振動。",
-      "這個字是一種顏色，和 block 的開頭一樣。"
+      "這個字是一種顏色。晚上關了燈，看到的就是這個顏色。"
      ],
      "正確概念：念的是 black（黑色的），開頭是 bl，和 block 一樣\n破誤：「pl」：pl 開頭的 p 是氣音，像 plane；「gl」：gl 開頭是 g 的音，像 glad；「cl」：cl 開頭是 c 的音，像 clean。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。",
      {
@@ -345,25 +345,26 @@ const EN4B = {
      }
     ],
     [
-     "下面四個字，哪一個字的開頭和其他三個不同？可以按喇叭聽每個字。",
-     "clean",
+     "請聽三個英文字。哪一個字的開頭和另外兩個不同？",
+     "第二個字",
      [
-      "plane",
-      "plant",
-      "play"
+      "第一個字",
+      "第三個字",
+      "三個字都一樣"
      ],
      [
-      "每個字都聽一次，只注意開頭。",
-      "有三個字的開頭是 pl。",
-      "開頭不同的那個字，第一個音不用閉嘴唇。"
+      "每個字只注意最前面的音，可以按「慢速播放」。",
+      "跟著念念看：開頭的音，有的要先閉起嘴唇，有的不用。",
+      "有兩個字的開頭要閉嘴唇，有一個不用。不用閉的是第幾個？"
      ],
-     "正確概念：plane、plant、play 的開頭都是 pl；clean 的開頭是 cl\n破誤：「plane」：plane 的開頭是 pl，和另外兩個字一樣；「plant」：plant 的開頭是 pl，和另外兩個字一樣；「play」：play 的開頭是 pl，和另外兩個字一樣。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。",
+     "正確概念：念的是 plant、clean、play。plant 和 play 的開頭是 pl，clean 的開頭是 cl\n破誤：「第一個字」：第一個字是 plant，開頭和第三個字 play 一樣，都是 pl；「第三個字」：第三個字是 play，開頭和第一個字 plant 一樣，都是 pl；「三個字都一樣」：沒有聽出第二個字 clean 的開頭是 cl，不是 pl。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。",
      {
-      "speakOptions": true
+      "listen": "plant. clean. play.",
+      "rate": 0.75
      }
     ],
     [
-     "「____ass」是玻璃杯，它的開頭念起來和 glad 一樣。空格要填哪兩個字母？",
+     "請聽英文，你聽到的字是「玻璃杯」。「____ass」的空格要填哪兩個字母？",
      "gl",
      [
       "cl",
@@ -371,11 +372,15 @@ const EN4B = {
       "pl"
      ],
      [
-      "先念 glad，聽聽看開頭的兩個音。",
-      "第一個音是 g，第二個音呢？",
-      "念第二個音的時候，舌尖要碰到上排牙齒的後面。"
+      "先聽第一個音：嘴唇要不要閉起來？喉嚨有沒有振動？",
+      "再聽第二個音：舌頭要不要捲起來？",
+      "念第二個音的時候，舌尖會碰到上排牙齒的後面，不用捲舌。"
      ],
-     "正確概念：glass（玻璃杯）和 glad 的開頭都是 gl\n破誤：「cl」：填 cl 是 class（班級），開頭和 clay 一樣；「gr」：填 gr 是 grass（草），開頭少了 l 的音；「pl」：pl 是 plant 的開頭，和 glad 不一樣。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。"
+     "正確概念：念的是 glass（玻璃杯），開頭是 gl，和 glad 一樣\n破誤：「cl」：填 cl 是 class（班級），第一個音是氣音，喉嚨不振動；「gr」：填 gr 是 grass（草），第二個音要捲舌；「pl」：pl 是 plant 的開頭，第一個音要閉嘴唇。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。",
+     {
+      "listen": "glass",
+      "rate": 0.75
+     }
     ],
     [
      "請聽英文，選出你聽到的字。",
@@ -486,8 +491,8 @@ const EN4B = {
      ],
      [
       "先聽有幾個音節，再聽開頭。",
-      "開頭和 tree 一樣。",
-      "中間的母音和 rain 一樣，它在鐵軌上跑。"
+      "開頭有兩個音連在一起，第二個音要捲舌。",
+      "它在鐵軌上跑，有很多節車廂。"
      ],
      "正確概念：念的是 train（火車），開頭是 tr；plane 的開頭是 pl\n破誤：「plane」：中間的母音和結尾一樣，開頭不一樣；「taxi」：開頭都是 t，後面的音不一樣；「bike」：只聽到是一個音節就選了。\n回頭讀：Unit 2 Vocabulary（課本 pp.34–35）。",
      {
@@ -751,7 +756,7 @@ const EN4B = {
      [
       "四個選項的第二個字母都是 r，只要聽第一個音。",
       "開頭的音，兩片嘴唇先閉起來，喉嚨會振動。",
-      "這是一種食物，和 brown 的開頭一樣。"
+      "這是一種食物，早餐常常拿它來夾蛋。"
      ],
      "正確概念：念的是 bread（麵包），開頭是 br，和 brown 一樣\n破誤：「pr」：pr 開頭的 p 是氣音，像 prince；「gr」：gr 開頭是 g 的音，像 grass；「cr」：cr 開頭是 c 的音，像 crab。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。",
      {
@@ -760,25 +765,26 @@ const EN4B = {
      }
     ],
     [
-     "下面四個字，哪一個字的開頭和其他三個不同？可以按喇叭聽每個字。",
-     "crab",
+     "請聽三個英文字。哪一個字的開頭和另外兩個不同？",
+     "第三個字",
      [
-      "grapes",
-      "grass",
-      "green"
+      "第一個字",
+      "第二個字",
+      "三個字都一樣"
      ],
      [
-      "每個字都聽一次，只注意開頭。",
-      "有三個字的開頭是 gr。",
-      "開頭不同的那個字，第一個音是氣音，喉嚨不振動。"
+      "每個字只注意最前面的音，可以按「慢速播放」。",
+      "把手放在喉嚨上，跟著念念看：開頭的音，有的會振動，有的不會。",
+      "有兩個字的開頭會讓喉嚨振動，有一個不會。不會振動的是第幾個？"
      ],
-     "正確概念：grapes、grass、green 的開頭都是 gr；crab 的開頭是 cr\n破誤：「grapes」：grapes 的開頭是 gr，和另外兩個字一樣；「grass」：grass 的開頭是 gr，和另外兩個字一樣；「green」：green 的開頭是 gr，和另外兩個字一樣。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。",
+     "正確概念：念的是 grass、green、crab。grass 和 green 的開頭是 gr，crab 的開頭是 cr\n破誤：「第一個字」：第一個字是 grass，開頭和第二個字 green 一樣，都是 gr；「第二個字」：第二個字是 green，開頭和第一個字 grass 一樣，都是 gr；「三個字都一樣」：沒有聽出第三個字 crab 的開頭是 cr，不是 gr。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。",
      {
-      "speakOptions": true
+      "listen": "grass. green. crab.",
+      "rate": 0.75
      }
     ],
     [
-     "「____ize」是獎品，它的開頭念起來和 prince 一樣。空格要填哪兩個字母？",
+     "請聽英文，你聽到的字是「獎品」。「____ize」的空格要填哪兩個字母？",
      "pr",
      [
       "br",
@@ -786,11 +792,15 @@ const EN4B = {
       "cr"
      ],
      [
-      "先念 prince，聽聽看開頭的兩個音。",
-      "第一個音，嘴唇先閉起來再吐氣。",
-      "第二個音要捲舌，不是 l。"
+      "先聽第一個音：嘴唇要不要閉起來？",
+      "嘴唇閉起來再吐氣，喉嚨不振動。再聽第二個音。",
+      "念第二個音的時候要捲舌，舌尖不會碰到牙齒的後面。"
      ],
-     "正確概念：prize（獎品）和 prince（王子）的開頭都是 pr\n破誤：「br」：br 是 brown 的開頭，喉嚨會振動；「pl」：pl 是 plane 的開頭，第二個音是 l；「cr」：cr 是 crab 的開頭，嘴唇不用先閉起來。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。"
+     "正確概念：念的是 prize（獎品），開頭是 pr，和 prince（王子）一樣\n破誤：「br」：br 是 brown 的開頭，喉嚨會振動；「pl」：pl 是 plane 的開頭，第二個音不用捲舌；「cr」：cr 是 crab 的開頭，嘴唇不用先閉起來。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。",
+     {
+      "listen": "prize",
+      "rate": 0.75
+     }
     ],
     [
      "請聽英文，選出你聽到的字。",
@@ -936,19 +946,23 @@ const EN4B = {
      }
     ],
     [
-     "哪一組的兩個字，開頭的兩個字母都相同？",
-     "glass、glue",
+     "請聽三組英文字，每組有兩個字。哪一組的兩個字，開頭的兩個音完全相同？",
+     "第二組",
      [
-      "grass、glad",
-      "clean、crab",
-      "plane、prince"
+      "第一組",
+      "第三組",
+      "三組都不相同"
      ],
      [
-      "一組一組看，每個字只看前面兩個字母。",
-      "第一個字母都一樣，要注意第二個字母。",
-      "小聲念念看，第二個音是 l 還是 r？兩個字要一樣。"
+      "聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。",
+      "每一組的第一個音都一樣，要注意第二個音：舌頭要不要捲起來？",
+      "有一組的兩個字，第二個音都不用捲舌。是第幾組？"
      ],
-     "正確概念：glass 和 glue 的開頭都是 gl；其他三組都是一個有 l、一個有 r\n破誤：「grass、glad」：grass 的開頭是 gr，glad 的開頭是 gl；「clean、crab」：clean 的開頭是 cl，crab 的開頭是 cr；「plane、prince」：plane 的開頭是 pl，prince 的開頭是 pr。\n回頭讀：Review 1 Three in a Row（課本 p.48）。"
+     "正確概念：第二組是 glass 和 glue，開頭都是 gl；另外兩組都是一個有 l、一個有 r\n破誤：「第一組」：第一組是 grass 和 glad，開頭是 gr 和 gl；「第三組」：第三組是 clean 和 crab，開頭是 cl 和 cr；「三組都不相同」：沒有聽出第二組 glass 和 glue 的開頭都是 gl。\n回頭讀：Review 1 Three in a Row（課本 p.48）。",
+     {
+      "listen": "One. grass, glad. Two. glass, glue. Three. clean, crab.",
+      "rate": 0.75
+     }
     ],
     [
      "請聽英文，選出意思正確的中文。",
@@ -1089,16 +1103,16 @@ const EN4B = {
      "請聽英文，選出意思正確的中文。",
      "洋裝 700 元，長褲 500 元。",
      [
-      "洋裝 700 元，短褲 500 元。",
-      "裙子 700 元，長褲 500 元。",
-      "裙子 700 元，短褲 500 元。"
+      "洋裝 500 元，長褲 700 元。",
+      "裙子 700 元，短褲 500 元。",
+      "裙子 500 元，短褲 700 元。"
      ],
      [
       "句子說了兩件衣物，分開聽。",
       "and 前面是第一件和它的價錢，後面是第二件和它的價錢。",
-      "第一件的開頭是 dr；第二件的開頭是 p 的音。"
+      "第一件的開頭是 dr 的音。它後面的數字，是 seven 還是 five？"
      ],
-     "正確概念：The dress is seven hundred dollars（洋裝 700 元），the pants are five hundred dollars（長褲 500 元）\n破誤：「洋裝 700 元，短褲 500 元。」：把 pants 聽成 shorts；「裙子 700 元，長褲 500 元。」：把 dress 聽成 skirt；「裙子 700 元，短褲 500 元。」：價錢聽對了，兩件衣物都聽錯了。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）。",
+     "正確概念：The dress is seven hundred dollars（洋裝 700 元），the pants are five hundred dollars（長褲 500 元）\n破誤：「洋裝 500 元，長褲 700 元。」：衣物聽對了，兩個價錢放反了；「裙子 700 元，短褲 500 元。」：價錢聽對了，但是把 dress 聽成 skirt，把 pants 聽成 shorts；「裙子 500 元，短褲 700 元。」：衣物聽錯了，兩個價錢也放反了。\n回頭讀：Unit 3 Sentence（課本 pp.54–55）。",
      {
       "listen": "The dress is seven hundred dollars, and the pants are five hundred dollars.",
       "rate": 0.85
@@ -1195,18 +1209,18 @@ const EN4B = {
     ],
     [
      "一件長褲的英文是 pants，為什麼要說「The pants are blue.」，不用 is？",
-     "長褲有兩隻褲管，英文把它當成複數",
+     "長褲有兩隻褲管，當成複數，所以用 are",
      [
-      "長褲比裙子長，英文把長的衣物當成複數",
-      "句子說的是顏色，說顏色的時候都要用 are",
-      "pants 的開頭是 p，開頭是 p 的字要用 are"
+      "pants 的字尾是 s，字尾是 s 就用 are",
+      "這一句說的是衣服，說衣服就要用 are",
+      "長褲常常一次買兩件，所以要用 are"
      ],
      [
       "想想看 pants 和 shorts 長得有什麼一樣的地方？",
       "裙子說 The skirt is ...，長褲為什麼不一樣？",
       "數一數，一件長褲有幾個可以讓腳穿過去的地方。"
      ],
-     "正確概念：長褲、短褲都有兩隻褲管，英文當成複數，所以用 are 和 they\n破誤：「長褲比裙子長，英文把長的衣物當成複數」：用 is 還是 are，和衣物的長短沒有關係；「句子說的是顏色，說顏色的時候都要用 are」：說顏色也可以用 is，例如 The dress is blue.；「pants 的開頭是 p，開頭是 p 的字要用 are」：開頭是哪一個字母，和 is、are 沒有關係。\n回頭讀：Unit 3 Grammar Tips（課本 pp.56–57）。"
+     "正確概念：長褲、短褲都有兩隻褲管，英文當成複數，所以用 are 和 they\n破誤：「pants 的字尾是 s，字尾是 s 就用 are」：dress 的字尾也是 s，但是要說 The dress is blue.；「這一句說的是衣服，說衣服就要用 are」：裙子、洋裝也是衣服，但是用 is，例如 The skirt is red.；「長褲常常一次買兩件，所以要用 are」：只有一件長褲，也要用 are，和買幾件沒有關係。\n回頭讀：Unit 3 Grammar Tips（課本 pp.56–57）。"
     ],
     [
      "請聽問句，選出最合適的回答。",
@@ -1288,7 +1302,7 @@ const EN4B = {
      [
       "四個選項的第二個字母都是 r，只要聽第一個音。",
       "開頭的音是氣音，喉嚨不振動，舌尖在上排牙齒的後面。",
-      "這是一種載貨的車子，和 tree 的開頭一樣。"
+      "這是一種載貨的大車子。第一個音和 ten 的開頭一樣。"
      ],
      "正確概念：念的是 truck（卡車），開頭是 tr，和 tree、train 一樣\n破誤：「dr」：dr 開頭時喉嚨會振動，像 drum；「gr」：gr 開頭是 g 的音，像 grass；「cr」：cr 開頭是 c 的音，像 crab。\n回頭讀：Unit 3 Phonics（課本 pp.60–61）。",
      {
@@ -1297,25 +1311,26 @@ const EN4B = {
      }
     ],
     [
-     "下面四個字，哪一個字的開頭和其他三個不同？可以按喇叭聽每個字。",
-     "tree",
+     "請聽三個英文字。哪一個字的開頭和另外兩個不同？",
+     "第一個字",
      [
-      "draw",
-      "drum",
-      "dress"
+      "第二個字",
+      "第三個字",
+      "三個字都一樣"
      ],
      [
-      "每個字都聽一次，只注意開頭。",
-      "有三個字的開頭是 dr，喉嚨會振動。",
-      "開頭不同的那個字，第一個音是氣音。"
+      "每個字只注意最前面的音，可以按「慢速播放」。",
+      "把手放在喉嚨上，跟著念念看：開頭的音，有的會振動，有的是吐氣。",
+      "有兩個字的開頭會讓喉嚨振動，有一個是吐氣的音。吐氣的是第幾個？"
      ],
-     "正確概念：draw、drum、dress 的開頭都是 dr；tree 的開頭是 tr\n破誤：「draw」：draw 的開頭是 dr，和另外兩個字一樣；「drum」：drum 的開頭是 dr，和另外兩個字一樣；「dress」：dress 的開頭是 dr，和另外兩個字一樣。\n回頭讀：Unit 3 Phonics（課本 pp.60–61）。",
+     "正確概念：念的是 tree、draw、dress。draw 和 dress 的開頭是 dr，tree 的開頭是 tr\n破誤：「第二個字」：第二個字是 draw，開頭和第三個字 dress 一樣，都是 dr；「第三個字」：第三個字是 dress，開頭和第二個字 draw 一樣，都是 dr；「三個字都一樣」：沒有聽出第一個字 tree 的開頭是 tr，不是 dr。\n回頭讀：Unit 3 Phonics（課本 pp.60–61）。",
      {
-      "speakOptions": true
+      "listen": "tree. draw. dress.",
+      "rate": 0.75
      }
     ],
     [
-     "「____agonfly」是蜻蜓，它的開頭念起來和 draw 一樣。空格要填哪兩個字母？",
+     "請聽英文，你聽到的字是「蜻蜓」。「____agonfly」的空格要填哪兩個字母？",
      "dr",
      [
       "tr",
@@ -1323,11 +1338,15 @@ const EN4B = {
       "gr"
      ],
      [
-      "先念 draw，聽聽看開頭的兩個音。",
-      "第一個音，舌尖在上排牙齒的後面，喉嚨會振動。",
-      "蜻蜓這個字的前面，和「龍」的英文一樣。"
+      "先聽第一個音：嘴唇要不要閉起來？喉嚨有沒有振動？",
+      "念第一個音的時候，舌尖在上排牙齒的後面。",
+      "第一個音和 dog 的開頭一樣，喉嚨會振動。"
      ],
-     "正確概念：dragonfly（蜻蜓）和 draw（畫圖）的開頭都是 dr\n破誤：「tr」：tr 是 truck 的開頭，第一個音是氣音；「br」：br 是 brown 的開頭，嘴唇要先閉起來；「gr」：gr 是 green 的開頭，聲音從喉嚨後面發出來。\n回頭讀：Unit 3 Phonics（課本 pp.60–61）。"
+     "正確概念：念的是 dragonfly（蜻蜓），開頭是 dr，和 draw（畫圖）一樣\n破誤：「tr」：tr 是 truck 的開頭，第一個音是氣音；「br」：br 是 brown 的開頭，嘴唇要先閉起來；「gr」：gr 是 green 的開頭，聲音從喉嚨後面發出來。\n回頭讀：Unit 3 Phonics（課本 pp.60–61）。",
+     {
+      "listen": "dragonfly",
+      "rate": 0.75
+     }
     ],
     [
      "請聽英文，選出你聽到的字。",
@@ -1395,7 +1414,7 @@ const EN4B = {
      [
       "Amy 說她不要裙子和洋裝，短褲又不適合。",
       "她說 I want to wear ... to the wedding.",
-      "最後問價錢時，回答是 They're six hundred dollars."
+      "黃色洋裝是 nine hundred dollars。她最後買的，和洋裝的價錢一樣嗎？"
      ],
      "正確概念：Amy 說 I want to wear pants to the wedding.，價錢是 They're six hundred dollars.\n破誤：「短褲，450 元」：媽媽說短褲不適合穿去婚禮；「洋裝，900 元」：Amy 說她不要裙子，也不要洋裝；「長褲，900 元」：衣物對了，900 元是黃色洋裝的價錢。\n回頭讀：Unit 3 Story（課本 pp.49–51）。"
     ]
@@ -1698,8 +1717,8 @@ const EN4B = {
      ],
      [
       "四個選項的第一個字母都是 s，要聽第二個音。",
-      "念第二個音時，嘴唇不用閉，舌尖碰到上排牙齒的後面。",
-      "它在晚上的天空裡發亮，和 storm 的開頭一樣。"
+      "念第二個音時，嘴唇不用閉，聲音從嘴巴出來，不是從鼻子。",
+      "它在晚上的天空裡發亮。第二個音和 ten 的開頭很像。"
      ],
      "正確概念：念的是 star（星星），開頭是 st，和 storm 一樣\n破誤：「sp」：sp 開頭要閉一下嘴唇，像 spoon；「sk」：sk 開頭的第二個音在喉嚨那邊，像 sky；「sn」：sn 開頭的第二個音從鼻子出來，像 sneakers。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。",
      {
@@ -1708,25 +1727,26 @@ const EN4B = {
      }
     ],
     [
-     "下面四個字，哪一個字的開頭和其他三個不同？可以按喇叭聽每個字。",
-     "sky",
+     "請聽三個英文字。哪一個字的開頭和另外兩個不同？",
+     "第二個字",
      [
-      "spoon",
-      "spy",
-      "sport"
+      "第一個字",
+      "第三個字",
+      "三個字都一樣"
      ],
      [
-      "每個字都聽一次，注意 s 後面的那個音。",
-      "有三個字在 s 的後面，要閉一下嘴唇。",
-      "開頭不同的那個字，s 後面的音在喉嚨那邊。"
+      "三個字的第一個音都是 s，要聽 s 後面的那個音。",
+      "跟著念念看：s 的後面，有的要閉一下嘴唇，有的不用。",
+      "有兩個字在 s 的後面要閉嘴唇，有一個不用。不用閉的是第幾個？"
      ],
-     "正確概念：spoon、spy、sport 的開頭都是 sp；sky 的開頭是 sk\n破誤：「spoon」：spoon 的開頭是 sp，和另外兩個字一樣；「spy」：spy 的開頭是 sp，和另外兩個字一樣；「sport」：sport 的開頭是 sp，和另外兩個字一樣。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。",
+     "正確概念：念的是 spoon、sky、sport。spoon 和 sport 的開頭是 sp，sky 的開頭是 sk\n破誤：「第一個字」：第一個字是 spoon，開頭和第三個字 sport 一樣，都是 sp；「第三個字」：第三個字是 sport，開頭和第一個字 spoon 一樣，都是 sp；「三個字都一樣」：只聽到都是 s，沒有聽出第二個字 sky 的開頭是 sk。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。",
      {
-      "speakOptions": true
+      "listen": "spoon. sky. sport.",
+      "rate": 0.75
      }
     ],
     [
-     "「____irt」是裙子，它的開頭念起來和 ski 一樣。空格要填哪兩個字母？",
+     "請聽英文，你聽到的字是「裙子」。「____irt」的空格要填哪兩個字母？",
      "sk",
      [
       "sh",
@@ -1734,11 +1754,15 @@ const EN4B = {
       "sp"
      ],
      [
-      "先念 ski，聽聽看開頭的兩個音。",
-      "第一個音是 s，第二個音在喉嚨那邊。",
-      "第二個音和 key 的開頭是同一個字母。"
+      "先聽開頭：是一個音，還是兩個音連在一起？",
+      "第一個音是 s。念第二個音時，嘴唇不用閉起來。",
+      "念第二個音時，舌尖不用碰牙齒，聲音在喉嚨那邊。"
      ],
-     "正確概念：skirt（裙子）和 ski（滑雪）的開頭都是 sk；shirt 是襯衫\n破誤：「sh」：填 sh 是 shirt（襯衫），開頭和 ski 不一樣；「st」：st 是 storm 的開頭，舌尖要碰到上排牙齒的後面；「sp」：sp 是 spoon 的開頭，要閉一下嘴唇。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。"
+     "正確概念：念的是 skirt（裙子），開頭是 sk，和 ski（滑雪）一樣；shirt 是襯衫\n破誤：「sh」：填 sh 是 shirt（襯衫），開頭只有一個音；「st」：st 是 storm 的開頭，舌尖要碰到上排牙齒的後面；「sp」：sp 是 spoon 的開頭，要閉一下嘴唇。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。",
+     {
+      "listen": "skirt",
+      "rate": 0.75
+     }
     ],
     [
      "請聽英文，選出你聽到的字。",
@@ -1911,19 +1935,23 @@ const EN4B = {
      }
     ],
     [
-     "哪一組的兩個字，開頭的兩個字母都相同？",
-     "spoon、spin",
+     "請聽三組英文字，每組有兩個字。哪一組的兩個字，開頭的兩個音完全相同？",
+     "第三組",
      [
-      "star、ski",
-      "train、drain",
-      "storm、spy"
+      "第一組",
+      "第二組",
+      "三組都不相同"
      ],
      [
-      "一組一組看，每個字只看前面兩個字母。",
-      "有的只差第一個字母，有的只差第二個字母。",
-      "小聲念念看，兩個字的前兩個音都要一樣。"
+      "聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。",
+      "有的組是第一個音不同，有的組是第二個音不同，兩個音都要注意。",
+      "有一組的兩個字，s 的後面都要閉一下嘴唇。是第幾組？"
      ],
-     "正確概念：spoon 和 spin 的開頭都是 sp；其他三組的開頭都不一樣\n破誤：「star、ski」：star 的開頭是 st，ski 的開頭是 sk；「train、drain」：train 的開頭是 tr，drain 的開頭是 dr；「storm、spy」：storm 的開頭是 st，spy 的開頭是 sp。\n回頭讀：Review 2 Write, Read, and Play（課本 p.80）。"
+     "正確概念：第三組是 spoon 和 spin，開頭都是 sp；另外兩組的開頭都不一樣\n破誤：「第一組」：第一組是 star 和 ski，開頭是 st 和 sk；「第二組」：第二組是 train 和 drain，開頭是 tr 和 dr；「三組都不相同」：沒有聽出第三組 spoon 和 spin 的開頭都是 sp。\n回頭讀：Review 2 Write, Read, and Play（課本 p.80）。",
+     {
+      "listen": "One. star, ski. Two. train, drain. Three. spoon, spin.",
+      "rate": 0.75
+     }
     ],
     [
      "請聽英文，選出意思正確的中文。",
@@ -2026,16 +2054,16 @@ const EN4B = {
      "這題問的是課本的短文 Caring for the Earth。為了照顧地球，短文裡的人出門時自己帶了哪兩樣東西？",
      "a shopping bag and a water bottle",
      [
-      "a shopping bag and a big umbrella",
-      "a big umbrella and a water bottle",
-      "a big umbrella and an old jacket"
+      "a shopping bag and an old jacket",
+      "a plastic bag and a water bottle",
+      "a lunch box and an old jacket"
      ],
      [
       "在課本短文裡找 I bring my ... 的句子，有兩句。",
       "有一樣可以裝買來的東西，不用再拿塑膠袋。",
       "另一樣可以裝水，不用再買瓶裝水。"
      ],
-     "正確概念：短文說 I bring my shopping bag. 和 I bring my water bottle.，可以少用塑膠袋和塑膠瓶\n破誤：「a shopping bag and a big umbrella」：購物袋對了，短文沒有說到雨傘；「a big umbrella and a water bottle」：水壺對了，短文沒有說到雨傘；「a big umbrella and an old jacket」：短文沒有說到雨傘；舊外套是送給別人的，不是帶出門用的。\n回頭讀：Earth Day Reading（課本 p.84）。"
+     "正確概念：短文說 I bring my shopping bag. 和 I bring my water bottle.，可以少用塑膠袋和塑膠瓶\n破誤：「a shopping bag and an old jacket」：購物袋對了；舊外套是送給別人的，不是帶出門用的；「a plastic bag and a water bottle」：水壺對了；自己帶購物袋，就是為了不用塑膠袋；「a lunch box and an old jacket」：短文沒有說到便當盒；舊外套是送給別人的。\n回頭讀：Earth Day Reading（課本 p.84）。"
     ],
     [
      "依上面的短文，他們在海邊做什麼？",

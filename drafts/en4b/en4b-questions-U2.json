@@ -66,8 +66,8 @@
   ],
   "hints": [
    "先聽有幾個音節，再聽開頭。",
-   "開頭和 tree 一樣。",
-   "中間的母音和 rain 一樣，它在鐵軌上跑。"
+   "開頭有兩個音連在一起，第二個音要捲舌。",
+   "它在鐵軌上跑，有很多節車廂。"
   ],
   "explanation": "正確概念：念的是 train（火車），開頭是 tr；plane 的開頭是 pl\n破誤：「plane」：中間的母音和結尾一樣，開頭不一樣；「taxi」：開頭都是 t，後面的音不一樣；「bike」：只聽到是一個音節就選了。\n回頭讀：Unit 2 Vocabulary（課本 pp.34–35）。",
   "verify": {
@@ -565,7 +565,7 @@
   "hints": [
    "四個選項的第二個字母都是 r，只要聽第一個音。",
    "開頭的音，兩片嘴唇先閉起來，喉嚨會振動。",
-   "這是一種食物，和 brown 的開頭一樣。"
+   "這是一種食物，早餐常常拿它來夾蛋。"
   ],
   "explanation": "正確概念：念的是 bread（麵包），開頭是 br，和 brown 一樣\n破誤：「pr」：pr 開頭的 p 是氣音，像 prince；「gr」：gr 開頭是 g 的音，像 grass；「cr」：cr 開頭是 c 的音，像 crab。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。",
   "verify": {
@@ -576,35 +576,36 @@
  {
   "id": "L06-Q2",
   "level": "L06",
-  "type": "發音：找出開頭不同的字",
-  "stem": "下面四個字，哪一個字的開頭和其他三個不同？可以按喇叭聽每個字。",
+  "type": "聽力：找出開頭不同的字",
+  "stem": "請聽三個英文字。哪一個字的開頭和另外兩個不同？",
   "attachment": {
-   "speakOptions": true
+   "listen": "grass. green. crab.",
+   "rate": 0.75
   },
-  "answer": "crab",
+  "answer": "第三個字",
   "distractors": [
    {
-    "text": "grapes",
-    "misconception": "grapes 的開頭是 gr，和另外兩個字一樣",
+    "text": "第一個字",
+    "misconception": "第一個字是 grass，開頭和第二個字 green 一樣，都是 gr",
     "trap": "音近混淆"
    },
    {
-    "text": "grass",
-    "misconception": "grass 的開頭是 gr，和另外兩個字一樣",
+    "text": "第二個字",
+    "misconception": "第二個字是 green，開頭和第一個字 grass 一樣，都是 gr",
     "trap": "音近混淆"
    },
    {
-    "text": "green",
-    "misconception": "green 的開頭是 gr，和另外兩個字一樣",
+    "text": "三個字都一樣",
+    "misconception": "沒有聽出第三個字 crab 的開頭是 cr，不是 gr",
     "trap": "音近混淆"
    }
   ],
   "hints": [
-   "每個字都聽一次，只注意開頭。",
-   "有三個字的開頭是 gr。",
-   "開頭不同的那個字，第一個音是氣音，喉嚨不振動。"
+   "每個字只注意最前面的音，可以按「慢速播放」。",
+   "把手放在喉嚨上，跟著念念看：開頭的音，有的會振動，有的不會。",
+   "有兩個字的開頭會讓喉嚨振動，有一個不會。不會振動的是第幾個？"
   ],
-  "explanation": "正確概念：grapes、grass、green 的開頭都是 gr；crab 的開頭是 cr\n破誤：「grapes」：grapes 的開頭是 gr，和另外兩個字一樣；「grass」：grass 的開頭是 gr，和另外兩個字一樣；「green」：green 的開頭是 gr，和另外兩個字一樣。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。",
+  "explanation": "正確概念：念的是 grass、green、crab。grass 和 green 的開頭是 gr，crab 的開頭是 cr\n破誤：「第一個字」：第一個字是 grass，開頭和第二個字 green 一樣，都是 gr；「第二個字」：第二個字是 green，開頭和第一個字 grass 一樣，都是 gr；「三個字都一樣」：沒有聽出第三個字 crab 的開頭是 cr，不是 gr。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 2 Phonics（課本 pp.42–43）；聽力對話與閱讀短文為自行編寫"
@@ -613,9 +614,12 @@
  {
   "id": "L06-Q3",
   "level": "L06",
-  "type": "拼讀：填入開頭的字母",
-  "stem": "「____ize」是獎品，它的開頭念起來和 prince 一樣。空格要填哪兩個字母？",
-  "attachment": null,
+  "type": "聽力：填入開頭的字母",
+  "stem": "請聽英文，你聽到的字是「獎品」。「____ize」的空格要填哪兩個字母？",
+  "attachment": {
+   "listen": "prize",
+   "rate": 0.75
+  },
   "answer": "pr",
   "distractors": [
    {
@@ -625,7 +629,7 @@
    },
    {
     "text": "pl",
-    "misconception": "pl 是 plane 的開頭，第二個音是 l",
+    "misconception": "pl 是 plane 的開頭，第二個音不用捲舌",
     "trap": "拼讀混淆"
    },
    {
@@ -635,11 +639,11 @@
    }
   ],
   "hints": [
-   "先念 prince，聽聽看開頭的兩個音。",
-   "第一個音，嘴唇先閉起來再吐氣。",
-   "第二個音要捲舌，不是 l。"
+   "先聽第一個音：嘴唇要不要閉起來？",
+   "嘴唇閉起來再吐氣，喉嚨不振動。再聽第二個音。",
+   "念第二個音的時候要捲舌，舌尖不會碰到牙齒的後面。"
   ],
-  "explanation": "正確概念：prize（獎品）和 prince（王子）的開頭都是 pr\n破誤：「br」：br 是 brown 的開頭，喉嚨會振動；「pl」：pl 是 plane 的開頭，第二個音是 l；「cr」：cr 是 crab 的開頭，嘴唇不用先閉起來。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。",
+  "explanation": "正確概念：念的是 prize（獎品），開頭是 pr，和 prince（王子）一樣\n破誤：「br」：br 是 brown 的開頭，喉嚨會振動；「pl」：pl 是 plane 的開頭，第二個音不用捲舌；「cr」：cr 是 crab 的開頭，嘴唇不用先閉起來。\n回頭讀：Unit 2 Phonics（課本 pp.42–43）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 2 Phonics（課本 pp.42–43）；聽力對話與閱讀短文為自行編寫"

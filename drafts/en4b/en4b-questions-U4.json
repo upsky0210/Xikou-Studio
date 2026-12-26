@@ -560,8 +560,8 @@
   ],
   "hints": [
    "四個選項的第一個字母都是 s，要聽第二個音。",
-   "念第二個音時，嘴唇不用閉，舌尖碰到上排牙齒的後面。",
-   "它在晚上的天空裡發亮，和 storm 的開頭一樣。"
+   "念第二個音時，嘴唇不用閉，聲音從嘴巴出來，不是從鼻子。",
+   "它在晚上的天空裡發亮。第二個音和 ten 的開頭很像。"
   ],
   "explanation": "正確概念：念的是 star（星星），開頭是 st，和 storm 一樣\n破誤：「sp」：sp 開頭要閉一下嘴唇，像 spoon；「sk」：sk 開頭的第二個音在喉嚨那邊，像 sky；「sn」：sn 開頭的第二個音從鼻子出來，像 sneakers。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。",
   "verify": {
@@ -572,35 +572,36 @@
  {
   "id": "L13-Q2",
   "level": "L13",
-  "type": "發音：找出開頭不同的字",
-  "stem": "下面四個字，哪一個字的開頭和其他三個不同？可以按喇叭聽每個字。",
+  "type": "聽力：找出開頭不同的字",
+  "stem": "請聽三個英文字。哪一個字的開頭和另外兩個不同？",
   "attachment": {
-   "speakOptions": true
+   "listen": "spoon. sky. sport.",
+   "rate": 0.75
   },
-  "answer": "sky",
+  "answer": "第二個字",
   "distractors": [
    {
-    "text": "spoon",
-    "misconception": "spoon 的開頭是 sp，和另外兩個字一樣",
+    "text": "第一個字",
+    "misconception": "第一個字是 spoon，開頭和第三個字 sport 一樣，都是 sp",
     "trap": "音近混淆"
    },
    {
-    "text": "spy",
-    "misconception": "spy 的開頭是 sp，和另外兩個字一樣",
+    "text": "第三個字",
+    "misconception": "第三個字是 sport，開頭和第一個字 spoon 一樣，都是 sp",
     "trap": "音近混淆"
    },
    {
-    "text": "sport",
-    "misconception": "sport 的開頭是 sp，和另外兩個字一樣",
+    "text": "三個字都一樣",
+    "misconception": "只聽到都是 s，沒有聽出第二個字 sky 的開頭是 sk",
     "trap": "音近混淆"
    }
   ],
   "hints": [
-   "每個字都聽一次，注意 s 後面的那個音。",
-   "有三個字在 s 的後面，要閉一下嘴唇。",
-   "開頭不同的那個字，s 後面的音在喉嚨那邊。"
+   "三個字的第一個音都是 s，要聽 s 後面的那個音。",
+   "跟著念念看：s 的後面，有的要閉一下嘴唇，有的不用。",
+   "有兩個字在 s 的後面要閉嘴唇，有一個不用。不用閉的是第幾個？"
   ],
-  "explanation": "正確概念：spoon、spy、sport 的開頭都是 sp；sky 的開頭是 sk\n破誤：「spoon」：spoon 的開頭是 sp，和另外兩個字一樣；「spy」：spy 的開頭是 sp，和另外兩個字一樣；「sport」：sport 的開頭是 sp，和另外兩個字一樣。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。",
+  "explanation": "正確概念：念的是 spoon、sky、sport。spoon 和 sport 的開頭是 sp，sky 的開頭是 sk\n破誤：「第一個字」：第一個字是 spoon，開頭和第三個字 sport 一樣，都是 sp；「第三個字」：第三個字是 sport，開頭和第一個字 spoon 一樣，都是 sp；「三個字都一樣」：只聽到都是 s，沒有聽出第二個字 sky 的開頭是 sk。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 4 Phonics（課本 pp.74–75）；聽力對話與閱讀短文為自行編寫"
@@ -609,14 +610,17 @@
  {
   "id": "L13-Q3",
   "level": "L13",
-  "type": "拼讀：填入開頭的字母",
-  "stem": "「____irt」是裙子，它的開頭念起來和 ski 一樣。空格要填哪兩個字母？",
-  "attachment": null,
+  "type": "聽力：填入開頭的字母",
+  "stem": "請聽英文，你聽到的字是「裙子」。「____irt」的空格要填哪兩個字母？",
+  "attachment": {
+   "listen": "skirt",
+   "rate": 0.75
+  },
   "answer": "sk",
   "distractors": [
    {
     "text": "sh",
-    "misconception": "填 sh 是 shirt（襯衫），開頭和 ski 不一樣",
+    "misconception": "填 sh 是 shirt（襯衫），開頭只有一個音",
     "trap": "拼讀混淆"
    },
    {
@@ -631,11 +635,11 @@
    }
   ],
   "hints": [
-   "先念 ski，聽聽看開頭的兩個音。",
-   "第一個音是 s，第二個音在喉嚨那邊。",
-   "第二個音和 key 的開頭是同一個字母。"
+   "先聽開頭：是一個音，還是兩個音連在一起？",
+   "第一個音是 s。念第二個音時，嘴唇不用閉起來。",
+   "念第二個音時，舌尖不用碰牙齒，聲音在喉嚨那邊。"
   ],
-  "explanation": "正確概念：skirt（裙子）和 ski（滑雪）的開頭都是 sk；shirt 是襯衫\n破誤：「sh」：填 sh 是 shirt（襯衫），開頭和 ski 不一樣；「st」：st 是 storm 的開頭，舌尖要碰到上排牙齒的後面；「sp」：sp 是 spoon 的開頭，要閉一下嘴唇。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。",
+  "explanation": "正確概念：念的是 skirt（裙子），開頭是 sk，和 ski（滑雪）一樣；shirt 是襯衫\n破誤：「sh」：填 sh 是 shirt（襯衫），開頭只有一個音；「st」：st 是 storm 的開頭，舌尖要碰到上排牙齒的後面；「sp」：sp 是 spoon 的開頭，要閉一下嘴唇。\n回頭讀：Unit 4 Phonics（課本 pp.74–75）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 4 Phonics（課本 pp.74–75）；聽力對話與閱讀短文為自行編寫"

@@ -19,10 +19,10 @@ q('L07-Q4', '閱讀技巧：排出先後順序', '依上面的短文，Judy 去�
   [['書店 → 郵局 → 餐廳 → 公園', '順序讀錯', 'First 後面是 post office，要先去郵局'], ['郵局 → 餐廳 → 書店 → 公園', '順序讀錯', 'Next 後面是 bookstore，書店在餐廳的前面'], ['郵局 → 書店 → 公園 → 餐廳', '順序讀錯', 'After lunch 表示吃完午餐才去公園']],
   ['找出表示順序的字：First、Next、Then。', '每一個順序的字後面，接的是哪一個地方？', 'After lunch 是「午餐以後」，看看後面接了什麼地方。'],
   { concept: 'First 郵局、Next 書店、Then 餐廳吃午餐，After lunch 才去公園', ref: 'Reading Skills：Sequence（課本 pp.10–11）、Review 1（課本 pp.46–47）' });
-q('L07-Q5', '發音：找出開頭相同的一組', '哪一組的兩個字，開頭的兩個字母都相同？', null, 'glass、glue',
-  [['grass、glad', '拼讀混淆', 'grass 的開頭是 gr，glad 的開頭是 gl'], ['clean、crab', '拼讀混淆', 'clean 的開頭是 cl，crab 的開頭是 cr'], ['plane、prince', '拼讀混淆', 'plane 的開頭是 pl，prince 的開頭是 pr']],
-  ['一組一組看，每個字只看前面兩個字母。', '第一個字母都一樣，要注意第二個字母。', '小聲念念看，第二個音是 l 還是 r？兩個字要一樣。'],
-  { concept: 'glass 和 glue 的開頭都是 gl；其他三組都是一個有 l、一個有 r', ref: 'Review 1 Three in a Row（課本 p.48）' });
+q('L07-Q5', '聽力：找出開頭相同的一組', '請聽三組英文字，每組有兩個字。哪一組的兩個字，開頭的兩個音完全相同？', listen('One. grass, glad. Two. glass, glue. Three. clean, crab.', 0.75), '第二組',
+  [['第一組', '音近混淆', '第一組是 grass 和 glad，開頭是 gr 和 gl'], ['第三組', '音近混淆', '第三組是 clean 和 crab，開頭是 cl 和 cr'], ['三組都不相同', '音近混淆', '沒有聽出第二組 glass 和 glue 的開頭都是 gl']],
+  ['聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。', '每一組的第一個音都一樣，要注意第二個音：舌頭要不要捲起來？', '有一組的兩個字，第二個音都不用捲舌。是第幾組？'],
+  { concept: '第二組是 glass 和 glue，開頭都是 gl；另外兩組都是一個有 l、一個有 r', ref: 'Review 1 Three in a Row（課本 p.48）' });
 q('L07-Q6', '聽力：聽句子選意思', '請聽英文，選出意思正確的中文。', listen('My grandma is going to the hospital by taxi.', 0.9), '奶奶要搭計程車去醫院。',
   [['爺爺要搭計程車去醫院。', '音近字', '把 grandma 聽成 grandpa'], ['奶奶要搭火車去醫院。', '音近字', '聽到 t 的音，就以為是 train'], ['爺爺要搭火車去醫院。', '細節聽錯', '人和交通工具都聽錯了']],
   ['先聽是誰，再聽地點，最後聽交通工具。', '開頭的人，結尾是 ma 還是 pa？', 'by 後面的字有兩個音節。'],

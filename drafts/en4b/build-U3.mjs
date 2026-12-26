@@ -25,8 +25,8 @@ q('L08-Q5', '字彙：看情境選衣物', 'Eric 星期六要去爬山，要走�
   ['他需要的東西穿在身體的哪裡？', '找一個意思是鞋子的字。', '這個字的開頭是 sn，結尾有 s。'],
   { concept: '走長路、運動穿的鞋子是 sneakers（運動鞋）', ref: VOC });
 q('L08-Q6', '聽力：聽句子選意思', '請聽英文，選出意思正確的中文。', listen('The dress is seven hundred dollars, and the pants are five hundred dollars.', 0.85), '洋裝 700 元，長褲 500 元。',
-  [['洋裝 700 元，短褲 500 元。', '音近字', '把 pants 聽成 shorts'], ['裙子 700 元，長褲 500 元。', '音近字', '把 dress 聽成 skirt'], ['裙子 700 元，短褲 500 元。', '細節聽錯', '價錢聽對了，兩件衣物都聽錯了']],
-  ['句子說了兩件衣物，分開聽。', 'and 前面是第一件和它的價錢，後面是第二件和它的價錢。', '第一件的開頭是 dr；第二件的開頭是 p 的音。'],
+  [['洋裝 500 元，長褲 700 元。', '細節聽錯', '衣物聽對了，兩個價錢放反了'], ['裙子 700 元，短褲 500 元。', '音近字', '價錢聽對了，但是把 dress 聽成 skirt，把 pants 聽成 shorts'], ['裙子 500 元，短褲 700 元。', '細節聽錯', '衣物聽錯了，兩個價錢也放反了']],
+  ['句子說了兩件衣物，分開聽。', 'and 前面是第一件和它的價錢，後面是第二件和它的價錢。', '第一件的開頭是 dr 的音。它後面的數字，是 seven 還是 five？'],
   { concept: 'The dress is seven hundred dollars（洋裝 700 元），the pants are five hundred dollars（長褲 500 元）', ref: SE });
 q('L08-Q7', '聽力：聽短對話', '請聽對話。Bob 最後買了什麼？要付多少元？',
   listen("Bob: How much is the T-shirt, Judy? Judy: It's two hundred dollars. Bob: How much are the socks? Judy: They're ninety dollars. Bob: OK. I want the socks, please.", 0.85), '襪子，90 元',
@@ -50,8 +50,8 @@ q('L09-Q4', '文法：選出正確的句子', '下面哪一句英文完全正確
   [['How much is these shorts?', 'be 動詞混淆', 'these shorts 是複數，不能用 is'], ['How much are this shorts?', '單複數混淆', 'shorts 是複數的字，要用 these'], ['How much is this shorts?', '兩處錯誤', 'shorts 是複數的字，不能配 is 和 this']],
   ['shorts 的結尾有 s，是複數的字。', '複數的字，前面用 this 還是 these？', '複數的字，be 動詞用 is 還是 are？兩個地方都要對。'],
   { concept: 'shorts 是複數的字，前面用 these，be 動詞用 are', ref: GT });
-q('L09-Q5', '文法：為什麼用 are', '一件長褲的英文是 pants，為什麼要說「The pants are blue.」，不用 is？', null, '長褲有兩隻褲管，英文把它當成複數',
-  [['長褲比裙子長，英文把長的衣物當成複數', '文法規則混淆', '用 is 還是 are，和衣物的長短沒有關係'], ['句子說的是顏色，說顏色的時候都要用 are', '文法規則混淆', '說顏色也可以用 is，例如 The dress is blue.'], ['pants 的開頭是 p，開頭是 p 的字要用 are', '文法規則混淆', '開頭是哪一個字母，和 is、are 沒有關係']],
+q('L09-Q5', '文法：為什麼用 are', '一件長褲的英文是 pants，為什麼要說「The pants are blue.」，不用 is？', null, '長褲有兩隻褲管，當成複數，所以用 are',
+  [['pants 的字尾是 s，字尾是 s 就用 are', '文法規則混淆', 'dress 的字尾也是 s，但是要說 The dress is blue.'], ['這一句說的是衣服，說衣服就要用 are', '文法規則混淆', '裙子、洋裝也是衣服，但是用 is，例如 The skirt is red.'], ['長褲常常一次買兩件，所以要用 are', '文法規則混淆', '只有一件長褲，也要用 are，和買幾件沒有關係']],
   ['想想看 pants 和 shorts 長得有什麼一樣的地方？', '裙子說 The skirt is ...，長褲為什麼不一樣？', '數一數，一件長褲有幾個可以讓腳穿過去的地方。'],
   { concept: '長褲、短褲都有兩隻褲管，英文當成複數，所以用 are 和 they', ref: GT });
 q('L09-Q6', '聽力：聽問句選回答', '請聽問句，選出最合適的回答。', listen('How much are the sneakers?', 0.9), "They're eight hundred dollars.",
@@ -66,16 +66,16 @@ q('L09-Q7', '句型：看價目表選句子', '依上面的價目表，哪一句
 
 q('L10-Q1', '聽力：聽音辨開頭', '請聽英文，這個字的開頭是哪兩個字母？', listen('truck', 0.8), 'tr',
   [['dr', '音近混淆', 'dr 開頭時喉嚨會振動，像 drum'], ['gr', '音近混淆', 'gr 開頭是 g 的音，像 grass'], ['cr', '音近混淆', 'cr 開頭是 c 的音，像 crab']],
-  ['四個選項的第二個字母都是 r，只要聽第一個音。', '開頭的音是氣音，喉嚨不振動，舌尖在上排牙齒的後面。', '這是一種載貨的車子，和 tree 的開頭一樣。'],
+  ['四個選項的第二個字母都是 r，只要聽第一個音。', '開頭的音是氣音，喉嚨不振動，舌尖在上排牙齒的後面。', '這是一種載貨的大車子。第一個音和 ten 的開頭一樣。'],
   { concept: '念的是 truck（卡車），開頭是 tr，和 tree、train 一樣', ref: PH });
-q('L10-Q2', '發音：找出開頭不同的字', '下面四個字，哪一個字的開頭和其他三個不同？可以按喇叭聽每個字。', SAY, 'tree',
-  [['draw', '音近混淆', 'draw 的開頭是 dr，和另外兩個字一樣'], ['drum', '音近混淆', 'drum 的開頭是 dr，和另外兩個字一樣'], ['dress', '音近混淆', 'dress 的開頭是 dr，和另外兩個字一樣']],
-  ['每個字都聽一次，只注意開頭。', '有三個字的開頭是 dr，喉嚨會振動。', '開頭不同的那個字，第一個音是氣音。'],
-  { concept: 'draw、drum、dress 的開頭都是 dr；tree 的開頭是 tr', ref: PH });
-q('L10-Q3', '拼讀：填入開頭的字母', '「____agonfly」是蜻蜓，它的開頭念起來和 draw 一樣。空格要填哪兩個字母？', null, 'dr',
+q('L10-Q2', '聽力：找出開頭不同的字', '請聽三個英文字。哪一個字的開頭和另外兩個不同？', listen('tree. draw. dress.', 0.75), '第一個字',
+  [['第二個字', '音近混淆', '第二個字是 draw，開頭和第三個字 dress 一樣，都是 dr'], ['第三個字', '音近混淆', '第三個字是 dress，開頭和第二個字 draw 一樣，都是 dr'], ['三個字都一樣', '音近混淆', '沒有聽出第一個字 tree 的開頭是 tr，不是 dr']],
+  ['每個字只注意最前面的音，可以按「慢速播放」。', '把手放在喉嚨上，跟著念念看：開頭的音，有的會振動，有的是吐氣。', '有兩個字的開頭會讓喉嚨振動，有一個是吐氣的音。吐氣的是第幾個？'],
+  { concept: '念的是 tree、draw、dress。draw 和 dress 的開頭是 dr，tree 的開頭是 tr', ref: PH });
+q('L10-Q3', '聽力：填入開頭的字母', '請聽英文，你聽到的字是「蜻蜓」。「____agonfly」的空格要填哪兩個字母？', listen('dragonfly', 0.75), 'dr',
   [['tr', '拼讀混淆', 'tr 是 truck 的開頭，第一個音是氣音'], ['br', '拼讀混淆', 'br 是 brown 的開頭，嘴唇要先閉起來'], ['gr', '拼讀混淆', 'gr 是 green 的開頭，聲音從喉嚨後面發出來']],
-  ['先念 draw，聽聽看開頭的兩個音。', '第一個音，舌尖在上排牙齒的後面，喉嚨會振動。', '蜻蜓這個字的前面，和「龍」的英文一樣。'],
-  { concept: 'dragonfly（蜻蜓）和 draw（畫圖）的開頭都是 dr', ref: PH });
+  ['先聽第一個音：嘴唇要不要閉起來？喉嚨有沒有振動？', '念第一個音的時候，舌尖在上排牙齒的後面。', '第一個音和 dog 的開頭一樣，喉嚨會振動。'],
+  { concept: '念的是 dragonfly（蜻蜓），開頭是 dr，和 draw（畫圖）一樣', ref: PH });
 q('L10-Q4', '聽力：聽音選字', '請聽英文，選出你聽到的字。', listen('drum', 0.8), 'drum',
   [['truck', '音近字', '中間的母音一樣，開頭是 tr，結尾是 k 的音'], ['draw', '音近字', '開頭一樣，後面的母音不一樣'], ['train', '音近字', '開頭是 tr，中間的母音也不一樣']],
   ['先聽開頭，再聽中間的母音。', '開頭和 dress 一樣，中間的母音和 bus 一樣。', '結尾時嘴唇會閉起來。它是一種可以打的樂器。'],
@@ -91,6 +91,6 @@ q('L10-Q6', '閱讀技巧：看懂疑問詞', '讀完上面的短文，老師問
   { concept: 'How much 問價錢；What 問什麼東西，What does Sally buy? 是問 Sally 買什麼', ref: 'Reading Skills：Question Words（課本 pp.10–11）、Unit 3 Reading（課本 pp.58–59）' });
 q('L10-Q7', '故事：最後買了什麼', '這題問的是課本的故事。Amy 最後買了什麼，穿去參加 Uncle John 的婚禮？多少錢？', null, '長褲，600 元',
   [['短褲，450 元', '故事細節混淆', '媽媽說短褲不適合穿去婚禮'], ['洋裝，900 元', '故事細節混淆', 'Amy 說她不要裙子，也不要洋裝'], ['長褲，900 元', '故事細節混淆', '衣物對了，900 元是黃色洋裝的價錢']],
-  ['Amy 說她不要裙子和洋裝，短褲又不適合。', '她說 I want to wear ... to the wedding.', "最後問價錢時，回答是 They're six hundred dollars."],
+  ['Amy 說她不要裙子和洋裝，短褲又不適合。', '她說 I want to wear ... to the wedding.', '黃色洋裝是 nine hundred dollars。她最後買的，和洋裝的價錢一樣嗎？'],
   { concept: "Amy 說 I want to wear pants to the wedding.，價錢是 They're six hundred dollars.", ref: 'Unit 3 Story（課本 pp.49–51）' });
 save();

@@ -37,6 +37,9 @@ const plan = [
   [3, '九蛙傳奇', '第十二課', '日月潭九蛙疊像的故事。練形近字、句型，用故事結構說大意。'],
   [3, '單元四統整', '語文天地四', '三種想像的方法、文房四寶，還有用網路查資料。'],
 ].map(([z, name, lesson, intro], i) => ({ id: 'cn4b-' + String(i + 1).padStart(2, '0'), z, name, lesson, draft: true, intro, q: [] }));
+// 三關單元統整的第 6 題不是考主旨，用自己的標籤
+const QTAGS = { 'cn4b-04': ['寫作順序', '短文閱讀'], 'cn4b-12': ['讀報紙', '短文閱讀'], 'cn4b-16': ['查資料', '短文閱讀'] };
+for (const x of plan) if (QTAGS[x.id]) x.qTags = QTAGS[x.id];
 for (const x of plan) if (!book.levels.some((l) => l.id === x.id)) book.levels.push(x);
 book.levels.sort((a, b) => a.id.localeCompare(b.id));
 writeFileSync(file, HEAD + 'const CN4B = ' + JSON.stringify(book, null, 1) + ';\n');

@@ -128,7 +128,7 @@ figs['mk4b-03-d'] = (() => {
   let b = rect(0, 0, W, 290, '#eef6e6', 0) + road(120, T, 230, B, 20) + road(320, T, 320, B, 20) + road(560, T, 420, B, 20) + road(0, T, W, T) + road(0, B, W, B);
   b += text(56, T, '光明路', 'middle', 19) + text(56, B, '仁愛路', 'middle', 19);
   b += text(150, 148, '成功街', 'end', 18) + text(340, 146, '和平街', 'start', 18) + text(516, 148, '民生街', 'start', 18);
-  b += right(320, T + 15, 0, 270, 24) + right(320, B - 15, 0, 90, 24);
+  b += right(332, T + 15, 0, 270, 18) + right(332, B - 15, 0, 90, 18);
   return svg(W, 290, b);
 })();
 /* L04-Q1：一般四邊形 ABCD */

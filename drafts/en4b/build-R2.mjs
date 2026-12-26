@@ -19,10 +19,10 @@ q('L14-Q4', '閱讀技巧：看訂購單找細節', '看上面的訂購單回答
   [['David 的，210 元', '細節讀錯', 'David 的短褲是黑色的'], ['Wendy 的，210 元', '細節讀錯', '人對了，210 元是 David 短褲的價錢'], ['David 的，90 元', '細節讀錯', '這一列是藍色的雨傘，不是短褲']],
   ['先看懂問題：問誰的什麼東西？什麼顏色？多少錢？', '先找到 shorts，有兩列。', '兩列 shorts 裡面，哪一列是 blue？'],
   { concept: 'blue shorts 只有第一列：Wendy 買的，180 元', ref: 'Reading Skills：Find Details（課本 pp.10–11）、Review 2（課本 pp.78–79）' });
-q('L14-Q5', '發音：找出開頭相同的一組', '哪一組的兩個字，開頭的兩個字母都相同？', null, 'spoon、spin',
-  [['star、ski', '拼讀混淆', 'star 的開頭是 st，ski 的開頭是 sk'], ['train、drain', '拼讀混淆', 'train 的開頭是 tr，drain 的開頭是 dr'], ['storm、spy', '拼讀混淆', 'storm 的開頭是 st，spy 的開頭是 sp']],
-  ['一組一組看，每個字只看前面兩個字母。', '有的只差第一個字母，有的只差第二個字母。', '小聲念念看，兩個字的前兩個音都要一樣。'],
-  { concept: 'spoon 和 spin 的開頭都是 sp；其他三組的開頭都不一樣', ref: 'Review 2 Write, Read, and Play（課本 p.80）' });
+q('L14-Q5', '聽力：找出開頭相同的一組', '請聽三組英文字，每組有兩個字。哪一組的兩個字，開頭的兩個音完全相同？', listen('One. star, ski. Two. train, drain. Three. spoon, spin.', 0.75), '第三組',
+  [['第一組', '音近混淆', '第一組是 star 和 ski，開頭是 st 和 sk'], ['第二組', '音近混淆', '第二組是 train 和 drain，開頭是 tr 和 dr'], ['三組都不相同', '音近混淆', '沒有聽出第三組 spoon 和 spin 的開頭都是 sp']],
+  ['聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。', '有的組是第一個音不同，有的組是第二個音不同，兩個音都要注意。', '有一組的兩個字，s 的後面都要閉一下嘴唇。是第幾組？'],
+  { concept: '第三組是 spoon 和 spin，開頭都是 sp；另外兩組的開頭都不一樣', ref: 'Review 2 Write, Read, and Play（課本 p.80）' });
 q('L14-Q6', '聽力：聽句子選意思', '請聽英文，選出意思正確的中文。', listen("It's David's new watch. It's four hundred dollars.", 0.85), 'David 的新手錶是 400 元。',
   [['David 的新外套是 400 元。', '細節聽錯', '東西聽錯了，watch 是手錶'], ['Eric 的新手錶是 500 元。', '細節聽錯', '名字和價錢都聽錯了'], ['David 的新手錶是 500 元。', '數字混淆', '把 four 聽成 five']],
   ['先聽是誰的東西，再聽是什麼東西。', '這樣東西戴在手腕上。', '最後聽 hundred 前面的數字，是 four 還是 five？'],

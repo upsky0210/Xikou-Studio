@@ -27,11 +27,11 @@
    }
   ],
   "hints": [
-   "先數一數有幾個音節。",
-   "開頭是 b 的音，後面還有兩個音節。",
+   "先聽開頭，再聽這個字的結尾。",
+   "開頭是 b 的音，結尾的音和 happy 的結尾一樣。",
    "想想賣麵包和蛋糕的店，念念看是不是一樣。"
   ],
-  "explanation": "正確概念：念的是 bakery（麵包店），有三個音節；bank 只有一個音節\n破誤：「bank」：開頭都是 ba，沒有聽完後面的音；「bookstore」：只聽到開頭是 b 的音就選了；「park」：把開頭的 b 聽成 p。\n回頭讀：Unit 1 Vocabulary（課本 pp.20–21）。",
+  "explanation": "正確概念：念的是 bakery（麵包店），結尾的音和 happy 一樣；bank 的結尾是 k 的音\n破誤：「bank」：開頭都是 ba，沒有聽完後面的音；「bookstore」：只聽到開頭是 b 的音就選了；「park」：把開頭的 b 聽成 p。\n回頭讀：Unit 1 Vocabulary（課本 pp.20–21）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Vocabulary（課本 pp.20–21）；聽力對話與閱讀短文為自行編寫"
@@ -446,7 +446,7 @@
   "answer": "He's going to the hospital.",
   "distractors": [
    {
-    "text": "I'm going to the bookstore.",
+    "text": "I'm going to the hospital.",
     "misconception": "問的是 your brother，不是問你自己",
     "trap": "人稱混淆"
    },
@@ -466,7 +466,7 @@
    "問的是你的哥哥或弟弟，回答要用哪一個字開頭？",
    "句子的最後還有 going，問的是他正要去的地方。"
   ],
-  "explanation": "正確概念：Where is your brother going? 問他要去哪裡，回答 He's going to the hospital.\n破誤：「I'm going to the bookstore.」：問的是 your brother，不是問你自己；「He's in the bookstore.」：這是在回答他「在哪裡」，不是「要去哪裡」；「I'm in the bookstore.」：人不對，也沒有回答要去哪裡。\n回頭讀：Unit 1 Sentence A（課本 p.22）。",
+  "explanation": "正確概念：Where is your brother going? 問他要去哪裡，回答 He's going to the hospital.\n破誤：「I'm going to the hospital.」：問的是 your brother，不是問你自己；「He's in the bookstore.」：這是在回答他「在哪裡」，不是「要去哪裡」；「I'm in the bookstore.」：人不對，也沒有回答要去哪裡。\n回頭讀：Unit 1 Sentence A（課本 p.22）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Sentence A（課本 p.22）；聽力對話與閱讀短文為自行編寫"
@@ -561,7 +561,7 @@
   "hints": [
    "四個選項的第二個字母都是 l，只要聽第一個音。",
    "開頭的音，兩片嘴唇先閉起來，喉嚨會振動。",
-   "這個字是一種顏色，和 block 的開頭一樣。"
+   "這個字是一種顏色。晚上關了燈，看到的就是這個顏色。"
   ],
   "explanation": "正確概念：念的是 black（黑色的），開頭是 bl，和 block 一樣\n破誤：「pl」：pl 開頭的 p 是氣音，像 plane；「gl」：gl 開頭是 g 的音，像 glad；「cl」：cl 開頭是 c 的音，像 clean。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。",
   "verify": {
@@ -572,35 +572,36 @@
  {
   "id": "L03-Q2",
   "level": "L03",
-  "type": "發音：找出開頭不同的字",
-  "stem": "下面四個字，哪一個字的開頭和其他三個不同？可以按喇叭聽每個字。",
+  "type": "聽力：找出開頭不同的字",
+  "stem": "請聽三個英文字。哪一個字的開頭和另外兩個不同？",
   "attachment": {
-   "speakOptions": true
+   "listen": "plant. clean. play.",
+   "rate": 0.75
   },
-  "answer": "clean",
+  "answer": "第二個字",
   "distractors": [
    {
-    "text": "plane",
-    "misconception": "plane 的開頭是 pl，和另外兩個字一樣",
+    "text": "第一個字",
+    "misconception": "第一個字是 plant，開頭和第三個字 play 一樣，都是 pl",
     "trap": "音近混淆"
    },
    {
-    "text": "plant",
-    "misconception": "plant 的開頭是 pl，和另外兩個字一樣",
+    "text": "第三個字",
+    "misconception": "第三個字是 play，開頭和第一個字 plant 一樣，都是 pl",
     "trap": "音近混淆"
    },
    {
-    "text": "play",
-    "misconception": "play 的開頭是 pl，和另外兩個字一樣",
+    "text": "三個字都一樣",
+    "misconception": "沒有聽出第二個字 clean 的開頭是 cl，不是 pl",
     "trap": "音近混淆"
    }
   ],
   "hints": [
-   "每個字都聽一次，只注意開頭。",
-   "有三個字的開頭是 pl。",
-   "開頭不同的那個字，第一個音不用閉嘴唇。"
+   "每個字只注意最前面的音，可以按「慢速播放」。",
+   "跟著念念看：開頭的音，有的要先閉起嘴唇，有的不用。",
+   "有兩個字的開頭要閉嘴唇，有一個不用。不用閉的是第幾個？"
   ],
-  "explanation": "正確概念：plane、plant、play 的開頭都是 pl；clean 的開頭是 cl\n破誤：「plane」：plane 的開頭是 pl，和另外兩個字一樣；「plant」：plant 的開頭是 pl，和另外兩個字一樣；「play」：play 的開頭是 pl，和另外兩個字一樣。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。",
+  "explanation": "正確概念：念的是 plant、clean、play。plant 和 play 的開頭是 pl，clean 的開頭是 cl\n破誤：「第一個字」：第一個字是 plant，開頭和第三個字 play 一樣，都是 pl；「第三個字」：第三個字是 play，開頭和第一個字 plant 一樣，都是 pl；「三個字都一樣」：沒有聽出第二個字 clean 的開頭是 cl，不是 pl。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Phonics（課本 pp.28–29）；聽力對話與閱讀短文為自行編寫"
@@ -609,33 +610,36 @@
  {
   "id": "L03-Q3",
   "level": "L03",
-  "type": "拼讀：填入開頭的字母",
-  "stem": "「____ass」是玻璃杯，它的開頭念起來和 glad 一樣。空格要填哪兩個字母？",
-  "attachment": null,
+  "type": "聽力：填入開頭的字母",
+  "stem": "請聽英文，你聽到的字是「玻璃杯」。「____ass」的空格要填哪兩個字母？",
+  "attachment": {
+   "listen": "glass",
+   "rate": 0.75
+  },
   "answer": "gl",
   "distractors": [
    {
     "text": "cl",
-    "misconception": "填 cl 是 class（班級），開頭和 clay 一樣",
+    "misconception": "填 cl 是 class（班級），第一個音是氣音，喉嚨不振動",
     "trap": "拼讀混淆"
    },
    {
     "text": "gr",
-    "misconception": "填 gr 是 grass（草），開頭少了 l 的音",
+    "misconception": "填 gr 是 grass（草），第二個音要捲舌",
     "trap": "拼讀混淆"
    },
    {
     "text": "pl",
-    "misconception": "pl 是 plant 的開頭，和 glad 不一樣",
+    "misconception": "pl 是 plant 的開頭，第一個音要閉嘴唇",
     "trap": "拼讀混淆"
    }
   ],
   "hints": [
-   "先念 glad，聽聽看開頭的兩個音。",
-   "第一個音是 g，第二個音呢？",
-   "念第二個音的時候，舌尖要碰到上排牙齒的後面。"
+   "先聽第一個音：嘴唇要不要閉起來？喉嚨有沒有振動？",
+   "再聽第二個音：舌頭要不要捲起來？",
+   "念第二個音的時候，舌尖會碰到上排牙齒的後面，不用捲舌。"
   ],
-  "explanation": "正確概念：glass（玻璃杯）和 glad 的開頭都是 gl\n破誤：「cl」：填 cl 是 class（班級），開頭和 clay 一樣；「gr」：填 gr 是 grass（草），開頭少了 l 的音；「pl」：pl 是 plant 的開頭，和 glad 不一樣。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。",
+  "explanation": "正確概念：念的是 glass（玻璃杯），開頭是 gl，和 glad 一樣\n破誤：「cl」：填 cl 是 class（班級），第一個音是氣音，喉嚨不振動；「gr」：填 gr 是 grass（草），第二個音要捲舌；「pl」：pl 是 plant 的開頭，第一個音要閉嘴唇。\n回頭讀：Unit 1 Phonics（課本 pp.28–29）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Phonics（課本 pp.28–29）；聽力對話與閱讀短文為自行編寫"
