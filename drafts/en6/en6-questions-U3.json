@@ -29,7 +29,7 @@
     "hints": [
       "分別聽字首、母音和字尾。",
       "不要只靠中間的母音判斷。",
-      "這是一種有水的自然地點。"
+      "開頭舌尖要碰到上排牙齒的後面，結尾的音在喉嚨那邊。"
     ],
     "explanation": "正確概念：念的是 lake（湖），與 like、make、late 各有不同的聲音。\n破誤：「like」：字首字尾相同，但中間母音不同；「make」：母音相同，但字首不是 m；「late」：字首母音相同，但字尾不是 t。\n回頭讀：Unit 3 Vocabulary（課本 p.38）。",
     "verify": {
@@ -67,7 +67,7 @@
     "hints": [
       "先比較開頭，再比較中間的母音。",
       "這個字中間沒有 n 的聲音。",
-      "意思是海邊的沙灘。"
+      "母音長長的，嘴角往兩邊拉；念開頭的音時，喉嚨會振動。"
     ],
     "explanation": "正確概念：念的是 beach（海灘）；peach 是桃子，bench 是長椅，bridge 是橋。\n破誤：「peach」：把字首 b 聽成 p；「bench」：把母音聽錯，並多聽了 n 的聲音；「bridge」：將字首和結尾相近的另一個地點字混淆。\n回頭讀：Unit 3 Vocabulary（課本 p.38）。",
     "verify": {
@@ -104,8 +104,8 @@
     ],
     "hints": [
       "先聽這是單字還是兩個字的片語。",
-      "第一個字描述溫度。",
-      "這個自然地點有溫熱的水。"
+      "第一個字很短，和 not 押韻。",
+      "第二個字的開頭是 s，結尾的聲音和 sing 一樣。"
     ],
     "explanation": "正確概念：念的是 hot spring，意思是溫泉。\n破誤：「山中的森林」：把 hot spring 誤解成 forest；「流動的河流」：把溫泉與 river 這種水域混淆；「四面環水的島嶼」：把溫泉與 island 混淆。\n回頭讀：Unit 3 Vocabulary（課本 p.38）。",
     "verify": {
@@ -251,7 +251,7 @@
     "hints": [
       "先辨認每個人的名字。",
       "兩人的目的地不同，要找 Amy 的回答。",
-      "她說的地點是一座山。"
+      "聽 Amy 說的地名：最後一個字的開頭，嘴唇要先閉起來。"
     ],
     "explanation": "正確概念：原創對話：Kevin: I went to Sun Moon Lake last weekend. Where did you go, Amy? Amy: I went to Ali Mountain. Amy 去阿里山。\n破誤：「日月潭」：日月潭是 Kevin 說自己去的地點；「北投溫泉」：對話沒有說 Amy 去北投溫泉；「龜山島」：對話沒有說 Amy 去龜山島。\n回頭讀：Unit 3 Story、Vocabulary、Sentence A（課本 pp.36、38–40）。",
     "verify": {
@@ -286,7 +286,7 @@
     "hints": [
       "先看看空格前有沒有助動詞。",
       "did 已經表達過去，後面的動詞還原。",
-      "go 的原形不加字尾，也不改成 went。"
+      "想想 \"Did you like it?\" 這句話：did 後面的 like，有沒有改變樣子？"
     ],
     "explanation": "正確概念：Did you go ...? 中，did 後接原形 go。\n破誤：「went」：已使用 did，不能再使用過去式 went；「goes」：did 後不用第三人稱現在式 goes；「going」：did 後需要原形，不是 -ing 形式。\n回頭讀：Unit 3 Sentence B（課本 p.41）。",
     "verify": {
@@ -438,38 +438,38 @@
     "id": "L09-Q6",
     "level": "L09 Unit 3 句型與文法",
     "type": "聽力：聽問句選回答",
-    "stem": "請聽問句，選出最合適的回答。",
+    "stem": "請聽問句。假設你上週日去的是湖邊，哪一句回答正確？",
     "attachment": {
-      "listen": "Where did you go last Sunday?",
+      "listen": "Did you go to the beach last Sunday?",
       "rate": 0.9
     },
-    "answer": "I went to the mountain.",
+    "answer": "No, I did not. I went to the lake.",
     "distractors": [
       {
-        "text": "I went at eight o’clock.",
-        "trap": "疑問詞混淆",
-        "misconception": "回答時刻，沒有提供目的地"
+        "text": "No, I do not. I went to the lake.",
+        "trap": "簡答不一致",
+        "misconception": "問的是上週日，簡答要用 did，不能用 do"
       },
       {
-        "text": "I went with my grandparents.",
-        "trap": "疑問詞混淆",
-        "misconception": "回答同行的人，沒有提供目的地"
+        "text": "Yes, I did. I went to the lake.",
+        "trap": "對話資訊錯置",
+        "misconception": "對方問的是海灘，你去的是湖邊，不能回答 Yes"
       },
       {
-        "text": "I went last Saturday.",
-        "trap": "疑問詞混淆",
-        "misconception": "回答日期，沒有提供目的地"
+        "text": "No, I did not. I go to the lake.",
+        "trap": "時態與時間詞不合",
+        "misconception": "說上週日去的地方，要用 went，不能用 go"
       }
     ],
     "hints": [
-      "先聽疑問詞。",
-      "這個問題要求一個地點。",
-      "找出 to 後面接自然地點的回答。"
+      "先聽清楚：對方問的是哪一個地方？",
+      "對方問的地方和你去的地方一樣嗎？再決定用 Yes 還是 No。",
+      "簡答和後面補充的句子，說的都是過去的事，兩個動詞都要檢查。"
     ],
-    "explanation": "正確概念：問句是 Where did you go last Sunday?；I went to the mountain. 提供目的地。\n破誤：「I went at eight o’clock.」：回答時刻，沒有提供目的地；「I went with my grandparents.」：回答同行的人，沒有提供目的地；「I went last Saturday.」：回答日期，沒有提供目的地。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
+    "explanation": "正確概念：問句是「Did you go to the beach last Sunday?」。對方問的是海灘，你去的是湖邊，所以先回答「No, I did not.」，再用過去式 went 說出真正去的地方。\n破誤：「No, I do not. I went to the lake.」：問的是上週日，簡答要用 did，不能用 do；「Yes, I did. I went to the lake.」：對方問的是海灘，你去的是湖邊，不能回答 Yes；「No, I did not. I go to the lake.」：說上週日去的地方，要用 went，不能用 go。\n回頭讀：Unit 3 Sentence B（課本 p.41）。",
     "verify": {
       "kind": "judge",
-      "basis": "Unit 3 Sentence A（課本 p.40）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
+      "basis": "Unit 3 Sentence B（課本 p.41）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
     }
   },
   {
@@ -517,7 +517,7 @@
       "過去的行程都要用 went。",
       "森林那一列的日期是上週日。"
     ],
-    "explanation": "正確概念：紀錄顯示 Emma 上週日去森林，用 She went to the forest last Sunday.。\n破誤：「She went to the beach last Sunday.」：海灘是上週六的行程；「She goes to the forest last Sunday.」：last Sunday 要用 went，不是 goes；「She went to the forest last Saturday.」：森林是上週日的行程，不是週六。\n回頭讀：Unit 3 Vocabulary、Sentence A（課本 pp.38–40）。",
+    "explanation": "正確概念：紀錄顯示 Emma 上週日去森林，用「She went to the forest last Sunday.」。\n破誤：「She went to the beach last Sunday.」：海灘是上週六的行程；「She goes to the forest last Sunday.」：last Sunday 要用 went，不是 goes；「She went to the forest last Saturday.」：森林是上週日的行程，不是週六。\n回頭讀：Unit 3 Vocabulary、Sentence A（課本 pp.38–40）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 3 Vocabulary、Sentence A（課本 pp.38–40）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -590,7 +590,7 @@
     "hints": [
       "只比較最後的 y。",
       "先找出三個同組的字。",
-      "有一個 y 讀 [aɪ]，其餘三個是 baby 這一組的字尾音。"
+      "點每個選項聽聽看：有三個字的 y 聽起來像「伊」，剩下的是哪一個？"
     ],
     "explanation": "正確概念：sky 的 y 讀 [aɪ]；baby、puppy、sunny 是同一組字尾音，本課標成 [ɪ]（有些字典標成 [i]，用的音標系統和口音不同，聽起來都接近「伊」）。\n破誤：「baby」：baby 的字尾 y 依本課標示讀 [ɪ]，與 puppy、sunny 同組；「puppy」：puppy 的字尾 y 依本課標示讀 [ɪ]，與 baby、sunny 同組；「sunny」：sunny 的字尾 y 依本課標示讀 [ɪ]，與 baby、puppy 同組。\n回頭讀：Unit 3 Phonics／Sound It Out（課本 p.46）。",
     "verify": {
@@ -625,7 +625,7 @@
     "hints": [
       "先看 y 在哪個位置。",
       "本題要找與 fly、sky 同組的字。",
-      "單音節 cry 的結尾 y 符合這組。"
+      "數數看每個字有幾個音節，再念出每個字的 y，和 fly 比一比。"
     ],
     "explanation": "正確概念：cry 的 y 讀 [aɪ]，與 fly、sky 同組。\n破誤：「yellow」：yellow 的字首 y 讀 [j]；「puppy」：puppy 的字尾 y 依本課標示讀 [ɪ]；「sunny」：sunny 的字尾 y 依本課標示讀 [ɪ]。\n回頭讀：Unit 3 Phonics／Sound It Out（課本 p.46）。",
     "verify": {
@@ -662,8 +662,8 @@
     ],
     "hints": [
       "這些字的最後一個母音相同，請比較字首。",
-      "先聽有沒有 s 開頭的聲音。",
-      "這個字的意思是天空。"
+      "四個字的開頭都是兩個音連在一起，先聽第一個音。",
+      "第一個音是牙齒輕輕合起來，吹出嘶嘶的氣音。"
     ],
     "explanation": "正確概念：念的是 sky，字首與 fly、cry、dry 不同，字尾 y 讀 [aɪ]。\n破誤：「fly」：母音相同，但開頭的聲音不同；「cry」：只注意相同的 y 讀音，忽略開頭；「dry」：把字首聽成 dry 的開頭。\n回頭讀：Unit 3 Phonics／Sound It Out、Word Bank（課本 p.46）。",
     "verify": {
@@ -737,7 +737,7 @@
     "hints": [
       "向前找 there 前面最近的地點。",
       "注意故事中的移動順序。",
-      "拍照前一句說她們午餐後去了湖邊。"
+      "把 there 換成每一個地點，放回句子裡讀讀看，前後接得起來嗎？"
     ],
     "explanation": "正確概念：there 承接前一句的 a lake，指湖邊。\n破誤：「河邊」：這是午餐地點，但拍照句前已移動到湖邊；「森林裡的樹下」：這是較早的地點，拍照前已換地方；「祖父母家裡」：祖父母家不是拍照前出現的地點。\n回頭讀：Unit 3 Reading Skills：Reference（課本 p.5）；Reading／Reference（課本 p.45）。",
     "verify": {

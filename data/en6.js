@@ -1,5 +1,5 @@
 // 國小全科練習平台 — en6（六上英語・康軒 Wonder World 9）
-// 題目：Codex 依「國小練習平台-英語題庫規劃書-Codex.md」編寫（drafts/en6/en6-questions-*.json），Claude Code 2026-11-09 審核後組裝上架；15 關仍為 draft，待老師抽驗。
+// 題目：Codex 依「國小練習平台-英語題庫規劃書-Codex.md」編寫（drafts/en6/en6-questions-*.json），Claude Code 2026-11-09 審核後組裝上架；2026-11-20 老師取消草稿，15 關全部開放。
 // zones：主題地名（回憶校園、時光鐘塔、旅行湖島、問路街角、節慶廣場），unit 是課本單元名；terrain 對應 js/3d/landmarks.js。
 // levels[].q 為位置陣列：[題幹, 正解, [干擾x3], [提示x3], 詳解, 附件?]；聽力附件 {listen, rate?, speakOptions?} 由瀏覽器英語語音朗讀（js/ui.js 的 Say）。
 const EN6 = {
@@ -55,7 +55,7 @@ const EN6 = {
      [
       "先聽動作，再聽句尾的時間。",
       "句尾的時間是 yesterday、last night 還是 every day？",
-      "說的是昨天做的事，煮的是晚餐。"
+      "把聽到的句子分成三段：做了什麼、吃的是什麼、什麼時候。一段一段和選項比對。"
      ],
      "正確概念：念的是 I cooked dinner yesterday.（我昨天煮了晚餐）。-ed 在句子裡常念得很輕，要靠句尾的 yesterday 判斷是過去的事。\n破誤：「I cook dinner every day.」：句尾說的是 yesterday，不是 every day；說的是昨天做過的事；「I cooked dinner last night.」：動作相同，但把 yesterday 聽成 last night；「I cooked dessert yesterday.」：時間相同，但把晚餐 dinner 聽成甜點 dessert。\n回頭讀：Unit 1 Vocabulary、Sentence A（課本 pp.10–12）。",
      {
@@ -73,8 +73,8 @@ const EN6 = {
      ],
      [
       "先聽動詞後面看的東西。",
-      "電視、電影、音樂劇、球賽，聽清楚是哪一個。",
-      "整個片語是在說看了一部電影。"
+      "四個選項的動詞都一樣，只要比較後面的東西。",
+      "最後一個字有兩個音節，開頭的嘴唇要先閉起來。"
      ],
      "正確概念：念的是 watched a movie（看了電影），不是 watched TV、watched a musical 或 watched a basketball game。\n破誤：「watched TV」：動詞相同，但把電影聽成電視；「watched a musical」：只聽到最後一字相近的開頭，就把電影聽成音樂劇；「watched a basketball game」：動詞相同，但把電影聽成籃球比賽。\n回頭讀：Unit 1 Vocabulary（課本 pp.10–11）。",
      {
@@ -93,7 +93,7 @@ const EN6 = {
      [
       "注意動作後面接的是什麼。",
       "同一個動詞可搭配運動、遊戲或樂器。",
-      "這裡說的是一種用嘴吹奏的樂器。"
+      "最後一個字比較長，有三個音節，重音在中間。"
      ],
      "正確概念：念的是 played the recorder，意思是吹直笛。\n破誤：「打籃球」：只聽出 played，沒有辨認後面的樂器；「玩線上遊戲」：把 played 後的名詞當成 online games；「聽音樂」：把演奏樂器和聆聽音樂混為一談。\n回頭讀：Unit 1 Vocabulary、More Words（課本 pp.10–11、15）。",
      {
@@ -142,7 +142,7 @@ const EN6 = {
      [
       "分別注意動作和時間。",
       "先確認是在說今天還是已過去的一天。",
-      "說話者昨天帶狗出去散步。"
+      "再聽一次動作那個字：-ed 前面的音是 k，還是 sh？"
      ],
      "正確概念：句子是 I walked the dog yesterday.，意思是我昨天遛狗。\n破誤：「今天遛狗」：動作相同，但把昨天聽成今天；「昨天洗狗」：把 walked 誤聽為 washed，動作不同；「昨晚看電影」：把遛狗換成別的本課活動，時間也不同。\n回頭讀：Unit 1 Vocabulary、Sentence A（課本 pp.10–12）。",
      {
@@ -161,7 +161,7 @@ const EN6 = {
      [
       "先分清楚兩個說話者。",
       "留意被問到的人如何回答。",
-      "她做的是去探望家人。"
+      "先說話的人講的是自己做的事；題目問的人，答案在最後一句。"
      ],
      "正確概念：原創對話：Kevin: I cleaned the room yesterday. What did you do, Amy? Amy: I visited my grandparents. Amy 探望祖父母，打掃房間的是 Kevin。\n破誤：「打掃房間」：這是 Kevin 說自己做的事；「看了一部電影」：對話沒有說 Amy 看電影；「吹奏直笛」：把本課另一個活動套到 Amy 身上。\n回頭讀：Unit 1 Vocabulary、Sentence A（課本 pp.10–12）。",
      {
@@ -266,7 +266,7 @@ const EN6 = {
       "肯定簡答要使用與問句相同的助動詞。",
       "對過去動作的肯定簡答，要用過去式。"
      ],
-     "正確概念：問句是 Did you water the flowers last Friday?；肯定回答是 Yes, I did.。\n破誤：「Yes, I do.」：把過去問句回答成現在式；「Yes, I am.」：問的是動作，不是 be 動詞句；「Yes, I does.」：I 不搭配 does，且時間不是現在。\n回頭讀：Unit 1 Sentence B（課本 p.13）；More Words（課本 p.15）。",
+     "正確概念：問句是「Did you water the flowers last Friday?」，肯定回答用「Yes, I did.」。\n破誤：「Yes, I do.」：把過去問句回答成現在式；「Yes, I am.」：問的是動作，不是 be 動詞句；「Yes, I does.」：I 不搭配 does，且時間不是現在。\n回頭讀：Unit 1 Sentence B（課本 p.13）；More Words（課本 p.15）。",
      {
       "listen": "Did you water the flowers last Friday?",
       "rate": 0.9
@@ -285,7 +285,7 @@ const EN6 = {
       "活動和時間都要符合紀錄，動詞也要用過去式。",
       "昨天的活動是煮晚餐。"
      ],
-     "正確概念：紀錄中的昨天是 cooked dinner，因此用 Amy cooked dinner yesterday.。\n破誤：「Amy watched a movie yesterday.」：把上週五的活動移到昨天；「Amy cooks dinner yesterday.」：昨天已經過去，不能用 cooks；「Amy cooked dinner last Friday.」：把煮晚餐的日期改成上週五。\n回頭讀：Unit 1 Vocabulary、Grammar Tips（課本 pp.10–13）。",
+     "正確概念：紀錄中的昨天是 cooked dinner，因此用「Amy cooked dinner yesterday.」。\n破誤：「Amy watched a movie yesterday.」：把上週五的活動移到昨天；「Amy cooks dinner yesterday.」：昨天已經過去，不能用 cooks；「Amy cooked dinner last Friday.」：把煮晚餐的日期改成上週五。\n回頭讀：Unit 1 Vocabulary、Grammar Tips（課本 pp.10–13）。",
      {
       "t": [
        [
@@ -333,19 +333,19 @@ const EN6 = {
      }
     ],
     [
-     "哪一個單字的 -ed 讀音和另外三個不同？可點播選項比較。",
-     "wanted",
+     "點播選項聽聽看，哪一個字念起來只有一個音節？",
+     "cleaned",
      [
       "listened",
-      "played",
-      "rained"
+      "wanted",
+      "visited"
      ],
      [
-      "只比較字尾，不要比較字首。",
-      "點每個選項聽聽看，字尾有沒有多出一個音節。",
-      "三個讀 [d]，另一個多一個音節，讀 [ɪd]。"
+      "點每個選項，跟著念一次，一個音節拍一下手。",
+      "-ed 不一定會多一個音節，不要用字母的多少來猜。",
+      "哪一個字從頭到尾只拍了一下？"
      ],
-     "正確概念：want 以 t 結尾，wanted 的 -ed 讀 [ɪd]，多一個音節；其餘三字都讀 [d]。\n破誤：「listened」：listened 的 -ed 讀 [d]，與 played、rained 同組；「played」：played 的 -ed 讀 [d]，與 listened、rained 同組；「rained」：rained 的 -ed 讀 [d]，與 listened、played 同組。\n回頭讀：Unit 1 Phonics／Sound It Out（課本 p.18）。",
+     "正確概念：cleaned 的 -ed 讀 [d]，直接接在 clean 後面，沒有多出音節，所以整個字只有一個音節。\n破誤：「listened」：listened 有兩個音節，-ed 沒有多出音節，但 listen 本身就有兩個；「wanted」：want 以 t 結尾，加 -ed 後多一個音節，一共兩個；「visited」：visit 本身有兩個音節，加 -ed 後再多一個，一共三個。\n回頭讀：Unit 1 Phonics／Sound It Out（課本 p.18）；Vocabulary（課本 pp.10–11）。",
      {
       "speakOptions": true
      }
@@ -361,7 +361,7 @@ const EN6 = {
      [
       "先看原形動詞最後的聲音。",
       "原形以 t 或 d 結尾，加 -ed 後會多一個音節。",
-      "visit 的最後一個音符合這個條件。"
+      "把每個字的 -ed 拿掉，看看原形最後一個音是什麼。"
      ],
      "正確概念：visited 的 -ed 讀 [ɪd]，與 landed、shouted 同組。\n破誤：「listened」：listen 結尾不是 t 或 d，listened 的 -ed 讀 [d]；「watched」：watched 的 -ed 讀 [t]，不多一個音節；「played」：played 的 -ed 讀 [d]，不是 [ɪd]。\n回頭讀：Unit 1 Phonics（課本 p.18）。"
     ],
@@ -376,7 +376,7 @@ const EN6 = {
      [
       "先聽開頭，再聽字尾。",
       "這些字很相近，不能只靠母音判斷。",
-      "開頭沒有多加一個 t 音，意思與下雨有關。"
+      "開頭是捲舌的音，前面沒有多一個音；字尾先聽到 n 的鼻音。"
      ],
      "正確概念：念的是 rained，字首是 r，字尾 -ed 讀 [d]。\n破誤：「stayed」：兩字的 -ed 都讀 [d]，但字首不同；rained 的尾端是 [n] 再接 [d]，stayed 是母音後直接接 [d]；「played」：母音相近，但沒有聽清楚字首；「trained」：多聽了開頭的 t 音。\n回頭讀：Unit 1 Phonics／Sound It Out、Word Bank（課本 p.18）。",
      {
@@ -474,7 +474,7 @@ const EN6 = {
      [
       "聽完兩個字再選。",
       "第二個字的開頭與母音都要核對。",
-      "這個片語是在說去購物。"
+      "第一個字的結尾聽得到 nt；第二個字的母音，嘴巴張得比較開。"
      ],
      "正確概念：念的是 went shopping，表示去購物，went 是 go 的過去式。\n破誤：「went swimming」：只聽到開頭 went 和字尾 -ing，沒有區分中間動作；「went shipping」：把 shopping 的母音聽成 shipping 的母音；「go shopping」：將 went 聽成原形 go。\n回頭讀：Unit 2 Vocabulary（課本 p.23）。",
      {
@@ -493,7 +493,7 @@ const EN6 = {
      [
       "先辨認家事的對象。",
       "兩種家事都可用 did，但後面的名詞不同。",
-      "這裡要清洗的是衣物。"
+      "後面的字有兩個音節，開頭是 l 的音。"
      ],
      "正確概念：念的是 did the laundry，意思是洗衣服。\n破誤：「清洗碗盤」：把 laundry 誤認成 dishes；「打掃房間」：把洗衣和打掃房間這兩種家事混淆；「外出購物」：把 did the laundry 和 went shopping 混淆。\n回頭讀：Unit 2 Vocabulary（課本 p.22）。",
      {
@@ -511,8 +511,8 @@ const EN6 = {
      ],
      [
       "先確認要清洗哪一種東西。",
-      "dishes 在這個片語中是碗盤。",
-      "選用 did 加上清洗碗盤的片語。"
+      "有兩個家事片語都用 did，差別在後面的名詞。",
+      "想一想：吃完晚餐以後，餐桌上留下什麼東西要洗？英文是哪一個字？"
      ],
      "正確概念：did the dishes 表示洗碗，did the laundry 則表示洗衣服。\n破誤：「did the laundry」：這是洗衣服，清洗的對象不同；「cleaned the room」：這是打掃房間，不是洗碗；「had breakfast」：這是吃早餐，不是餐後清洗碗盤。\n回頭讀：Unit 2 Vocabulary（課本 p.22）。"
     ],
@@ -685,7 +685,7 @@ const EN6 = {
       "昨天的活動要使用過去式。",
       "十點那一列是洗衣服。"
      ],
-     "正確概念：表格記錄昨天十點洗衣服，用 He did the laundry at ten.。\n破誤：「He went swimming at ten.」：游泳時間是四點，不是十點；「He does the laundry at ten.」：紀錄是昨天的事，應用 did；「He had dinner at four.」：晚餐時間是六點，不是四點。\n回頭讀：Unit 2 Vocabulary、Sentence A（課本 pp.22–24）。",
+     "正確概念：表格記錄昨天十點洗衣服，用「He did the laundry at ten.」。\n破誤：「He went swimming at ten.」：游泳時間是四點，不是十點；「He does the laundry at ten.」：紀錄是昨天的事，應用 did；「He had dinner at four.」：晚餐時間是六點，不是四點。\n回頭讀：Unit 2 Vocabulary、Sentence A（課本 pp.22–24）。",
      {
       "t": [
        [
@@ -728,7 +728,7 @@ const EN6 = {
      [
       "注意字尾前的母音。",
       "本課分成兩個主要字尾組合，別只聽最後的鼻音。",
-      "這個字和 long 的字尾同組。"
+      "跟著念念看：念中間的母音時，嘴巴有沒有變圓？"
      ],
      "正確概念：念的是 strong，最後三個字母是 ong。\n破誤：「-ing」：把母音聽成 king 那一組；「-ink」：把母音和最後的鼻音誤聽成 ink；「-ang」：將中間母音誤聽成 sang 的母音。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
      {
@@ -737,37 +737,42 @@ const EN6 = {
      }
     ],
     [
-     "哪個字的母音和另外三個不同？可點播選項比較。",
-     "sing",
+     "請聽三個英文字。哪一個字的字尾聲音和另外兩個不同？",
+     "第二個字",
      [
-      "long",
-      "strong",
-      "wrong"
+      "第一個字",
+      "第三個字",
+      "三個字都一樣"
      ],
      [
-      "先分組，不必比較字首。",
-      "三個字都有相同的字尾組合。",
-      "找出唯一的 -ing 字。"
+      "每個字只注意後半段的聲音，可以按「慢速播放」。",
+      "最後的鼻音都很像，要比較鼻音前面的母音。",
+      "有兩個字念母音時，嘴巴比較圓。另一個是第幾個字？"
      ],
-     "正確概念：sing 屬於 -ing；long、strong、wrong 屬於 -ong，母音不同。\n破誤：「long」：long 與 strong、wrong 都屬於 -ong；「strong」：strong 與 long、wrong 的母音相同；「wrong」：wrong 與 long、strong 都屬於 -ong。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
+     "正確概念：念的是 long、king、strong。long 和 strong 的字尾是 -ong，king 的字尾是 -ing，母音不同。\n破誤：「第一個字」：第一個字是 long，字尾和第三個字 strong 一樣；「第三個字」：第三個字是 strong，字尾和第一個字 long 一樣；「三個字都一樣」：只聽到最後相同的鼻音，沒有比較前面的母音。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
      {
-      "speakOptions": true
+      "listen": "long. king. strong.",
+      "rate": 0.8
      }
     ],
     [
-     "哪個字和 \"king\" 有相同的字尾讀音？",
-     "ring",
+     "請聽三個英文字。哪一個字的字尾聲音和 king 一樣？",
+     "第三個字",
      [
-      "long",
-      "strong",
-      "wrong"
+      "第一個字",
+      "第二個字",
+      "三個字都不是"
      ],
      [
-      "比較字尾的字母組合。",
-      "要找母音和最後的音都相同的字。",
-      "king 的字尾是 -ing。"
+      "先自己念 king，記住後半段的聲音。",
+      "念 king 的母音時，嘴角往兩邊拉，嘴巴不會變圓。",
+      "聽一個字，就跟著念一次。哪一個字和 king 押韻？"
      ],
-     "正確概念：ring 與 king 都以 -ing 結尾，字尾讀音相同。\n破誤：「long」：long 屬於 -ong，不和 king 押韻；「strong」：strong 的母音屬於 -ong 那一組；「wrong」：wrong 的字尾是 -ong，不是 -ing。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。"
+     "正確概念：念的是 wrong、long、ring。ring 和 king 的字尾都是 -ing，讀音相同；wrong 和 long 的字尾是 -ong。\n破誤：「第一個字」：第一個字是 wrong，字尾是 -ong，不和 king 押韻；「第二個字」：第二個字是 long，字尾是 -ong，不和 king 押韻；「三個字都不是」：沒有聽出第三個字 ring 和 king 押韻。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
+     {
+      "listen": "wrong. long. ring.",
+      "rate": 0.8
+     }
     ],
     [
      "請聽單字，選出正確的拼字。",
@@ -780,7 +785,7 @@ const EN6 = {
      [
       "四個選項的字尾很像，先聽字首。",
       "不要只靠 -ing 作答。",
-      "這個字的意思是國王。"
+      "開頭的音在喉嚨那邊，只有吐氣，喉嚨不振動。"
      ],
      "正確概念：念的是 king，和 ring、sing、wing 的字首不同。\n破誤：「ring」：字尾相同，但字首不同；「sing」：只聽出 -ing，忽略字首不是 s；「wing」：只比較字尾，沒有辨認開頭的子音。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
      {
@@ -859,7 +864,7 @@ const EN6 = {
      [
       "先找家人的稱呼。",
       "parents 和 grandparents 代表不同輩分。",
-      "探望的動作要用 visit 的過去式。"
+      "把每個片語分成「動作」和「人或東西」，兩部分都要符合中文。"
      ],
      "正確概念：visited my grandparents 表示探望我的祖父母。\n破誤：「played the recorder at home」：這是在家吹直笛，沒有探望家人；「cooked dinner with my parents」：這是和父母煮晚餐，不是探望祖父母；「watched a movie with my sister」：這是和妹妹看電影，人物和活動都不同。\n回頭讀：Unit 1 Vocabulary（課本 pp.10–11）；Review 1 Sentence Review（課本 p.31）。"
     ],
@@ -891,7 +896,7 @@ const EN6 = {
       "過去問句用 did 加原形。",
       "cook 不要再加 -ed。"
      ],
-     "正確概念：Did you cook dinner yesterday? 同時符合過去時間與 did 後接原形的規則。\n破誤：「Did you cooked dinner yesterday?」：did 後應接原形 cook；「Do you cook dinner yesterday?」：yesterday 的問句要用 Did；「Does you cook dinner yesterday?」：you 不用 Does，且時態也不對。\n回頭讀：Unit 1 Sentence B（課本 p.13）；Review 1 Sentence Review（課本 p.31）。"
+     "正確概念：「Did you cook dinner yesterday?」用 did 表示過去，後面的 cook 用原形，兩個地方都正確。\n破誤：「Did you cooked dinner yesterday?」：did 後應接原形 cook；「Do you cook dinner yesterday?」：yesterday 的問句要用 Did；「Does you cook dinner yesterday?」：you 不用 Does，且時態也不對。\n回頭讀：Unit 1 Sentence B（課本 p.13）；Review 1 Sentence Review（課本 p.31）。"
     ],
     [
      "要回答 \"What time did you have lunch?\"，哪一句最合適？",
@@ -909,19 +914,23 @@ const EN6 = {
      "正確概念：I had lunch at twelve. 表示十二點吃了午餐。\n破誤：「I have lunch at twelve yesterday.」：yesterday 需要 had，不能用 have；「I had lunch with my grandparents.」：只回答和誰吃，沒有回答時刻；「I had lunch in the kitchen.」：只回答地點，沒有回答幾點。\n回頭讀：Unit 2 Sentence A（課本 p.24）；Review 1（課本 p.31）。"
     ],
     [
-     "哪一組的兩個字有相同的字尾讀音？（動詞比較 -ed；其他字比較最後三個字母。）",
-     "sing / ring",
+     "請聽三組英文字，每組有兩個字。哪一組的兩個字，字尾的聲音相同？",
+     "第二組",
      [
-      "long / king",
-      "played / cooked",
-      "visited / watched"
+      "第一組",
+      "第三組",
+      "三組都不相同"
      ],
      [
-      "每組要比較指定的字尾。",
-      "-ed 有三種讀音；-ing 和 -ong 也不能混為一組。",
-      "找兩個都以 -ing 結尾的字。"
+      "聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。",
+      "有一組要比較 -ed 的聲音，聽聽看是不是兩個字都多一個音節。",
+      "一組一組跟著念，哪一組的兩個字念起來押韻？"
      ],
-     "正確概念：sing 與 ring 的 -ing 相同；另外三組各自有不同的指定字尾讀音。\n破誤：「long / king」：-ong 和 -ing 的母音不同；「played / cooked」：played 的 -ed 讀 [d]，cooked 讀 [t]；「visited / watched」：visited 的 -ed 讀 [ɪd]，watched 讀 [t]。\n回頭讀：Review 1 Phonics Review（課本 p.34）。"
+     "正確概念：第二組是 sing、ring，字尾都是 -ing，聲音相同；第一組是 long、king，第三組是 visited、watched，字尾的聲音都不同。\n破誤：「第一組」：第一組是 long、king，-ong 和 -ing 的母音不同；「第三組」：第三組是 visited、watched，visited 的 -ed 讀 [ɪd]，watched 讀 [t]；「三組都不相同」：沒有聽出第二組的 sing、ring 字尾都是 -ing。\n回頭讀：Review 1 Phonics Review（課本 p.34）。",
+     {
+      "listen": "One. long, king. Two. sing, ring. Three. visited, watched.",
+      "rate": 0.8
+     }
     ],
     [
      "請聽句子，說話者昨天做了哪一件事？",
@@ -953,7 +962,7 @@ const EN6 = {
      [
       "先分辨問話者和回答者。",
       "題目只問 Emma，不要選另一個人的活動。",
-      "她說的活動是在家看某種節目。"
+      "Emma 的回答有兩件事：她人在哪裡，又做了什麼？兩件都要對。"
      ],
      "正確概念：原創對話：Kevin: I went shopping yesterday. What did you do, Emma? Emma: I stayed at home and watched TV. Emma 在家看電視。\n破誤：「外出去購物」：把 Kevin 做的活動套到 Emma 身上；「在家洗衣服」：對話沒有說 Emma 洗衣服；「外出去游泳」：Emma 說待在家，沒有說去游泳。\n回頭讀：Unit 2 More Words（課本 p.27）；Review 1 Listening Skill（課本 pp.32–33）。",
      {
@@ -981,7 +990,7 @@ const EN6 = {
      [
       "分別聽字首、母音和字尾。",
       "不要只靠中間的母音判斷。",
-      "這是一種有水的自然地點。"
+      "開頭舌尖要碰到上排牙齒的後面，結尾的音在喉嚨那邊。"
      ],
      "正確概念：念的是 lake（湖），與 like、make、late 各有不同的聲音。\n破誤：「like」：字首字尾相同，但中間母音不同；「make」：母音相同，但字首不是 m；「late」：字首母音相同，但字尾不是 t。\n回頭讀：Unit 3 Vocabulary（課本 p.38）。",
      {
@@ -1000,7 +1009,7 @@ const EN6 = {
      [
       "先比較開頭，再比較中間的母音。",
       "這個字中間沒有 n 的聲音。",
-      "意思是海邊的沙灘。"
+      "母音長長的，嘴角往兩邊拉；念開頭的音時，喉嚨會振動。"
      ],
      "正確概念：念的是 beach（海灘）；peach 是桃子，bench 是長椅，bridge 是橋。\n破誤：「peach」：把字首 b 聽成 p；「bench」：把母音聽錯，並多聽了 n 的聲音；「bridge」：將字首和結尾相近的另一個地點字混淆。\n回頭讀：Unit 3 Vocabulary（課本 p.38）。",
      {
@@ -1018,8 +1027,8 @@ const EN6 = {
      ],
      [
       "先聽這是單字還是兩個字的片語。",
-      "第一個字描述溫度。",
-      "這個自然地點有溫熱的水。"
+      "第一個字很短，和 not 押韻。",
+      "第二個字的開頭是 s，結尾的聲音和 sing 一樣。"
      ],
      "正確概念：念的是 hot spring，意思是溫泉。\n破誤：「山中的森林」：把 hot spring 誤解成 forest；「流動的河流」：把溫泉與 river 這種水域混淆；「四面環水的島嶼」：把溫泉與 island 混淆。\n回頭讀：Unit 3 Vocabulary（課本 p.38）。",
      {
@@ -1087,7 +1096,7 @@ const EN6 = {
      [
       "先辨認每個人的名字。",
       "兩人的目的地不同，要找 Amy 的回答。",
-      "她說的地點是一座山。"
+      "聽 Amy 說的地名：最後一個字的開頭，嘴唇要先閉起來。"
      ],
      "正確概念：原創對話：Kevin: I went to Sun Moon Lake last weekend. Where did you go, Amy? Amy: I went to Ali Mountain. Amy 去阿里山。\n破誤：「日月潭」：日月潭是 Kevin 說自己去的地點；「北投溫泉」：對話沒有說 Amy 去北投溫泉；「龜山島」：對話沒有說 Amy 去龜山島。\n回頭讀：Unit 3 Story、Vocabulary、Sentence A（課本 pp.36、38–40）。",
      {
@@ -1115,7 +1124,7 @@ const EN6 = {
      [
       "先看看空格前有沒有助動詞。",
       "did 已經表達過去，後面的動詞還原。",
-      "go 的原形不加字尾，也不改成 went。"
+      "想想 \"Did you like it?\" 這句話：did 後面的 like，有沒有改變樣子？"
      ],
      "正確概念：Did you go ...? 中，did 後接原形 go。\n破誤：「went」：已使用 did，不能再使用過去式 went；「goes」：did 後不用第三人稱現在式 goes；「going」：did 後需要原形，不是 -ing 形式。\n回頭讀：Unit 3 Sentence B（課本 p.41）。"
     ],
@@ -1180,21 +1189,21 @@ const EN6 = {
      "正確概念：went 搭配 last week，表達上週已經發生的行程。\n破誤：「I go to the island last week.」：last week 是過去，不能用 go；「I went to the island every week.」：every week 是每週，不是題目指定的上週；「I go to the island every weekend.」：表示每週末的習慣，不是上週的一次行程。\n回頭讀：Unit 3 Sentence A（課本 p.40）。"
     ],
     [
-     "請聽問句，選出最合適的回答。",
-     "I went to the mountain.",
+     "請聽問句。假設你上週日去的是湖邊，哪一句回答正確？",
+     "No, I did not. I went to the lake.",
      [
-      "I went at eight o’clock.",
-      "I went with my grandparents.",
-      "I went last Saturday."
+      "No, I do not. I went to the lake.",
+      "Yes, I did. I went to the lake.",
+      "No, I did not. I go to the lake."
      ],
      [
-      "先聽疑問詞。",
-      "這個問題要求一個地點。",
-      "找出 to 後面接自然地點的回答。"
+      "先聽清楚：對方問的是哪一個地方？",
+      "對方問的地方和你去的地方一樣嗎？再決定用 Yes 還是 No。",
+      "簡答和後面補充的句子，說的都是過去的事，兩個動詞都要檢查。"
      ],
-     "正確概念：問句是 Where did you go last Sunday?；I went to the mountain. 提供目的地。\n破誤：「I went at eight o’clock.」：回答時刻，沒有提供目的地；「I went with my grandparents.」：回答同行的人，沒有提供目的地；「I went last Saturday.」：回答日期，沒有提供目的地。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
+     "正確概念：問句是「Did you go to the beach last Sunday?」。對方問的是海灘，你去的是湖邊，所以先回答「No, I did not.」，再用過去式 went 說出真正去的地方。\n破誤：「No, I do not. I went to the lake.」：問的是上週日，簡答要用 did，不能用 do；「Yes, I did. I went to the lake.」：對方問的是海灘，你去的是湖邊，不能回答 Yes；「No, I did not. I go to the lake.」：說上週日去的地方，要用 went，不能用 go。\n回頭讀：Unit 3 Sentence B（課本 p.41）。",
      {
-      "listen": "Where did you go last Sunday?",
+      "listen": "Did you go to the beach last Sunday?",
       "rate": 0.9
      }
     ],
@@ -1211,7 +1220,7 @@ const EN6 = {
       "過去的行程都要用 went。",
       "森林那一列的日期是上週日。"
      ],
-     "正確概念：紀錄顯示 Emma 上週日去森林，用 She went to the forest last Sunday.。\n破誤：「She went to the beach last Sunday.」：海灘是上週六的行程；「She goes to the forest last Sunday.」：last Sunday 要用 went，不是 goes；「She went to the forest last Saturday.」：森林是上週日的行程，不是週六。\n回頭讀：Unit 3 Vocabulary、Sentence A（課本 pp.38–40）。",
+     "正確概念：紀錄顯示 Emma 上週日去森林，用「She went to the forest last Sunday.」。\n破誤：「She went to the beach last Sunday.」：海灘是上週六的行程；「She goes to the forest last Sunday.」：last Sunday 要用 went，不是 goes；「She went to the forest last Saturday.」：森林是上週日的行程，不是週六。\n回頭讀：Unit 3 Vocabulary、Sentence A（課本 pp.38–40）。",
      {
       "t": [
        [
@@ -1269,7 +1278,7 @@ const EN6 = {
      [
       "只比較最後的 y。",
       "先找出三個同組的字。",
-      "有一個 y 讀 [aɪ]，其餘三個是 baby 這一組的字尾音。"
+      "點每個選項聽聽看：有三個字的 y 聽起來像「伊」，剩下的是哪一個？"
      ],
      "正確概念：sky 的 y 讀 [aɪ]；baby、puppy、sunny 是同一組字尾音，本課標成 [ɪ]（有些字典標成 [i]，用的音標系統和口音不同，聽起來都接近「伊」）。\n破誤：「baby」：baby 的字尾 y 依本課標示讀 [ɪ]，與 puppy、sunny 同組；「puppy」：puppy 的字尾 y 依本課標示讀 [ɪ]，與 baby、sunny 同組；「sunny」：sunny 的字尾 y 依本課標示讀 [ɪ]，與 baby、puppy 同組。\n回頭讀：Unit 3 Phonics／Sound It Out（課本 p.46）。",
      {
@@ -1287,7 +1296,7 @@ const EN6 = {
      [
       "先看 y 在哪個位置。",
       "本題要找與 fly、sky 同組的字。",
-      "單音節 cry 的結尾 y 符合這組。"
+      "數數看每個字有幾個音節，再念出每個字的 y，和 fly 比一比。"
      ],
      "正確概念：cry 的 y 讀 [aɪ]，與 fly、sky 同組。\n破誤：「yellow」：yellow 的字首 y 讀 [j]；「puppy」：puppy 的字尾 y 依本課標示讀 [ɪ]；「sunny」：sunny 的字尾 y 依本課標示讀 [ɪ]。\n回頭讀：Unit 3 Phonics／Sound It Out（課本 p.46）。"
     ],
@@ -1301,8 +1310,8 @@ const EN6 = {
      ],
      [
       "這些字的最後一個母音相同，請比較字首。",
-      "先聽有沒有 s 開頭的聲音。",
-      "這個字的意思是天空。"
+      "四個字的開頭都是兩個音連在一起，先聽第一個音。",
+      "第一個音是牙齒輕輕合起來，吹出嘶嘶的氣音。"
      ],
      "正確概念：念的是 sky，字首與 fly、cry、dry 不同，字尾 y 讀 [aɪ]。\n破誤：「fly」：母音相同，但開頭的聲音不同；「cry」：只注意相同的 y 讀音，忽略開頭；「dry」：把字首聽成 dry 的開頭。\n回頭讀：Unit 3 Phonics／Sound It Out、Word Bank（課本 p.46）。",
      {
@@ -1339,7 +1348,7 @@ const EN6 = {
      [
       "向前找 there 前面最近的地點。",
       "注意故事中的移動順序。",
-      "拍照前一句說她們午餐後去了湖邊。"
+      "把 there 換成每一個地點，放回句子裡讀讀看，前後接得起來嗎？"
      ],
      "正確概念：there 承接前一句的 a lake，指湖邊。\n破誤：「河邊」：這是午餐地點，但拍照句前已移動到湖邊；「森林裡的樹下」：這是較早的地點，拍照前已換地方；「祖父母家裡」：祖父母家不是拍照前出現的地點。\n回頭讀：Unit 3 Reading Skills：Reference（課本 p.5）；Reading／Reference（課本 p.45）。",
      {
@@ -1381,7 +1390,7 @@ const EN6 = {
      [
       "先聽第一個字的母音。",
       "再聽第二個字的開頭與結尾。",
-      "這個場所販售茶飲，尾端沒有複數音。"
+      "第一個字的母音長長的，嘴角往兩邊拉；第二個字念到嘴唇閉起來就停住。"
      ],
      "正確概念：念的是 tea shop（茶店），不是 toy shop、tea shops 或 sweet shop。\n破誤：「toy shop」：字尾相同，但將 tea 的母音聽成 toy；「tea shops」：多聽了 shops 最後的 s 音；「sweet shop」：只聽出相近的長母音和 shop，忽略第一個字的開頭與尾音。\n回頭讀：Unit 4 Vocabulary（課本 pp.50–51）。",
      {
@@ -1417,9 +1426,9 @@ const EN6 = {
       "附近的便利商店"
      ],
      [
-      "先聽前面的交通名稱。",
-      "後面的字表示車站。",
-      "前面是捷運常用的三個英文字母。"
+      "把整個片語聽完，再想它是什麼地方。",
+      "前面的部分是一個單字，還是一個一個字母念出來的？",
+      "後面的字有兩個音節，開頭是 st 的音。"
      ],
      "正確概念：念的是 MRT station，意思是捷運站。\n破誤：「公車站牌」：把 MRT station 與 bus stop 混淆；「科學博物館」：將交通場所與 science museum 混淆；「附近的便利商店」：把 MRT station 與 convenience store 混淆。\n回頭讀：Unit 4 Vocabulary（課本 p.50）；Story（課本 p.48）。",
      {
@@ -1438,7 +1447,7 @@ const EN6 = {
      [
       "先想可以借書、閱讀的地方。",
       "買書的店和借書的地方不同。",
-      "圖書館的單字以 l 開頭。"
+      "把四個地方分成兩類：去買東西的，和不是去買東西的。"
      ],
      "正確概念：library 是圖書館，課本 Reminder 收錄此場所字。\n破誤：「bookstore」：bookstore 是書店，不是圖書館；「hospital」：hospital 是醫院，不是圖書館；「supermarket」：supermarket 是超級市場，不是圖書館。\n回頭讀：Unit 4 Reminder（課本 p.51）。"
     ],
@@ -1453,7 +1462,7 @@ const EN6 = {
      [
       "注意她要借書還是買書。",
       "buy 表示購買，要找販售書籍的場所。",
-      "場所名稱中包含 book。"
+      "她想把書留在家裡，不用還。哪一個地方的書可以這樣？"
      ],
      "正確概念：bookstore 是書店，符合購書帶回家保存的情境。\n破誤：「MRT station」：捷運站是交通場所，不是專門買書的店；「sports center」：運動中心不是專門販售書籍的場所；「library」：圖書館通常借閱書籍；題目說 buy，表示購買。\n回頭讀：Unit 4 Reminder、More Words（課本 pp.51、55）。"
     ],
@@ -1468,7 +1477,7 @@ const EN6 = {
      [
       "先聽兩個場所，再聽它們的關係。",
       "分辨是在同側旁邊，還是隔街對面。",
-      "聽到的是茶店和賣書場所相鄰。"
+      "再聽一次中間的片語：是 next to，還是 across from？"
      ],
      "正確概念：句子是 The tea shop is next to the bookstore.，茶店在書店旁邊。\n破誤：「茶店在書店對面」：把 next to 誤解為 across from；「茶店在公園旁邊」：位置關係相同，但把 bookstore 換成 park；「茶店在醫院對面」：場所和位置關係都與句子不同。\n回頭讀：Unit 4 Vocabulary、Reminder、Sentence A（課本 pp.50–52）。",
      {
@@ -1530,7 +1539,7 @@ const EN6 = {
      [
       "注意 between 後面有兩個場所。",
       "表示在兩者之間，要用固定的連接方式。",
-      "使用 between A and B。"
+      "between 後面要說出兩個場所。中文說「甲和乙之間」，「和」用哪一個英文字？"
      ],
      "正確概念：between A and B 表示在 A 與 B 之間。\n破誤：「to」：把 next to 的 to 移到 between 的搭配中；「from」：把 across from 的 from 移到 between 的搭配中；「on」：on 用於街道位置，不能連接 between 後的兩個場所。\n回頭讀：Unit 4 Sentence A／Grammar Tips（課本 p.52）。"
     ],
@@ -1621,7 +1630,7 @@ const EN6 = {
       "簡答的主詞和動詞要配合原問句。",
       "一個場所用 it，be 動詞要和問句一致。"
      ],
-     "正確概念：問句是 Is the bakery across from the hospital?；肯定簡答用 Yes, it is.。\n破誤：「Yes, I did.」：把現在場所的問句當成自己過去做事的問句；「Yes, it does.」：Is 開頭的問句要用 is 回答，不是 does；「Yes, they are.」：題目問單一場所，不能用複數 they are。\n回頭讀：Unit 4 Sentence B（課本 p.53）；Reminder（課本 p.51）。",
+     "正確概念：問句是「Is the bakery across from the hospital?」，肯定簡答用「Yes, it is.」。\n破誤：「Yes, I did.」：把現在場所的問句當成自己過去做事的問句；「Yes, it does.」：Is 開頭的問句要用 is 回答，不是 does；「Yes, they are.」：題目問單一場所，不能用複數 they are。\n回頭讀：Unit 4 Sentence B（課本 p.53）；Reminder（課本 p.51）。",
      {
       "listen": "Is the bakery across from the hospital?",
       "rate": 0.9
@@ -1690,8 +1699,8 @@ const EN6 = {
      ],
      [
       "先忽略字首字尾，只比較母音。",
-      "本課 al、au、aw 的例字有相同的母音。",
-      "找出本課 al 組的例字。"
+      "跟著念念看：念母音時，嘴巴是扁扁的，還是圓圓的？",
+      "把每個選項的字也念一遍，哪一個字的嘴型和聽到的字一樣？"
      ],
      "正確概念：念的是 lawn，aw 的母音與 talk 的 al 相同。本題比較讀音，不要求單靠聲音區分同音的 al、au、aw 拼法。\n破誤：「sky 的 y」：sky 的 y 讀 [aɪ]，與聽到的母音不同；「sing 的 i」：把聽到的母音誤認成 sing 的母音；「cake 的 a」：把聽到的母音誤認成 cake 的母音。\n回頭讀：Unit 4 Phonics／Sound It Out（課本 p.58）；Unit 2 Phonics（課本 p.30）；Unit 3 Phonics（課本 p.46）。",
      {
@@ -1700,21 +1709,22 @@ const EN6 = {
      }
     ],
     [
-     "哪個字的母音和另外三個不同？可點播選項比較。",
-     "draw",
+     "請聽三個英文字。哪一個字的母音和另外兩個不同？",
+     "第一個字",
      [
-      "fly",
-      "cry",
-      "sky"
+      "第二個字",
+      "第三個字",
+      "三個字都一樣"
      ],
      [
-      "先找三個母音相同的字。",
-      "三個是前一單元的 y 字尾例字。",
-      "剩下的字屬於本課 aw 組。"
+      "每個字只注意最後的母音，可以按「慢速播放」。",
+      "跟著念念看：嘴型從頭到尾都一樣，還是會改變？",
+      "有兩個字念到最後，嘴角會往兩邊拉。另一個是第幾個字？"
      ],
-     "正確概念：draw 的 aw 母音不同於 fly、cry、sky 的 [aɪ]。\n破誤：「fly」：fly 的 y 讀 [aɪ]，與 cry、sky 相同；「cry」：cry 的 y 讀 [aɪ]，與 fly、sky 相同；「sky」：sky 的 y 讀 [aɪ]，與 fly、cry 相同。\n回頭讀：Unit 4 Phonics（課本 p.58）；Unit 3 Phonics（課本 p.46）。",
+     "正確概念：念的是 draw、fly、sky。draw 的 aw 母音和 fly、sky 的 [aɪ] 不同。\n破誤：「第二個字」：第二個字是 fly，y 讀 [aɪ]，和第三個字 sky 相同；「第三個字」：第三個字是 sky，y 讀 [aɪ]，和第二個字 fly 相同；「三個字都一樣」：沒有聽出 draw 的 aw 和 [aɪ] 是不同的母音。\n回頭讀：Unit 4 Phonics（課本 p.58）；Unit 3 Phonics（課本 p.46）。",
      {
-      "speakOptions": true
+      "listen": "draw. fly. sky.",
+      "rate": 0.8
      }
     ],
     [
@@ -1727,8 +1737,8 @@ const EN6 = {
      ],
      [
       "字母拼法不同，也可能有相同的讀音。",
-      "本課把 al、au、aw 放在一起比較。",
-      "找出 au 組的例字。"
+      "先念 walk，注意念中間母音時的嘴型。",
+      "把四個選項也念念看，哪一個字念母音時的嘴型和 walk 一樣？"
      ],
      "正確概念：sauce 的 au 與 walk 的 al 有相同的母音，是本課的拼讀重點。\n破誤：「sunny」：sunny 的 u 及字尾 y 都不是本課 al 的母音；「ring」：ring 的母音屬於 -ing 組，不同於 walk；「sky」：sky 的 y 讀 [aɪ]，與 walk 的母音不同。\n回頭讀：Unit 4 Phonics／Sound It Out（課本 p.58）。"
     ],
@@ -1743,7 +1753,7 @@ const EN6 = {
      [
       "這些字很相近，先比較開頭。",
       "別只靠相似的母音和最後的音判斷。",
-      "這個字表示說話。"
+      "念開頭的音時，舌尖頂在上排牙齒後面，短短放開，喉嚨不振動。"
      ],
      "正確概念：念的是 talk；與 walk、chalk、fork 的開頭不同。\n破誤：「walk」：母音和字尾相同，但字首不是 w；「chalk」：忽略字首和 talk 不同；「fork」：只聽相近母音與字尾，忽略字首及其他聲音。\n回頭讀：Unit 4 Phonics／Sound It Out（課本 p.58）。",
      {
@@ -1798,7 +1808,7 @@ const EN6 = {
      [
       "回想故事最後，誰認出了長者。",
       "他們原本正要去一位朋友家。",
-      "那位朋友的名字以 E 開頭。"
+      "誰會叫這位長者 \"Grandpa\"？想想他們正要去誰的家。"
      ],
      "正確概念：Emma 認出長者並叫他 Grandpa，呼應 A Small World 的情節。Grandpa 可指爺爺或外公，此題只考人物辨認。\n破誤：「Amy」：把同行的 Amy 誤認為叫出 Grandpa 的孩子；「Kevin」：把幫忙帶路的 Kevin 誤當成長者的家人；「Boka」：把同行的 Boka 誤當成長者的家人。\n回頭讀：Unit 4 Story（課本 p.49）。"
     ]
@@ -1821,8 +1831,8 @@ const EN6 = {
      ],
      [
       "先判斷中文地名的水域類型。",
-      "河流的英文是 river。",
-      "這個名稱前面還有表示愛的英文。"
+      "看每個英文地名的最後一個字，它說明了這是哪一種地方。",
+      "把中文地名拆成兩個字，想想各自的英文是什麼。"
      ],
      "正確概念：Love River 是課本出現的愛河英文名稱。\n破誤：「Sun Moon Lake」：這是日月潭，是湖的名稱；「Guishan Island」：這是龜山島，是島的名稱；「Beitou Hot Springs」：這是北投溫泉，不是河流名稱。\n回頭讀：Unit 3 Vocabulary（課本 pp.38–39）；Review 2 Sentence Review（課本 p.59）。"
     ],
@@ -1836,8 +1846,8 @@ const EN6 = {
      ],
      [
       "先判斷場所是商店、博物館還是車站。",
-      "store 表示商店，前面的字可區分種類。",
-      "找出本課便利商店的完整名稱。"
+      "看每個名稱的最後一個字：哪些是賣東西的地方？",
+      "賣東西的地方不只一個。前面的字說的是賣什麼，還是「方便」？"
      ],
      "正確概念：convenience store 是便利商店。\n破誤：「science museum」：這是科學博物館，不是便利商店；「MRT station」：這是捷運站，不是商店；「tea shop」：這是茶店，不是便利商店。\n回頭讀：Unit 4 Vocabulary（課本 p.50）；Review 2（課本 pp.59–61）。"
     ],
@@ -1851,7 +1861,7 @@ const EN6 = {
      ],
      [
       "先檢查時間詞，再看助動詞。",
-      "過去地點問句用 Where did you ...?。",
+      "問過去去了哪裡，助動詞要用過去式。",
       "did 後要接原形 go。"
      ],
      "正確概念：Where did you go last Sunday? 正確詢問上週日去的地點。\n破誤：「Where did you went last Sunday?」：did 後應用 go，不是 went；「Where do you go last Sunday?」：last Sunday 的過去問句要用 did；「Where does you go last Sunday?」：you 不用 does，且時態應是過去。\n回頭讀：Unit 3 Sentence A（課本 p.40）；Review 2（課本 p.60）。"
@@ -1914,11 +1924,11 @@ const EN6 = {
      [
       "先聽回答是肯定還是否定。",
       "真正的地點在後面的補充句。",
-      "她去了有許多樹木的地方。"
+      "對話裡有兩個地點：一個是被問到的，一個是她自己說的。分開記下來。"
      ],
-     "正確概念：原創對話：Amy: Did you go to the lake last Friday, Emma? Emma: No, I did not. I went to the forest. Emma 去森林，沒有去湖邊。\n破誤：「湖邊」：湖是被問到而否定的地點；「海灘」：對話沒有說 Emma 去海灘；「溫泉」：對話沒有說 Emma 去溫泉。\n回頭讀：Unit 3 Sentence B（課本 p.41）；Review 2（課本 p.60）。",
+     "正確概念：原創對話：Kevin: Did you go to the lake last Friday, Emma? Emma: No, I did not. I went to the forest. Emma 去森林，沒有去湖邊。\n破誤：「湖邊」：湖是被問到而否定的地點；「海灘」：對話沒有說 Emma 去海灘；「溫泉」：對話沒有說 Emma 去溫泉。\n回頭讀：Unit 3 Sentence B（課本 p.41）；Review 2（課本 p.60）。",
      {
-      "listen": "Amy: Did you go to the lake last Friday, Emma? Emma: No, I did not. I went to the forest.",
+      "listen": "Kevin: Did you go to the lake last Friday, Emma? Emma: No, I did not. I went to the forest.",
       "rate": 0.9
      }
     ],
@@ -1961,7 +1971,7 @@ const EN6 = {
      [
       "聽完整個月份名稱。",
       "比較音節數與最後的母音。",
-      "這個月份是六月之後的一個月。"
+      "這個字有兩個音節，重音在後面那個音節。"
      ],
      "正確概念：念的是 July（七月）；June 是六月，January 是一月，February 是二月。\n破誤：「June」：把相似開頭的六月與七月混淆；「January」：只聽字首 j，沒有分辨後續音節；「February」：只注意字尾相似，沒有聽清開頭。\n回頭讀：Culture & Festivals：月份（課本 pp.64–66）。",
      {
@@ -1980,7 +1990,7 @@ const EN6 = {
      [
       "先比較這些相近的月份字。",
       "不要只看共同的 -ber 字尾。",
-      "一年最後一個月的英文以 D 開頭。"
+      "把這四個月份照順序排一排，哪一個排在最後面？"
      ],
      "正確概念：December 是十二月；September、October、November 分別是九、十、十一月。\n破誤：「September」：September 是九月，不能只看共同的字尾；「November」：November 是十一月，比十二月早一個月；「October」：October 是十月，不是十二月。\n回頭讀：Culture & Festivals：月份（課本 pp.66–67）。"
     ],

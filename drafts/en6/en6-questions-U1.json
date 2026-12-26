@@ -29,7 +29,7 @@
     "hints": [
       "先聽動作，再聽句尾的時間。",
       "句尾的時間是 yesterday、last night 還是 every day？",
-      "說的是昨天做的事，煮的是晚餐。"
+      "把聽到的句子分成三段：做了什麼、吃的是什麼、什麼時候。一段一段和選項比對。"
     ],
     "explanation": "正確概念：念的是 I cooked dinner yesterday.（我昨天煮了晚餐）。-ed 在句子裡常念得很輕，要靠句尾的 yesterday 判斷是過去的事。\n破誤：「I cook dinner every day.」：句尾說的是 yesterday，不是 every day；說的是昨天做過的事；「I cooked dinner last night.」：動作相同，但把 yesterday 聽成 last night；「I cooked dessert yesterday.」：時間相同，但把晚餐 dinner 聽成甜點 dessert。\n回頭讀：Unit 1 Vocabulary、Sentence A（課本 pp.10–12）。",
     "verify": {
@@ -66,8 +66,8 @@
     ],
     "hints": [
       "先聽動詞後面看的東西。",
-      "電視、電影、音樂劇、球賽，聽清楚是哪一個。",
-      "整個片語是在說看了一部電影。"
+      "四個選項的動詞都一樣，只要比較後面的東西。",
+      "最後一個字有兩個音節，開頭的嘴唇要先閉起來。"
     ],
     "explanation": "正確概念：念的是 watched a movie（看了電影），不是 watched TV、watched a musical 或 watched a basketball game。\n破誤：「watched TV」：動詞相同，但把電影聽成電視；「watched a musical」：只聽到最後一字相近的開頭，就把電影聽成音樂劇；「watched a basketball game」：動詞相同，但把電影聽成籃球比賽。\n回頭讀：Unit 1 Vocabulary（課本 pp.10–11）。",
     "verify": {
@@ -105,7 +105,7 @@
     "hints": [
       "注意動作後面接的是什麼。",
       "同一個動詞可搭配運動、遊戲或樂器。",
-      "這裡說的是一種用嘴吹奏的樂器。"
+      "最後一個字比較長，有三個音節，重音在中間。"
     ],
     "explanation": "正確概念：念的是 played the recorder，意思是吹直笛。\n破誤：「打籃球」：只聽出 played，沒有辨認後面的樂器；「玩線上遊戲」：把 played 後的名詞當成 online games；「聽音樂」：把演奏樂器和聆聽音樂混為一談。\n回頭讀：Unit 1 Vocabulary、More Words（課本 pp.10–11、15）。",
     "verify": {
@@ -213,7 +213,7 @@
     "hints": [
       "分別注意動作和時間。",
       "先確認是在說今天還是已過去的一天。",
-      "說話者昨天帶狗出去散步。"
+      "再聽一次動作那個字：-ed 前面的音是 k，還是 sh？"
     ],
     "explanation": "正確概念：句子是 I walked the dog yesterday.，意思是我昨天遛狗。\n破誤：「今天遛狗」：動作相同，但把昨天聽成今天；「昨天洗狗」：把 walked 誤聽為 washed，動作不同；「昨晚看電影」：把遛狗換成別的本課活動，時間也不同。\n回頭讀：Unit 1 Vocabulary、Sentence A（課本 pp.10–12）。",
     "verify": {
@@ -251,7 +251,7 @@
     "hints": [
       "先分清楚兩個說話者。",
       "留意被問到的人如何回答。",
-      "她做的是去探望家人。"
+      "先說話的人講的是自己做的事；題目問的人，答案在最後一句。"
     ],
     "explanation": "正確概念：原創對話：Kevin: I cleaned the room yesterday. What did you do, Amy? Amy: I visited my grandparents. Amy 探望祖父母，打掃房間的是 Kevin。\n破誤：「打掃房間」：這是 Kevin 說自己做的事；「看了一部電影」：對話沒有說 Amy 看電影；「吹奏直笛」：把本課另一個活動套到 Amy 身上。\n回頭讀：Unit 1 Vocabulary、Sentence A（課本 pp.10–12）。",
     "verify": {
@@ -466,7 +466,7 @@
       "肯定簡答要使用與問句相同的助動詞。",
       "對過去動作的肯定簡答，要用過去式。"
     ],
-    "explanation": "正確概念：問句是 Did you water the flowers last Friday?；肯定回答是 Yes, I did.。\n破誤：「Yes, I do.」：把過去問句回答成現在式；「Yes, I am.」：問的是動作，不是 be 動詞句；「Yes, I does.」：I 不搭配 does，且時間不是現在。\n回頭讀：Unit 1 Sentence B（課本 p.13）；More Words（課本 p.15）。",
+    "explanation": "正確概念：問句是「Did you water the flowers last Friday?」，肯定回答用「Yes, I did.」。\n破誤：「Yes, I do.」：把過去問句回答成現在式；「Yes, I am.」：問的是動作，不是 be 動詞句；「Yes, I does.」：I 不搭配 does，且時間不是現在。\n回頭讀：Unit 1 Sentence B（課本 p.13）；More Words（課本 p.15）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 1 Sentence B（課本 p.13）；More Words（課本 p.15）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -517,7 +517,7 @@
       "活動和時間都要符合紀錄，動詞也要用過去式。",
       "昨天的活動是煮晚餐。"
     ],
-    "explanation": "正確概念：紀錄中的昨天是 cooked dinner，因此用 Amy cooked dinner yesterday.。\n破誤：「Amy watched a movie yesterday.」：把上週五的活動移到昨天；「Amy cooks dinner yesterday.」：昨天已經過去，不能用 cooks；「Amy cooked dinner last Friday.」：把煮晚餐的日期改成上週五。\n回頭讀：Unit 1 Vocabulary、Grammar Tips（課本 pp.10–13）。",
+    "explanation": "正確概念：紀錄中的昨天是 cooked dinner，因此用「Amy cooked dinner yesterday.」。\n破誤：「Amy watched a movie yesterday.」：把上週五的活動移到昨天；「Amy cooks dinner yesterday.」：昨天已經過去，不能用 cooks；「Amy cooked dinner last Friday.」：把煮晚餐的日期改成上週五。\n回頭讀：Unit 1 Vocabulary、Grammar Tips（課本 pp.10–13）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 1 Vocabulary、Grammar Tips（課本 pp.10–13）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -564,38 +564,38 @@
   {
     "id": "L03-Q2",
     "level": "L03 Unit 1 發音與閱讀",
-    "type": "發音：選出讀音不同的字",
-    "stem": "哪一個單字的 -ed 讀音和另外三個不同？可點播選項比較。",
+    "type": "發音：數音節",
+    "stem": "點播選項聽聽看，哪一個字念起來只有一個音節？",
     "attachment": {
       "speakOptions": true
     },
-    "answer": "wanted",
+    "answer": "cleaned",
     "distractors": [
       {
         "text": "listened",
         "trap": "-ed 讀音混淆",
-        "misconception": "listened 的 -ed 讀 [d]，與 played、rained 同組"
+        "misconception": "listened 有兩個音節，-ed 沒有多出音節，但 listen 本身就有兩個"
       },
       {
-        "text": "played",
+        "text": "wanted",
         "trap": "-ed 讀音混淆",
-        "misconception": "played 的 -ed 讀 [d]，與 listened、rained 同組"
+        "misconception": "want 以 t 結尾，加 -ed 後多一個音節，一共兩個"
       },
       {
-        "text": "rained",
+        "text": "visited",
         "trap": "-ed 讀音混淆",
-        "misconception": "rained 的 -ed 讀 [d]，與 listened、played 同組"
+        "misconception": "visit 本身有兩個音節，加 -ed 後再多一個，一共三個"
       }
     ],
     "hints": [
-      "只比較字尾，不要比較字首。",
-      "點每個選項聽聽看，字尾有沒有多出一個音節。",
-      "三個讀 [d]，另一個多一個音節，讀 [ɪd]。"
+      "點每個選項，跟著念一次，一個音節拍一下手。",
+      "-ed 不一定會多一個音節，不要用字母的多少來猜。",
+      "哪一個字從頭到尾只拍了一下？"
     ],
-    "explanation": "正確概念：want 以 t 結尾，wanted 的 -ed 讀 [ɪd]，多一個音節；其餘三字都讀 [d]。\n破誤：「listened」：listened 的 -ed 讀 [d]，與 played、rained 同組；「played」：played 的 -ed 讀 [d]，與 listened、rained 同組；「rained」：rained 的 -ed 讀 [d]，與 listened、played 同組。\n回頭讀：Unit 1 Phonics／Sound It Out（課本 p.18）。",
+    "explanation": "正確概念：cleaned 的 -ed 讀 [d]，直接接在 clean 後面，沒有多出音節，所以整個字只有一個音節。\n破誤：「listened」：listened 有兩個音節，-ed 沒有多出音節，但 listen 本身就有兩個；「wanted」：want 以 t 結尾，加 -ed 後多一個音節，一共兩個；「visited」：visit 本身有兩個音節，加 -ed 後再多一個，一共三個。\n回頭讀：Unit 1 Phonics／Sound It Out（課本 p.18）；Vocabulary（課本 pp.10–11）。",
     "verify": {
       "kind": "judge",
-      "basis": "Unit 1 Phonics／Sound It Out（課本 p.18）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
+      "basis": "Unit 1 Phonics／Sound It Out（課本 p.18）；Vocabulary（課本 pp.10–11）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
     }
   },
   {
@@ -625,7 +625,7 @@
     "hints": [
       "先看原形動詞最後的聲音。",
       "原形以 t 或 d 結尾，加 -ed 後會多一個音節。",
-      "visit 的最後一個音符合這個條件。"
+      "把每個字的 -ed 拿掉，看看原形最後一個音是什麼。"
     ],
     "explanation": "正確概念：visited 的 -ed 讀 [ɪd]，與 landed、shouted 同組。\n破誤：「listened」：listen 結尾不是 t 或 d，listened 的 -ed 讀 [d]；「watched」：watched 的 -ed 讀 [t]，不多一個音節；「played」：played 的 -ed 讀 [d]，不是 [ɪd]。\n回頭讀：Unit 1 Phonics（課本 p.18）。",
     "verify": {
@@ -663,7 +663,7 @@
     "hints": [
       "先聽開頭，再聽字尾。",
       "這些字很相近，不能只靠母音判斷。",
-      "開頭沒有多加一個 t 音，意思與下雨有關。"
+      "開頭是捲舌的音，前面沒有多一個音；字尾先聽到 n 的鼻音。"
     ],
     "explanation": "正確概念：念的是 rained，字首是 r，字尾 -ed 讀 [d]。\n破誤：「stayed」：兩字的 -ed 都讀 [d]，但字首不同；rained 的尾端是 [n] 再接 [d]，stayed 是母音後直接接 [d]；「played」：母音相近，但沒有聽清楚字首；「trained」：多聽了開頭的 t 音。\n回頭讀：Unit 1 Phonics／Sound It Out、Word Bank（課本 p.18）。",
     "verify": {

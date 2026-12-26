@@ -94,7 +94,7 @@ figs['mn6-12-q2'] = (() => {
   let b = shaded(ringSector(cx, cy, R, r, 0, 90));
   b += `<path d="${sector(cx, cy, r, 0, 90)}" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
   b += rightAngle(cx, cy) + text(cx + r / 2, cy + 20, '6 公分') + text(cx - 8, cy - R / 2, '10 公分', 'end');
-  b += line(cx, cy, cx, cy - R) + line(cx, cy, cx + R, cy);
+  b += line(cx, cy - r, cx, cy - R) + line(cx + r, cy, cx + R, cy);   // 內圈那一段留虛線
   return svg(280, 240, b);
 })();
 

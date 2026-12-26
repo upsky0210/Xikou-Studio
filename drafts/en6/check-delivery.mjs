@@ -32,7 +32,8 @@ const required=['id','level','type','stem','attachment','answer','distractors','
 const longest=[],ties=[],tooLong=[],passages=[];
 const len=s=>[...s.replace(/\s/g,'')].length;
 const vocab=[1,4,8,11],grammar=[2,5,9,12],reading=[3,6,10,13];
-const listenExpected=l=>vocab.includes(l)?[1,2,3,6,7]:grammar.includes(l)?[6]:reading.includes(l)?[1,4]:l===15?[1,7]:[6,7];
+// 2026-12-26：第 6、7、13 關的發音題（06-Q2、Q3、07-Q5、13-Q2）改成用聽的，聽力題位置跟著改
+const listenExpected=l=>l===6?[1,2,3,4]:l===7?[5,6,7]:l===13?[1,2,4]:vocab.includes(l)?[1,2,3,6,7]:grammar.includes(l)?[6]:reading.includes(l)?[1,4]:l===15?[1,7]:[6,7];
 for(let l=1;l<=15;l++){
  const tag=`L${String(l).padStart(2,'0')}`;
  const qs=all.filter(q=>q.id.startsWith(tag+'-'));
@@ -45,7 +46,7 @@ for(let l=1;l<=15;l++){
   assert(JSON.stringify(p5)===JSON.stringify(p6),tag+' Q5／Q6 短文附件不同');
   const count=p5.passage.trim().split(/\s+/).length;
   assert(count>=50&&count<=90,tag+' 短文字數超出 50–90');
-  assert(qs[1].attachment?.speakOptions===true,tag+' Q2 沒有選項點播');
+  if(l!==6&&l!==13)assert(qs[1].attachment?.speakOptions===true,tag+' Q2 沒有選項點播');
   passages.push(`${tag}：${count} 字`);
  }
  rows.push([tag,listening.length,qs.map(q=>q.verify.basis.match(/課本 p{1,2}\.([^）]+)/g)?.join('；')).join('；')]);

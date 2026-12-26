@@ -29,7 +29,7 @@
     "hints": [
       "先聽第一個字的母音。",
       "再聽第二個字的開頭與結尾。",
-      "這個場所販售茶飲，尾端沒有複數音。"
+      "第一個字的母音長長的，嘴角往兩邊拉；第二個字念到嘴唇閉起來就停住。"
     ],
     "explanation": "正確概念：念的是 tea shop（茶店），不是 toy shop、tea shops 或 sweet shop。\n破誤：「toy shop」：字尾相同，但將 tea 的母音聽成 toy；「tea shops」：多聽了 shops 最後的 s 音；「sweet shop」：只聽出相近的長母音和 shop，忽略第一個字的開頭與尾音。\n回頭讀：Unit 4 Vocabulary（課本 pp.50–51）。",
     "verify": {
@@ -103,9 +103,9 @@
       }
     ],
     "hints": [
-      "先聽前面的交通名稱。",
-      "後面的字表示車站。",
-      "前面是捷運常用的三個英文字母。"
+      "把整個片語聽完，再想它是什麼地方。",
+      "前面的部分是一個單字，還是一個一個字母念出來的？",
+      "後面的字有兩個音節，開頭是 st 的音。"
     ],
     "explanation": "正確概念：念的是 MRT station，意思是捷運站。\n破誤：「公車站牌」：把 MRT station 與 bus stop 混淆；「科學博物館」：將交通場所與 science museum 混淆；「附近的便利商店」：把 MRT station 與 convenience store 混淆。\n回頭讀：Unit 4 Vocabulary（課本 p.50）；Story（課本 p.48）。",
     "verify": {
@@ -140,7 +140,7 @@
     "hints": [
       "先想可以借書、閱讀的地方。",
       "買書的店和借書的地方不同。",
-      "圖書館的單字以 l 開頭。"
+      "把四個地方分成兩類：去買東西的，和不是去買東西的。"
     ],
     "explanation": "正確概念：library 是圖書館，課本 Reminder 收錄此場所字。\n破誤：「bookstore」：bookstore 是書店，不是圖書館；「hospital」：hospital 是醫院，不是圖書館；「supermarket」：supermarket 是超級市場，不是圖書館。\n回頭讀：Unit 4 Reminder（課本 p.51）。",
     "verify": {
@@ -175,7 +175,7 @@
     "hints": [
       "注意她要借書還是買書。",
       "buy 表示購買，要找販售書籍的場所。",
-      "場所名稱中包含 book。"
+      "她想把書留在家裡，不用還。哪一個地方的書可以這樣？"
     ],
     "explanation": "正確概念：bookstore 是書店，符合購書帶回家保存的情境。\n破誤：「MRT station」：捷運站是交通場所，不是專門買書的店；「sports center」：運動中心不是專門販售書籍的場所；「library」：圖書館通常借閱書籍；題目說 buy，表示購買。\n回頭讀：Unit 4 Reminder、More Words（課本 pp.51、55）。",
     "verify": {
@@ -213,7 +213,7 @@
     "hints": [
       "先聽兩個場所，再聽它們的關係。",
       "分辨是在同側旁邊，還是隔街對面。",
-      "聽到的是茶店和賣書場所相鄰。"
+      "再聽一次中間的片語：是 next to，還是 across from？"
     ],
     "explanation": "正確概念：句子是 The tea shop is next to the bookstore.，茶店在書店旁邊。\n破誤：「茶店在書店對面」：把 next to 誤解為 across from；「茶店在公園旁邊」：位置關係相同，但把 bookstore 換成 park；「茶店在醫院對面」：場所和位置關係都與句子不同。\n回頭讀：Unit 4 Vocabulary、Reminder、Sentence A（課本 pp.50–52）。",
     "verify": {
@@ -321,7 +321,7 @@
     "hints": [
       "注意 between 後面有兩個場所。",
       "表示在兩者之間，要用固定的連接方式。",
-      "使用 between A and B。"
+      "between 後面要說出兩個場所。中文說「甲和乙之間」，「和」用哪一個英文字？"
     ],
     "explanation": "正確概念：between A and B 表示在 A 與 B 之間。\n破誤：「to」：把 next to 的 to 移到 between 的搭配中；「from」：把 across from 的 from 移到 between 的搭配中；「on」：on 用於街道位置，不能連接 between 後的兩個場所。\n回頭讀：Unit 4 Sentence A／Grammar Tips（課本 p.52）。",
     "verify": {
@@ -494,7 +494,7 @@
       "簡答的主詞和動詞要配合原問句。",
       "一個場所用 it，be 動詞要和問句一致。"
     ],
-    "explanation": "正確概念：問句是 Is the bakery across from the hospital?；肯定簡答用 Yes, it is.。\n破誤：「Yes, I did.」：把現在場所的問句當成自己過去做事的問句；「Yes, it does.」：Is 開頭的問句要用 is 回答，不是 does；「Yes, they are.」：題目問單一場所，不能用複數 they are。\n回頭讀：Unit 4 Sentence B（課本 p.53）；Reminder（課本 p.51）。",
+    "explanation": "正確概念：問句是「Is the bakery across from the hospital?」，肯定簡答用「Yes, it is.」。\n破誤：「Yes, I did.」：把現在場所的問句當成自己過去做事的問句；「Yes, it does.」：Is 開頭的問句要用 is 回答，不是 does；「Yes, they are.」：題目問單一場所，不能用複數 they are。\n回頭讀：Unit 4 Sentence B（課本 p.53）；Reminder（課本 p.51）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 4 Sentence B（課本 p.53）；Reminder（課本 p.51）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -592,8 +592,8 @@
     ],
     "hints": [
       "先忽略字首字尾，只比較母音。",
-      "本課 al、au、aw 的例字有相同的母音。",
-      "找出本課 al 組的例字。"
+      "跟著念念看：念母音時，嘴巴是扁扁的，還是圓圓的？",
+      "把每個選項的字也念一遍，哪一個字的嘴型和聽到的字一樣？"
     ],
     "explanation": "正確概念：念的是 lawn，aw 的母音與 talk 的 al 相同。本題比較讀音，不要求單靠聲音區分同音的 al、au、aw 拼法。\n破誤：「sky 的 y」：sky 的 y 讀 [aɪ]，與聽到的母音不同；「sing 的 i」：把聽到的母音誤認成 sing 的母音；「cake 的 a」：把聽到的母音誤認成 cake 的母音。\n回頭讀：Unit 4 Phonics／Sound It Out（課本 p.58）；Unit 2 Phonics（課本 p.30）；Unit 3 Phonics（課本 p.46）。",
     "verify": {
@@ -604,35 +604,36 @@
   {
     "id": "L13-Q2",
     "level": "L13 Unit 4 發音與閱讀",
-    "type": "發音：選出讀音不同的字",
-    "stem": "哪個字的母音和另外三個不同？可點播選項比較。",
+    "type": "發音：聽音找不同",
+    "stem": "請聽三個英文字。哪一個字的母音和另外兩個不同？",
     "attachment": {
-      "speakOptions": true
+      "listen": "draw. fly. sky.",
+      "rate": 0.8
     },
-    "answer": "draw",
+    "answer": "第一個字",
     "distractors": [
       {
-        "text": "fly",
+        "text": "第二個字",
         "trap": "拼字組合混淆",
-        "misconception": "fly 的 y 讀 [aɪ]，與 cry、sky 相同"
+        "misconception": "第二個字是 fly，y 讀 [aɪ]，和第三個字 sky 相同"
       },
       {
-        "text": "cry",
+        "text": "第三個字",
         "trap": "拼字組合混淆",
-        "misconception": "cry 的 y 讀 [aɪ]，與 fly、sky 相同"
+        "misconception": "第三個字是 sky，y 讀 [aɪ]，和第二個字 fly 相同"
       },
       {
-        "text": "sky",
+        "text": "三個字都一樣",
         "trap": "拼字組合混淆",
-        "misconception": "sky 的 y 讀 [aɪ]，與 fly、cry 相同"
+        "misconception": "沒有聽出 draw 的 aw 和 [aɪ] 是不同的母音"
       }
     ],
     "hints": [
-      "先找三個母音相同的字。",
-      "三個是前一單元的 y 字尾例字。",
-      "剩下的字屬於本課 aw 組。"
+      "每個字只注意最後的母音，可以按「慢速播放」。",
+      "跟著念念看：嘴型從頭到尾都一樣，還是會改變？",
+      "有兩個字念到最後，嘴角會往兩邊拉。另一個是第幾個字？"
     ],
-    "explanation": "正確概念：draw 的 aw 母音不同於 fly、cry、sky 的 [aɪ]。\n破誤：「fly」：fly 的 y 讀 [aɪ]，與 cry、sky 相同；「cry」：cry 的 y 讀 [aɪ]，與 fly、sky 相同；「sky」：sky 的 y 讀 [aɪ]，與 fly、cry 相同。\n回頭讀：Unit 4 Phonics（課本 p.58）；Unit 3 Phonics（課本 p.46）。",
+    "explanation": "正確概念：念的是 draw、fly、sky。draw 的 aw 母音和 fly、sky 的 [aɪ] 不同。\n破誤：「第二個字」：第二個字是 fly，y 讀 [aɪ]，和第三個字 sky 相同；「第三個字」：第三個字是 sky，y 讀 [aɪ]，和第二個字 fly 相同；「三個字都一樣」：沒有聽出 draw 的 aw 和 [aɪ] 是不同的母音。\n回頭讀：Unit 4 Phonics（課本 p.58）；Unit 3 Phonics（課本 p.46）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 4 Phonics（課本 p.58）；Unit 3 Phonics（課本 p.46）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -664,8 +665,8 @@
     ],
     "hints": [
       "字母拼法不同，也可能有相同的讀音。",
-      "本課把 al、au、aw 放在一起比較。",
-      "找出 au 組的例字。"
+      "先念 walk，注意念中間母音時的嘴型。",
+      "把四個選項也念念看，哪一個字念母音時的嘴型和 walk 一樣？"
     ],
     "explanation": "正確概念：sauce 的 au 與 walk 的 al 有相同的母音，是本課的拼讀重點。\n破誤：「sunny」：sunny 的 u 及字尾 y 都不是本課 al 的母音；「ring」：ring 的母音屬於 -ing 組，不同於 walk；「sky」：sky 的 y 讀 [aɪ]，與 walk 的母音不同。\n回頭讀：Unit 4 Phonics／Sound It Out（課本 p.58）。",
     "verify": {
@@ -703,7 +704,7 @@
     "hints": [
       "這些字很相近，先比較開頭。",
       "別只靠相似的母音和最後的音判斷。",
-      "這個字表示說話。"
+      "念開頭的音時，舌尖頂在上排牙齒後面，短短放開，喉嚨不振動。"
     ],
     "explanation": "正確概念：念的是 talk；與 walk、chalk、fork 的開頭不同。\n破誤：「walk」：母音和字尾相同，但字首不是 w；「chalk」：忽略字首和 talk 不同；「fork」：只聽相近母音與字尾，忽略字首及其他聲音。\n回頭讀：Unit 4 Phonics／Sound It Out（課本 p.58）。",
     "verify": {
@@ -812,7 +813,7 @@
     "hints": [
       "回想故事最後，誰認出了長者。",
       "他們原本正要去一位朋友家。",
-      "那位朋友的名字以 E 開頭。"
+      "誰會叫這位長者 \"Grandpa\"？想想他們正要去誰的家。"
     ],
     "explanation": "正確概念：Emma 認出長者並叫他 Grandpa，呼應 A Small World 的情節。Grandpa 可指爺爺或外公，此題只考人物辨認。\n破誤：「Amy」：把同行的 Amy 誤認為叫出 Grandpa 的孩子；「Kevin」：把幫忙帶路的 Kevin 誤當成長者的家人；「Boka」：把同行的 Boka 誤當成長者的家人。\n回頭讀：Unit 4 Story（課本 p.49）。",
     "verify": {
@@ -846,8 +847,8 @@
     ],
     "hints": [
       "先判斷中文地名的水域類型。",
-      "河流的英文是 river。",
-      "這個名稱前面還有表示愛的英文。"
+      "看每個英文地名的最後一個字，它說明了這是哪一種地方。",
+      "把中文地名拆成兩個字，想想各自的英文是什麼。"
     ],
     "explanation": "正確概念：Love River 是課本出現的愛河英文名稱。\n破誤：「Sun Moon Lake」：這是日月潭，是湖的名稱；「Guishan Island」：這是龜山島，是島的名稱；「Beitou Hot Springs」：這是北投溫泉，不是河流名稱。\n回頭讀：Unit 3 Vocabulary（課本 pp.38–39）；Review 2 Sentence Review（課本 p.59）。",
     "verify": {
@@ -881,8 +882,8 @@
     ],
     "hints": [
       "先判斷場所是商店、博物館還是車站。",
-      "store 表示商店，前面的字可區分種類。",
-      "找出本課便利商店的完整名稱。"
+      "看每個名稱的最後一個字：哪些是賣東西的地方？",
+      "賣東西的地方不只一個。前面的字說的是賣什麼，還是「方便」？"
     ],
     "explanation": "正確概念：convenience store 是便利商店。\n破誤：「science museum」：這是科學博物館，不是便利商店；「MRT station」：這是捷運站，不是商店；「tea shop」：這是茶店，不是便利商店。\n回頭讀：Unit 4 Vocabulary（課本 p.50）；Review 2（課本 pp.59–61）。",
     "verify": {
@@ -916,7 +917,7 @@
     ],
     "hints": [
       "先檢查時間詞，再看助動詞。",
-      "過去地點問句用 Where did you ...?。",
+      "問過去去了哪裡，助動詞要用過去式。",
       "did 後要接原形 go。"
     ],
     "explanation": "正確概念：Where did you go last Sunday? 正確詢問上週日去的地點。\n破誤：「Where did you went last Sunday?」：did 後應用 go，不是 went；「Where do you go last Sunday?」：last Sunday 的過去問句要用 did；「Where does you go last Sunday?」：you 不用 does，且時態應是過去。\n回頭讀：Unit 3 Sentence A（課本 p.40）；Review 2（課本 p.60）。",
@@ -1017,7 +1018,7 @@
     "type": "聽力：綜合複習",
     "stem": "請聽對話，Emma 上星期五去了哪裡？",
     "attachment": {
-      "listen": "Amy: Did you go to the lake last Friday, Emma? Emma: No, I did not. I went to the forest.",
+      "listen": "Kevin: Did you go to the lake last Friday, Emma? Emma: No, I did not. I went to the forest.",
       "rate": 0.9
     },
     "answer": "森林",
@@ -1041,9 +1042,9 @@
     "hints": [
       "先聽回答是肯定還是否定。",
       "真正的地點在後面的補充句。",
-      "她去了有許多樹木的地方。"
+      "對話裡有兩個地點：一個是被問到的，一個是她自己說的。分開記下來。"
     ],
-    "explanation": "正確概念：原創對話：Amy: Did you go to the lake last Friday, Emma? Emma: No, I did not. I went to the forest. Emma 去森林，沒有去湖邊。\n破誤：「湖邊」：湖是被問到而否定的地點；「海灘」：對話沒有說 Emma 去海灘；「溫泉」：對話沒有說 Emma 去溫泉。\n回頭讀：Unit 3 Sentence B（課本 p.41）；Review 2（課本 p.60）。",
+    "explanation": "正確概念：原創對話：Kevin: Did you go to the lake last Friday, Emma? Emma: No, I did not. I went to the forest. Emma 去森林，沒有去湖邊。\n破誤：「湖邊」：湖是被問到而否定的地點；「海灘」：對話沒有說 Emma 去海灘；「溫泉」：對話沒有說 Emma 去溫泉。\n回頭讀：Unit 3 Sentence B（課本 p.41）；Review 2（課本 p.60）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 3 Sentence B（課本 p.41）；Review 2（課本 p.60）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"

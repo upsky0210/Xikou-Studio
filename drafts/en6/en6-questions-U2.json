@@ -67,7 +67,7 @@
     "hints": [
       "聽完兩個字再選。",
       "第二個字的開頭與母音都要核對。",
-      "這個片語是在說去購物。"
+      "第一個字的結尾聽得到 nt；第二個字的母音，嘴巴張得比較開。"
     ],
     "explanation": "正確概念：念的是 went shopping，表示去購物，went 是 go 的過去式。\n破誤：「went swimming」：只聽到開頭 went 和字尾 -ing，沒有區分中間動作；「went shipping」：把 shopping 的母音聽成 shipping 的母音；「go shopping」：將 went 聽成原形 go。\n回頭讀：Unit 2 Vocabulary（課本 p.23）。",
     "verify": {
@@ -105,7 +105,7 @@
     "hints": [
       "先辨認家事的對象。",
       "兩種家事都可用 did，但後面的名詞不同。",
-      "這裡要清洗的是衣物。"
+      "後面的字有兩個音節，開頭是 l 的音。"
     ],
     "explanation": "正確概念：念的是 did the laundry，意思是洗衣服。\n破誤：「清洗碗盤」：把 laundry 誤認成 dishes；「打掃房間」：把洗衣和打掃房間這兩種家事混淆；「外出購物」：把 did the laundry 和 went shopping 混淆。\n回頭讀：Unit 2 Vocabulary（課本 p.22）。",
     "verify": {
@@ -139,8 +139,8 @@
     ],
     "hints": [
       "先確認要清洗哪一種東西。",
-      "dishes 在這個片語中是碗盤。",
-      "選用 did 加上清洗碗盤的片語。"
+      "有兩個家事片語都用 did，差別在後面的名詞。",
+      "想一想：吃完晚餐以後，餐桌上留下什麼東西要洗？英文是哪一個字？"
     ],
     "explanation": "正確概念：did the dishes 表示洗碗，did the laundry 則表示洗衣服。\n破誤：「did the laundry」：這是洗衣服，清洗的對象不同；「cleaned the room」：這是打掃房間，不是洗碗；「had breakfast」：這是吃早餐，不是餐後清洗碗盤。\n回頭讀：Unit 2 Vocabulary（課本 p.22）。",
     "verify": {
@@ -521,7 +521,7 @@
       "昨天的活動要使用過去式。",
       "十點那一列是洗衣服。"
     ],
-    "explanation": "正確概念：表格記錄昨天十點洗衣服，用 He did the laundry at ten.。\n破誤：「He went swimming at ten.」：游泳時間是四點，不是十點；「He does the laundry at ten.」：紀錄是昨天的事，應用 did；「He had dinner at four.」：晚餐時間是六點，不是四點。\n回頭讀：Unit 2 Vocabulary、Sentence A（課本 pp.22–24）。",
+    "explanation": "正確概念：表格記錄昨天十點洗衣服，用「He did the laundry at ten.」。\n破誤：「He went swimming at ten.」：游泳時間是四點，不是十點；「He does the laundry at ten.」：紀錄是昨天的事，應用 did；「He had dinner at four.」：晚餐時間是六點，不是四點。\n回頭讀：Unit 2 Vocabulary、Sentence A（課本 pp.22–24）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 2 Vocabulary、Sentence A（課本 pp.22–24）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -557,7 +557,7 @@
     "hints": [
       "注意字尾前的母音。",
       "本課分成兩個主要字尾組合，別只聽最後的鼻音。",
-      "這個字和 long 的字尾同組。"
+      "跟著念念看：念中間的母音時，嘴巴有沒有變圓？"
     ],
     "explanation": "正確概念：念的是 strong，最後三個字母是 ong。\n破誤：「-ing」：把母音聽成 king 那一組；「-ink」：把母音和最後的鼻音誤聽成 ink；「-ang」：將中間母音誤聽成 sang 的母音。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
     "verify": {
@@ -568,35 +568,36 @@
   {
     "id": "L06-Q2",
     "level": "L06 Unit 2 發音與閱讀",
-    "type": "發音：選出讀音不同的字",
-    "stem": "哪個字的母音和另外三個不同？可點播選項比較。",
+    "type": "發音：聽音找不同",
+    "stem": "請聽三個英文字。哪一個字的字尾聲音和另外兩個不同？",
     "attachment": {
-      "speakOptions": true
+      "listen": "long. king. strong.",
+      "rate": 0.8
     },
-    "answer": "sing",
+    "answer": "第二個字",
     "distractors": [
       {
-        "text": "long",
+        "text": "第一個字",
         "trap": "拼字組合混淆",
-        "misconception": "long 與 strong、wrong 都屬於 -ong"
+        "misconception": "第一個字是 long，字尾和第三個字 strong 一樣"
       },
       {
-        "text": "strong",
+        "text": "第三個字",
         "trap": "拼字組合混淆",
-        "misconception": "strong 與 long、wrong 的母音相同"
+        "misconception": "第三個字是 strong，字尾和第一個字 long 一樣"
       },
       {
-        "text": "wrong",
+        "text": "三個字都一樣",
         "trap": "拼字組合混淆",
-        "misconception": "wrong 與 long、strong 都屬於 -ong"
+        "misconception": "只聽到最後相同的鼻音，沒有比較前面的母音"
       }
     ],
     "hints": [
-      "先分組，不必比較字首。",
-      "三個字都有相同的字尾組合。",
-      "找出唯一的 -ing 字。"
+      "每個字只注意後半段的聲音，可以按「慢速播放」。",
+      "最後的鼻音都很像，要比較鼻音前面的母音。",
+      "有兩個字念母音時，嘴巴比較圓。另一個是第幾個字？"
     ],
-    "explanation": "正確概念：sing 屬於 -ing；long、strong、wrong 屬於 -ong，母音不同。\n破誤：「long」：long 與 strong、wrong 都屬於 -ong；「strong」：strong 與 long、wrong 的母音相同；「wrong」：wrong 與 long、strong 都屬於 -ong。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
+    "explanation": "正確概念：念的是 long、king、strong。long 和 strong 的字尾是 -ong，king 的字尾是 -ing，母音不同。\n破誤：「第一個字」：第一個字是 long，字尾和第三個字 strong 一樣；「第三個字」：第三個字是 strong，字尾和第一個字 long 一樣；「三個字都一樣」：只聽到最後相同的鼻音，沒有比較前面的母音。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 2 Phonics／Sound It Out（課本 p.30）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -605,33 +606,36 @@
   {
     "id": "L06-Q3",
     "level": "L06 Unit 2 發音與閱讀",
-    "type": "發音：拼讀規則",
-    "stem": "哪個字和 \"king\" 有相同的字尾讀音？",
-    "attachment": null,
-    "answer": "ring",
+    "type": "發音：聽音找相同",
+    "stem": "請聽三個英文字。哪一個字的字尾聲音和 king 一樣？",
+    "attachment": {
+      "listen": "wrong. long. ring.",
+      "rate": 0.8
+    },
+    "answer": "第三個字",
     "distractors": [
       {
-        "text": "long",
+        "text": "第一個字",
         "trap": "拼字組合混淆",
-        "misconception": "long 屬於 -ong，不和 king 押韻"
+        "misconception": "第一個字是 wrong，字尾是 -ong，不和 king 押韻"
       },
       {
-        "text": "strong",
+        "text": "第二個字",
         "trap": "拼字組合混淆",
-        "misconception": "strong 的母音屬於 -ong 那一組"
+        "misconception": "第二個字是 long，字尾是 -ong，不和 king 押韻"
       },
       {
-        "text": "wrong",
+        "text": "三個字都不是",
         "trap": "拼字組合混淆",
-        "misconception": "wrong 的字尾是 -ong，不是 -ing"
+        "misconception": "沒有聽出第三個字 ring 和 king 押韻"
       }
     ],
     "hints": [
-      "比較字尾的字母組合。",
-      "要找母音和最後的音都相同的字。",
-      "king 的字尾是 -ing。"
+      "先自己念 king，記住後半段的聲音。",
+      "念 king 的母音時，嘴角往兩邊拉，嘴巴不會變圓。",
+      "聽一個字，就跟著念一次。哪一個字和 king 押韻？"
     ],
-    "explanation": "正確概念：ring 與 king 都以 -ing 結尾，字尾讀音相同。\n破誤：「long」：long 屬於 -ong，不和 king 押韻；「strong」：strong 的母音屬於 -ong 那一組；「wrong」：wrong 的字尾是 -ong，不是 -ing。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
+    "explanation": "正確概念：念的是 wrong、long、ring。ring 和 king 的字尾都是 -ing，讀音相同；wrong 和 long 的字尾是 -ong。\n破誤：「第一個字」：第一個字是 wrong，字尾是 -ong，不和 king 押韻；「第二個字」：第二個字是 long，字尾是 -ong，不和 king 押韻；「三個字都不是」：沒有聽出第三個字 ring 和 king 押韻。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 2 Phonics／Sound It Out（課本 p.30）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -667,7 +671,7 @@
     "hints": [
       "四個選項的字尾很像，先聽字首。",
       "不要只靠 -ing 作答。",
-      "這個字的意思是國王。"
+      "開頭的音在喉嚨那邊，只有吐氣，喉嚨不振動。"
     ],
     "explanation": "正確概念：念的是 king，和 ring、sing、wing 的字首不同。\n破誤：「ring」：字尾相同，但字首不同；「sing」：只聽出 -ing，忽略字首不是 s；「wing」：只比較字尾，沒有辨認開頭的子音。\n回頭讀：Unit 2 Phonics／Sound It Out（課本 p.30）。",
     "verify": {
@@ -811,7 +815,7 @@
     "hints": [
       "先找家人的稱呼。",
       "parents 和 grandparents 代表不同輩分。",
-      "探望的動作要用 visit 的過去式。"
+      "把每個片語分成「動作」和「人或東西」，兩部分都要符合中文。"
     ],
     "explanation": "正確概念：visited my grandparents 表示探望我的祖父母。\n破誤：「played the recorder at home」：這是在家吹直笛，沒有探望家人；「cooked dinner with my parents」：這是和父母煮晚餐，不是探望祖父母；「watched a movie with my sister」：這是和妹妹看電影，人物和活動都不同。\n回頭讀：Unit 1 Vocabulary（課本 pp.10–11）；Review 1 Sentence Review（課本 p.31）。",
     "verify": {
@@ -883,7 +887,7 @@
       "過去問句用 did 加原形。",
       "cook 不要再加 -ed。"
     ],
-    "explanation": "正確概念：Did you cook dinner yesterday? 同時符合過去時間與 did 後接原形的規則。\n破誤：「Did you cooked dinner yesterday?」：did 後應接原形 cook；「Do you cook dinner yesterday?」：yesterday 的問句要用 Did；「Does you cook dinner yesterday?」：you 不用 Does，且時態也不對。\n回頭讀：Unit 1 Sentence B（課本 p.13）；Review 1 Sentence Review（課本 p.31）。",
+    "explanation": "正確概念：「Did you cook dinner yesterday?」用 did 表示過去，後面的 cook 用原形，兩個地方都正確。\n破誤：「Did you cooked dinner yesterday?」：did 後應接原形 cook；「Do you cook dinner yesterday?」：yesterday 的問句要用 Did；「Does you cook dinner yesterday?」：you 不用 Does，且時態也不對。\n回頭讀：Unit 1 Sentence B（課本 p.13）；Review 1 Sentence Review（課本 p.31）。",
     "verify": {
       "kind": "judge",
       "basis": "Unit 1 Sentence B（課本 p.13）；Review 1 Sentence Review（課本 p.31）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -928,32 +932,35 @@
     "id": "L07-Q5",
     "level": "L07 Review 1 綜合複習",
     "type": "複習：發音",
-    "stem": "哪一組的兩個字有相同的字尾讀音？（動詞比較 -ed；其他字比較最後三個字母。）",
-    "attachment": null,
-    "answer": "sing / ring",
+    "stem": "請聽三組英文字，每組有兩個字。哪一組的兩個字，字尾的聲音相同？",
+    "attachment": {
+      "listen": "One. long, king. Two. sing, ring. Three. visited, watched.",
+      "rate": 0.8
+    },
+    "answer": "第二組",
     "distractors": [
       {
-        "text": "long / king",
+        "text": "第一組",
         "trap": "拼字組合混淆",
-        "misconception": "-ong 和 -ing 的母音不同"
+        "misconception": "第一組是 long、king，-ong 和 -ing 的母音不同"
       },
       {
-        "text": "played / cooked",
+        "text": "第三組",
         "trap": "-ed 讀音混淆",
-        "misconception": "played 的 -ed 讀 [d]，cooked 讀 [t]"
+        "misconception": "第三組是 visited、watched，visited 的 -ed 讀 [ɪd]，watched 讀 [t]"
       },
       {
-        "text": "visited / watched",
-        "trap": "-ed 讀音混淆",
-        "misconception": "visited 的 -ed 讀 [ɪd]，watched 讀 [t]"
+        "text": "三組都不相同",
+        "trap": "拼字組合混淆",
+        "misconception": "沒有聽出第二組的 sing、ring 字尾都是 -ing"
       }
     ],
     "hints": [
-      "每組要比較指定的字尾。",
-      "-ed 有三種讀音；-ing 和 -ong 也不能混為一組。",
-      "找兩個都以 -ing 結尾的字。"
+      "聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。",
+      "有一組要比較 -ed 的聲音，聽聽看是不是兩個字都多一個音節。",
+      "一組一組跟著念，哪一組的兩個字念起來押韻？"
     ],
-    "explanation": "正確概念：sing 與 ring 的 -ing 相同；另外三組各自有不同的指定字尾讀音。\n破誤：「long / king」：-ong 和 -ing 的母音不同；「played / cooked」：played 的 -ed 讀 [d]，cooked 讀 [t]；「visited / watched」：visited 的 -ed 讀 [ɪd]，watched 讀 [t]。\n回頭讀：Review 1 Phonics Review（課本 p.34）。",
+    "explanation": "正確概念：第二組是 sing、ring，字尾都是 -ing，聲音相同；第一組是 long、king，第三組是 visited、watched，字尾的聲音都不同。\n破誤：「第一組」：第一組是 long、king，-ong 和 -ing 的母音不同；「第三組」：第三組是 visited、watched，visited 的 -ed 讀 [ɪd]，watched 讀 [t]；「三組都不相同」：沒有聽出第二組的 sing、ring 字尾都是 -ing。\n回頭讀：Review 1 Phonics Review（課本 p.34）。",
     "verify": {
       "kind": "judge",
       "basis": "Review 1 Phonics Review（課本 p.34）；題幹情境、聽力對話與閱讀短文為自行編寫；故事題依正文情節。"
@@ -1027,7 +1034,7 @@
     "hints": [
       "先分辨問話者和回答者。",
       "題目只問 Emma，不要選另一個人的活動。",
-      "她說的活動是在家看某種節目。"
+      "Emma 的回答有兩件事：她人在哪裡，又做了什麼？兩件都要對。"
     ],
     "explanation": "正確概念：原創對話：Kevin: I went shopping yesterday. What did you do, Emma? Emma: I stayed at home and watched TV. Emma 在家看電視。\n破誤：「外出去購物」：把 Kevin 做的活動套到 Emma 身上；「在家洗衣服」：對話沒有說 Emma 洗衣服；「外出去游泳」：Emma 說待在家，沒有說去游泳。\n回頭讀：Unit 2 More Words（課本 p.27）；Review 1 Listening Skill（課本 pp.32–33）。",
     "verify": {
