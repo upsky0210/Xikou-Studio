@@ -11,6 +11,7 @@
 (function () {
   const $ = (sel, el = document) => el.querySelector(sel);
   const app = $('#app'), fx = $('#fx');
+  const FILL = window.Fill || null;    // 自己填答案（js/fill.js，網址加 ?fill=1 才有作用）
   const RPG = window.Rpg || null;      // 寵物和戰鬥區（js/rpg.js）；檔案沒載入時照樣能答題
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   // 課本書名兩字一組、組內不斷行：放不下時斷成「六上／國語」，不會變成「六上國／語」
@@ -614,6 +615,7 @@
           <li><span class="ico gold">${ICON.trophy}</span>第一次就答對 ${Engine.masterNeed(level.q.length)} 題以上就是「精熟」。這一區每一關都精熟，才拿得到徽章。</li>
         </ul>
         <div>${gemsHTML(book, level)}</div>${gemLegend}
+        ${FILL && level.q.some((_, k) => FILL.of(level, k)) ? `<p class="banner">${ICON.bulb}<span>試玩版：有 ${level.q.filter((_, k) => FILL.of(level, k)).length} 題要自己算出答案、用數字鍵盤填進去。先準備好紙和筆！</span></p>` : ''}
         ${level.draft ? `<p class="banner draft">${ICON.book}<span>這一關是草稿，老師抽驗通過後才是正式版。題目有錯請告訴老師。</span></p>` : ''}
         ${sum.star ? `<p class="banner">${ICON.trophy}<span>你已經精熟這一關了，這次是複習，不會再加 EXP。</span></p>`
           : sum.done ? `<p class="banner">${ICON.trophy}<span>你已經過關，但還沒精熟。這次第一次就答對 ${Engine.masterNeed(level.q.length)} 題以上，就能拿到精熟（不會再加 EXP）。</span></p>` : ''}
@@ -692,7 +694,9 @@
     const mustHint = !solved && Engine.needHint(run);
     const wait = solved || mustHint ? 0 : Math.max(0, run.lockUntil - Date.now());
     const hold = mustHint || wait > 0;
-    const opts = q.options.map((o, k) => {
+    const fill = FILL && FILL.of(level, qi);      // 這一題要自己填答案（試玩版）
+    const again = fill ? '填' : '選';
+    const opts = fill ? '' : q.options.map((o, k) => {
       const isWrong = wrong.includes(o), isRight = solved && o === q.answer;
       const cls = (isRight ? 'right' : isWrong ? 'wrong' : hold ? 'hold' : '') + (o === picked ? ' just' : '');
       return `<button class="opt ${cls}" data-k="${k}" type="button" ${solved || isWrong || hold ? 'disabled' : ''}><span class="key">${'ABCD'[k]}</span><span class="t">${rich(o)}</span></button>`;
@@ -704,9 +708,9 @@
         : it ? `<span class="sub">${fixNote(run, i)}</span>`
         : run.review ? '<span class="sub">複習模式不加 EXP</span>' : '<span class="sub">重試答對不加 EXP，但你學會了！</span>'}</div>`;
     } else if (mustHint) {
-      fb = `<div class="fb no"><b>先看提示，再選一次。</b><span class="sub">這一題已經答錯 ${wrong.length} 次了。按下面的「看提示」，讀完再想想。</span></div>`;
+      fb = `<div class="fb no"><b>先看提示，再${again}一次。</b><span class="sub">這一題已經答錯 ${wrong.length} 次了。按下面的「看提示」，讀完再想想。</span></div>`;
     } else if (feedback) {
-      fb = `<div class="fb no"><b>再想想看。</b><span class="sub">${wait ? `<span id="waitTxt">等 ${Engine.LOCK_MS / 1000} 秒才能再選。</span>` : ''}${shown < Engine.HINTS_PER_Q ? '卡住的話，可以打開提示。' : '把提示再讀一次，回頭看看題目的條件。'}</span>${wait ? `<span class="lockbar" aria-hidden="true"><i style="animation-duration:${wait}ms"></i></span>` : ''}</div>`;
+      fb = `<div class="fb no"><b>再想想看。</b><span class="sub">${wait ? `<span id="waitTxt">等 ${Engine.LOCK_MS / 1000} 秒才能再${again}。</span>` : ''}${shown < Engine.HINTS_PER_Q ? '卡住的話，可以打開提示。' : '把提示再讀一次，回頭看看題目的條件。'}</span>${wait ? `<span class="lockbar" aria-hidden="true"><i style="animation-duration:${wait}ms"></i></span>` : ''}</div>`;
     }
     const nextLeft = run.ok.filter((x) => !x).length;
     const no = bk.levels.indexOf(level) + 1;
@@ -729,7 +733,7 @@
           <div class="qhd">${qTagOf(bk, level, qi) ? `<span class="tag lit">${esc(qTagOf(bk, level, qi))}</span>` : ''}${level.draft ? '<span class="tag draft">草稿・待抽驗</span>' : ''}<span class="qcount">${run.ok.filter(Boolean).length}／${run.ok.length} 題答對</span></div>
           ${isListen(q.attach) ? listenHTML(q.attach, q, solved, (run.plays || {})[i] || 0, !!(run.scriptShown || {})[i]) : attachHTML(q.attach)}
           <p class="stem">${rich(q.stem)}</p>
-          <div class="opts${short ? ' two' : ''}">${opts}</div>
+          ${fill ? FILL.html({ spec: fill, q, text: run.typed && run.typed.i === i ? run.typed.text : '', solved, tried: wrong, hold, must: mustHint, just: feedback ? (feedback.ok ? 'pulse' : 'shake') : '' }, esc) : `<div class="opts${short ? ' two' : ''}">${opts}</div>`}
           <div aria-live="polite">${fb}</div>
           ${solved ? `<div class="explain"><div class="attach-hd">${ICON.book} 詳解</div>${explainHTML(q.explain)}</div>` : ''}
           <div class="hints">
@@ -740,31 +744,45 @@
         </section>
       </div>`;
 
+    const pick = (text, rect) => {
+      const res = Engine.answer(state, run, text);
+      if (res.blocked) return;
+      persist();
+      if (res.ok && run.ok.every(Boolean)) settle(book);     // 最後一題答對就算過關，不必等按「看結算」
+      renderQuestion(book, res, text);
+      updateTop(run && run.daily ? null : book);
+      if (res.gained) flyExp(rect, '+' + res.gained);
+      if (res.ok) {
+        const r = run;
+        setTimeout(() => showBelow($('.explain') || $('.fb.ok'), true), 150);
+        setTimeout(() => { if (run === r && r.index === i && !$('#peek')) peekExplain(); }, 700);     // 等上面的捲動停下來再看
+      }
+    };
     app.querySelectorAll('.opt').forEach((btn) => {
-      btn.onclick = () => {
-        const text = q.options[+btn.dataset.k];
-        const rect = btn.getBoundingClientRect();
-        const res = Engine.answer(state, run, text);
-        if (res.blocked) return;
-        persist();
-        if (res.ok && run.ok.every(Boolean)) settle(book);     // 最後一題答對就算過關，不必等按「看結算」
-        renderQuestion(book, res, text);
-        updateTop(run && run.daily ? null : book);
-        if (res.gained) flyExp(rect, '+' + res.gained);
-        if (res.ok) {
-          const r = run;
-          setTimeout(() => showBelow($('.explain') || $('.fb.ok'), true), 150);
-          setTimeout(() => { if (run === r && r.index === i && !$('#peek')) peekExplain(); }, 700);     // 等上面的捲動停下來再看
-        }
-      };
+      btn.onclick = () => pick(q.options[+btn.dataset.k], btn.getBoundingClientRect());
     });
+    if (fill && !solved && !mustHint) {
+      const box = $('#fillBox'), tip = $('#fillTip');
+      app.querySelectorAll('.padkey').forEach((b) => { b.onclick = () => {
+        box.textContent = FILL.press(box.textContent, b.dataset.key);
+        run.typed = { i, text: box.textContent };      // 打到一半去看提示，回來還在
+      }; });
+      $('#fillGo').onclick = () => {
+        const typed = box.textContent, j = FILL.judge(q, typed, wrong);
+        if (j.kind === 'ok' || j.kind === 'no') run.typed = null;
+        if (j.kind === 'ok') pick(q.answer, box.getBoundingClientRect());
+        else if (j.kind === 'no') pick(String(Number(typed)), box.getBoundingClientRect());
+        else { tip.textContent = FILL.TIP[j.kind]; tip.classList.add('warn'); }     // 不算作答
+      };
+    }
     if (wait > 0) {
       // 時間到：把還能選的選項打開（題目沒換、也沒有再答錯才動）
       const r = run, until = run.lockUntil;
       setTimeout(() => {
         if (run !== r || r.lockUntil !== until || r.index !== i || r.ok[i]) return;
-        app.querySelectorAll('.opt.hold').forEach((b) => { b.disabled = false; b.classList.remove('hold'); });
+        app.querySelectorAll('.opt.hold, .fill .hold').forEach((b) => { b.disabled = false; b.classList.remove('hold'); });
         app.querySelectorAll('#waitTxt, .lockbar').forEach((el) => el.remove());
+        if ($('#fillTip')) $('#fillTip').textContent = FILL.TIP.ask;
       }, wait + 30);
     }
     // 播放：按鈕顯示「播放中…」（css 的 .say.on）、記播放次數、4 秒都沒出聲就跳出「沒有聽到聲音嗎？」和「看文字」
@@ -1473,10 +1491,16 @@
       if (e.ctrlKey || e.metaKey || e.altKey || (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'checkbox')) return;
       const k = e.key.toLowerCase();
       if (document.body.classList.contains('mode-play')) {
+        const go = $('#fillGo');       // 自己填答案的題目：數字鍵、小數點、Backspace、Enter
+        if (go) {
+          const key = /^[\d.]$/.test(k) ? k : k === 'backspace' ? 'back' : '';
+          const b = key ? app.querySelector(`.padkey[data-key="${key}"]`) : k === 'enter' && (document.activeElement === document.body || document.activeElement.closest('.pad')) ? go : null;
+          if (b) { e.preventDefault(); if (!b.disabled && !(b === go && e.repeat)) b.click(); return; }
+        }
         const idx = 'abcd'.indexOf(k) >= 0 ? 'abcd'.indexOf(k) : '1234'.indexOf(k);
         if (idx >= 0) { const b = app.querySelectorAll('.opt')[idx]; if (b && !b.disabled) { b.click(); e.preventDefault(); } }
         else if (k === 'h') { const b = $('#hint'); if (b) b.click(); }
-        else if (k === 'enter' && document.activeElement === document.body) { const b = $('#next'); if (b) b.click(); }
+        else if (k === 'enter' && !e.repeat && document.activeElement === document.body) { const b = $('#next'); if (b) b.click(); }
       } else if (k === 'escape') {
         const m = document.querySelector('body > .modal');
         if (m) { const b = m.querySelector('[data-esc]'); if (b) b.click(); else m.remove(); }     // data-esc：關掉以後還有下一步的視窗，按 Esc 等於按那個按鈕
