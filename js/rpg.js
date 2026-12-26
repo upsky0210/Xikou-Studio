@@ -223,7 +223,7 @@
     else if (hit) { /* 上面已經設好 */ }
     else if (mustHint) { say = '先看看這個線索！'; }
     else if (feedback) { mcls = 'hide'; say = '迷霧怪躲起來了，等一下再試'; }
-    const pi = p ? (st && hatched(st) ? petImg(p, growthOf(st).stage) : img(p, 'egg')) : '';
+    const pi = p ? (st && hatched(st) && run.rpgHatched !== false ? petImg(p, growthOf(st).stage) : img(p, 'egg')) : '';
     const wait = Math.max(0, run.lockUntil - Date.now());
     // 霧從角色這一邊往迷霧怪那邊散；剛剛散掉的那一層有爆開的動畫
     const gone = total - left;

@@ -224,6 +224,8 @@ async function playAll({ wrongFirst = false, shots = 2, deep = false, tag = '' }
     if (q < shots) await shot(tag + '答對-第' + (q + 1) + '題');
     if (await js(has('#flagBtn')) && !(await js('!!(window.Save && Save.user)'))) report('訪客也看得到「這題怪怪的」');
     const last = await js(`/看結算/.test(document.querySelector('#next').textContent)`);
+    // 最後一題答對就要算過關，不必等按「看結算」
+    if (last && !(await js(`(() => { const r = window.__xk.run(), s = window.__xk.state(); if (r.daily) return !!r.settled; if (r.fix) return true; return !!s.books[r.bookId].levels[r.level.id].done; })()`))) report('最後一題答對了，還沒算過關');
     await click('#next', last ? '看結算' : '下一題');
     if (last) return waitFor(has('.win.result'), '結算畫面');
   }
@@ -452,7 +454,9 @@ async function tourSite() {
     step = `教材頁 ${sh}`;
     await go('#/s/' + sh);
     await waitFor(has('.daily-card'), '教材頁');
-    await check();
+    await check(); await shot('教材頁-' + sh);
+    // 書卡上的關數、草稿標誌要和資料檔一樣（js/books.js 的 n、draft）
+    for (const m of await js(`Promise.all(window.BOOKS.filter((b) => b.shelf === ${JSON.stringify(sh)}).map(async (e) => { const l = (await window.Loader.loadBook(e.id)).levels.filter((x) => window.Engine.playable(x)); return e.n === l.length && !!e.draft === l.some((x) => x.draft) ? '' : e.id + ' 應該是 ' + l.length + ' 關'; }))`)) if (m) report('js/books.js 的 n 或 draft 和資料檔不合', m);
     for (const b of await js(`Promise.all(window.BOOKS.filter((b) => b.shelf === ${JSON.stringify(sh)}).map(async (e) => { const b = await window.Loader.loadBook(e.id); const l = b.levels.find((x) => window.Engine.playable(x)) || {}; return { id: b.id, lv: l.id }; }))`)) {
       step = `${b.id} 地圖`;
       await go('#/b/' + b.id);

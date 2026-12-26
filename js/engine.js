@@ -215,6 +215,7 @@
     const info = typeof raw === 'string' ? { name: raw } : Object.assign({}, raw);
     info.index = z;
     info.final = !!info.final;
+    info.byZone = !!book.byZone;      // 一個單元拆成好幾區的書（六下自然、社會）：顯示「第 3 區」，不寫「單元三」
     info.no = info.final ? null : book.zones.slice(0, z + 1).filter((x) => !(x && x.final)).length;   // 第幾單元
     return info;
   }
@@ -230,6 +231,22 @@
     if (book.levels.some((l) => l.z === z && !playable(l))) return false;
     const b = state.books[book.id];
     return !!b && levels.every((l) => isMastered(b.levels[l.id], l.q.length));
+  }
+
+  /* 補算過關：每一題都答對了、卻沒有記成過關的關（以前要按「看結算」才算；或兩台裝置各做了幾題，合併後才到齊）。
+     回傳補了幾關。 */
+  function syncDone(state, book) {
+    const b = state.books[book.id];
+    let n = 0;
+    if (!b) return n;
+    for (const level of book.levels) {
+      const l = b.levels[level.id];
+      if (!l || l.done || !playable(level) || l.q.length < level.q.length || !l.q.every((x) => x.ok)) continue;
+      l.done = true; l.doneAt = Date.now();
+      if (!l.star && l.q.filter((x) => x.first === true).length >= masterNeed(level.q.length)) { l.star = true; l.starAt = Date.now(); }
+      n++;
+    }
+    return n;
   }
 
   /* 補發徽章：同一個人在兩台裝置各過了同一區的不同關，進度合併後整區都過了，
@@ -505,6 +522,6 @@
     reviewCount, reviewList, startReview, missed,
     DAILY_Q, DAILY_EXP, DAILY_AVOID, dailyDone, dailyExp, totalExp, accuracy, dailyUpto, setDailyUpto, dailyPool, dailyPlan, startDaily, finishDaily,
     shuffle, view, playable, startRun, enterQuestion, answer, needHint, position, masterNeed, revealHint, next, finish,
-    zoneInfo, regularZones, islandLevels, islandComplete, syncBadges, levelSummary, recalcExp, levelOf,
+    zoneInfo, regularZones, islandLevels, islandComplete, syncBadges, syncDone, levelSummary, recalcExp, levelOf,
   };
 })();

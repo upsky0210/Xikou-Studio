@@ -386,4 +386,32 @@ assert.equal(E.masterNeed(7), 5);
   assert.equal(E.dailyExp(s), 40);
   console.log('12 ok  每日修練場：弱科多出題、只出過關的、不重複、一天一次 EXP、不動作答紀錄');
 }
+
+// 13. 每一題都答對、卻沒有記成過關（沒按「看結算」就離開，或兩台裝置合併後才到齊）：補算過關和精熟，徽章也補得到
+{
+  const s = fresh(), level = book.levels[0], n = level.q.length;
+  const run = E.startRun(s, book.id, level);
+  E.enterQuestion(run);
+  for (;;) { E.answer(s, run, '對'); if (!E.next(run)) break; E.enterQuestion(run); }
+  assert.equal(E.levelSummary(s, book.id, level).done, false);
+  assert.equal(E.syncDone(s, book), 1);
+  const sum = E.levelSummary(s, book.id, level);
+  assert.equal(sum.done, true);
+  assert.equal(sum.star, true);
+  assert.equal(E.syncDone(s, book), 0);                       // 不會重複補
+  // 還差一題沒答對：不補
+  const s2 = fresh(), r2 = E.startRun(s2, book.id, level);
+  E.enterQuestion(r2);
+  for (let k = 0; k < n - 1; k++) { E.answer(s2, r2, '對'); E.next(r2); E.enterQuestion(r2); }
+  assert.equal(E.syncDone(s2, book), 0);
+  // 第一次就答對的不夠多：過關，但不是精熟
+  const s3 = fresh();
+  play(s3, level, level.q.map(() => 1));
+  const l3 = s3.books[book.id].levels[level.id];
+  l3.done = false; delete l3.star;
+  assert.equal(E.syncDone(s3, book), 1);
+  assert.equal(E.levelSummary(s3, book.id, level).star, false);
+  assert.equal(E.zoneInfo({ zones: ['甲', '乙'], byZone: true }, 1).byZone, true);
+  console.log('13 ok  全部答對卻沒記成過關：補算，不重複');
+}
 console.log('規則測試全部通過');

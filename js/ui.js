@@ -230,7 +230,7 @@
   }
 
   /* ---------- 共用 ---------- */
-  const unitLabel = (zi) => (zi.final ? '最終關' : '單元' + (CN[zi.no - 1] || zi.no));
+  const unitLabel = (zi) => (zi.final ? '最終關' : zi.byZone ? `第 ${zi.no} 區` : '單元' + (CN[zi.no - 1] || zi.no));
   const zoneName = (book, z) => Engine.zoneInfo(book, z).name;
   const terrainOf = (zi) => Terrain.get(zi.terrain || 'generic');
 
@@ -288,8 +288,10 @@
     const text = typeof a === 'string' ? a : a.text;
     return text ? `<div class="attach"><div class="attach-hd">${ICON.book} 資料</div><p>${rich(text).replace(/\n/g, '<br>')}</p></div>` : '';
   }
+  // 「正確概念」等段落的句尾沒有標點時，顯示時補上句號（題庫裡有的書有寫、有的書沒寫）
+  const ended = (s) => /[。！？!?.…；][」』）)]*\s*$/.test(s) ? s : s + '。';
   function explainHTML(text) {
-    return String(text).split('\n').map((line) =>
+    return String(text).split('\n').map((line) => (/^(正確概念|破誤|回頭讀)：/.test(line) ? ended(line) : line)).map((line) =>
       /^(驗算提示|證據提示)/.test(line) ? `<p class="check">${rich(line)}</p>` : `<p>${rich(line)}</p>`).join('');
   }
 
@@ -376,9 +378,9 @@
       const { done, exp, due } = bookSum(b.id);
       return `<a class="book" href="#/b/${b.id}" style="--c:${b.color};--c2:${mix(b.color, '#000000', 0.35)}">
         <span class="pages"></span>
-        <span class="cover"><small>${esc(b.pub)}</small><b>${esc(subjOf(b))}</b>
+        <span class="cover"><small>${esc(b.pub)}</small><b>${esc(subjOf(b))}</b>${b.draft ? '<span class="tag draft">草稿・待抽驗</span>' : ''}
           <img class="art" src="img/zone/${SUBJ_ART[subjOf(b)] || 'generic'}.webp" alt="">
-          <span class="prog">${dueTag(due, true)}<em>已過關 ${done} 關 · ${exp} EXP</em></span></span></a>`;
+          <span class="prog">${dueTag(due, true)}<em><span class="nw">已過關 ${done}／${b.n} 關</span> <span class="nw">${exp} EXP</span></em></span></span></a>`;
     }).join('');
     app.innerHTML = `
       <section class="title-screen shelf-page">
@@ -548,6 +550,8 @@
   }
 
   function renderMap(book, z) {
+    const fixed = Engine.syncDone(state, book);        // 每一題都答對、卻沒記成過關的關：補算
+    if (fixed) { Save.save(state, { now: true }); shareNews(); }
     const late = Engine.syncBadges(state, book);       // 別台裝置的進度併進來後，整區都過了：補發徽章
     if (late.length) {
       Save.save(state, { now: true });
@@ -641,16 +645,36 @@
 
   /* 答對後的回饋、新打開的提示在畫面下面看不到時，才往下捲一點，讓它的開頭露出來；
      而且不把題目的圖捲到上方列底下（以前用 scrollIntoView 會把詳解整段捲進來，圖的上半部跑出畫面，
-     學生會以為圖壞了）。圖比畫面還高時就不捲，讓學生自己往下滑。 */
-  function showBelow(el) {
+     學生會以為圖壞了）。圖比畫面還高時就不捲，讓學生自己往下滑。
+     keep＝答對後用：不只是圖，短文、表格、題目也都不捲出畫面；詳解因此還在畫面外時，下面出現「看詳解」按鈕。 */
+  function showBelow(el, keep) {
     if (!el) return;
     const vh = window.innerHeight, r = el.getBoundingClientRect();
     const need = Math.min(r.bottom, r.top + 140) - (vh - 12);     // 露出回饋的開頭（約 140px）就好
     if (need <= 0) return;
-    const fig = $('.qcard .attach.fig'), bar = $('.qbar');
+    const fig = keep ? $('.qcard .attach, .qcard .listen') || $('.qcard .stem') : $('.qcard .attach.fig'), bar = $('.qbar');
     const room = fig ? fig.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 8 : Infinity;
     const dy = Math.min(need, room);
     if (dy > 0) window.scrollBy({ top: dy, behavior: 'smooth' });
+  }
+  // 答對後詳解還在畫面外：下面浮出「看詳解」，按了才捲過去；看得到詳解就收起來
+  function peekExplain() {
+    const ex = $('.play .explain'), fb = $('.fb.ok');
+    if (!ex || !('IntersectionObserver' in window)) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'peek'; b.className = 'btn gold peek'; b.hidden = true;
+    b.innerHTML = `${ICON.check} 答對了！看詳解 <span aria-hidden="true">↓</span>`;
+    $('.play').appendChild(b);
+    const see = new IntersectionObserver((es) => {
+      const e = es[es.length - 1];
+      b.hidden = e.isIntersecting || e.boundingClientRect.top < 0;
+    }, { rootMargin: '0px 0px -60px 0px' });
+    see.observe(ex);
+    b.onclick = () => {
+      const bar = $('.qbar'), top = (fb || ex).getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0) - 12;
+      window.scrollBy({ top, behavior: 'smooth' });
+      const nx = $('#next'); if (nx) nx.focus({ preventScroll: true });
+    };
   }
 
   function renderQuestion(book, feedback, picked) {
@@ -723,10 +747,15 @@
         const res = Engine.answer(state, run, text);
         if (res.blocked) return;
         persist();
+        if (res.ok && run.ok.every(Boolean)) settle(book);     // 最後一題答對就算過關，不必等按「看結算」
         renderQuestion(book, res, text);
         updateTop(run && run.daily ? null : book);
         if (res.gained) flyExp(rect, '+' + res.gained);
-        if (res.ok) setTimeout(() => showBelow($('.explain') || $('.fb.ok')), 150);
+        if (res.ok) {
+          const r = run;
+          setTimeout(() => showBelow($('.explain') || $('.fb.ok'), true), 150);
+          setTimeout(() => { if (run === r && r.index === i && !$('#peek')) peekExplain(); }, 700);     // 等上面的捲動停下來再看
+        }
       };
     });
     if (wait > 0) {
@@ -906,9 +935,11 @@
     }
   }
 
-  function finishRun(book) {
-    if (run.daily) return finishDailyRun();
-    if (run.fix) { Save.save(state, { now: true }); return renderFixResult(book); }
+  /* 最後一題答對時就入帳（過關、精熟、徽章、修練場的 EXP），結果先記在 run.settled，按「看結算」再顯示。
+     這樣答完就離開、或直接關掉網頁，也不會只有 EXP 沒有過關。 */
+  function settle(book) {
+    if (run.settled || (run.fix && !run.daily)) return;
+    if (run.daily) return settleDaily();
     const energy = OurClass.mine(state);
     const before = totalExp() - (run.expGained || 0);   // EXP 是每答對一題就加，所以扣回這次拿的
     const res = Engine.finish(state, run, book);
@@ -916,8 +947,14 @@
     res.lvBefore = Engine.levelOf(before).lv;
     res.energy = OurClass.mine(state) - energy;
     shareNews();
-    lastResult = { run, res };
     if (res.badge !== null) celebrate = { book: book.id, z: res.badge };
+    run.settled = { res };
+  }
+  function finishRun(book) {
+    if (run.fix && !run.daily) { Save.save(state, { now: true }); return renderFixResult(book); }
+    settle(book);                     // 已經入帳就不會再算一次；接著上次全部答對的關時，在這裡補算
+    if (run.daily) return renderDailyResult(run.settled.res, run.settled.lvBefore);
+    lastResult = { run, res: run.settled.res };
     renderResult(book);
   }
 
@@ -929,16 +966,19 @@
     const bstate = state.books[book.id];
     const zi = Engine.zoneInfo(book, r.level.z), t = terrainOf(zi);
     const miss = Engine.missed(r);
+    const again = r.review && res.star && !res.newlyStar;     // 複習已經精熟的關：這次的成績和以前的紀錄分開寫
     app.innerHTML = `
       <div class="play" style="${accVars(t.color)}">
         <section class="win result">
-          ${res.star ? `<div class="ribbon gold">${ICON.trophy} 精熟過關！</div>` : '<div class="ribbon">過關了，還沒精熟</div>'}
+          ${again ? `<div class="ribbon">${ICON.redo} 複習完成！</div>` : res.star ? `<div class="ribbon gold">${ICON.trophy} 精熟過關！</div>` : '<div class="ribbon">過關了，還沒精熟</div>'}
           <div class="hero-wrap">${res.star ? '<div class="rays" aria-hidden="true"></div>' : ''}<img class="hero-img" src="${heroImg()}" alt=""></div>
           <h2>${esc(r.level.name)}</h2>
+          ${r.review ? `<p class="gem-cap">第一次闖關的紀錄${res.star ? `<b>${ICON.trophy} 已精熟</b>` : ''}</p>` : ''}
           ${gemsHTML(book, r.level)}${gemLegend}
+          ${r.review ? '<p class="gem-cap">這次複習的成績</p>' : ''}
           <div class="stats">
             <div class="hot"><small>這次獲得</small><b>+${r.expGained}</b><span>EXP</span></div>
-            <div><small>${r.review ? '這次第一次就答對' : '第一次就答對'}</small><b>${res.firstNow}／${sum.total}</b><span>題</span></div>
+            <div><small>${r.review ? '一選就對' : '第一次就答對'}</small><b>${res.firstNow}／${sum.total}</b><span>題</span></div>
             <div><small>提示使用</small><b>${r.hintsUsed}</b><span>次</span></div>
             <div><small>這本書累計</small><b>${bstate.exp}</b><span>EXP</span></div>
           </div>
@@ -948,7 +988,7 @@
           ${RPG ? RPG.resultHTML(r, state, book) : ''}
           ${Engine.levelOf(totalExp()).lv > (res.lvBefore || 0) && res.lvBefore ? `<p class="banner lvup">${ICON.star}<span>升級了！${esc(heroName())}升到 <b>Lv.${Engine.levelOf(totalExp()).lv}</b>！</span></p>` : ''}
           ${energyLine(res.energy)}
-          ${r.review ? `<p class="banner">${ICON.jewel}<span>複習模式：EXP 以第一次闖關為準。</span></p>` : ''}
+          ${r.review ? `<p class="banner">${ICON.jewel}<span>複習模式：EXP 以第一次闖關為準${again ? '；這次答錯也不會取消精熟' : ''}。</span></p>` : ''}
           ${res.badge !== null ? `<div class="badge-get">${medalHTML(book, Engine.zoneInfo(book, res.badge), 'big')}
             <p>恭喜！你拿到了<b>「${esc(zoneName(book, res.badge))}」的徽章</b>回到地圖，看看旗子升起來！</p></div>` : ''}
           ${miss.length ? `<p class="banner redo">${ICON.redo}<span>這次答錯過 ${miss.length} 題。${r.review ? '' : '明天會出現在「錯題複習」。'}</span><button class="btn" id="redoNow" type="button">只練剛才錯的</button></p>` : ''}
@@ -1016,7 +1056,7 @@
       const x = bySubj.get(b.id), acc = Engine.accuracy(state, b.id), up = Engine.dailyUpto(state, b.id);
       return `<li><span class="dsub"><b>${esc(b.subj)}</b><small>${acc.n ? `第一次答對 ${Math.round(acc.ok / acc.n * 100)}%` : '還沒作答'}</small></span>
         <label class="dupto"><span>教到</span><select data-book="${esc(b.id)}" aria-label="${esc(b.subj)}：學校教到哪裡">
-          <option value="0">全部單元</option>${Engine.regularZones(b).map((zi) => `<option value="${zi.no}"${up === zi.no ? ' selected' : ''}>單元${CN[zi.no - 1] || zi.no}</option>`).join('')}</select></label>
+          <option value="0">全部單元</option>${Engine.regularZones(b).map((zi) => `<option value="${zi.no}"${up === zi.no ? ' selected' : ''}>${unitLabel(zi)}</option>`).join('')}</select></label>
         <b class="dn${x && x.n ? '' : ' none'}">${x && x.n ? x.n + ' 題' : x ? '0 題' : '還沒過關'}</b></li>`;
     }).join('');
     app.innerHTML = `
@@ -1052,14 +1092,14 @@
       window.scrollTo(0, 0);
     };
   }
-  function finishDailyRun() {
+  function settleDaily() {
     const lvBefore = Engine.levelOf(totalExp()).lv, energy = OurClass.mine(state);
     const res = Engine.finishDaily(state, run);
     res.energy = OurClass.mine(state) - energy;
     Save.save(state, { now: true });
     shareNews();
     updateTop(null);
-    renderDailyResult(res, lvBefore);
+    run.settled = { res, lvBefore };
   }
   function renderDailyResult(res, lvBefore) {
     setMode('play');

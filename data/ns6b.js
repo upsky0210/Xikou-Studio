@@ -2,6 +2,7 @@
 // 題目：依南一六下自然教師專用課本自行編寫，沒有改作 JDPS。Claude Code 出題（2026-12-25）。
 // 規劃：docs/六下自然題庫規劃書-2026-12-25.md。共 15 關；科學閱讀、科學園地、教師頁補充資料不出題。
 // zones：主題地名 2026-12-25 老師同意，都用現有地形。
+// byZone：單元一拆成兩區，地圖寫「第 3 區」，不寫「單元三」（關卡的 lesson 才是課本的單元）。
 // levels[].q 由 tools/assemble.mjs 從 drafts/ns6b/ns6b-questions-*.json 組裝，不要手改。
 const NS6B = {
  "id": "ns6b",
@@ -10,6 +11,7 @@ const NS6B = {
  "sem": "六下",
  "grade": 6,
  "note": "題目依南一六下自然各單元學習重點自行編寫；圖都是重新繪製，標「示意」或「自編」的資料為練習用。",
+ "byZone": true,
  "zones": [
   {
    "name": "槓桿礦坑",

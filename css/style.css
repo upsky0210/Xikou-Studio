@@ -163,7 +163,8 @@ body.mode-title #app > *, body.mode-map #app > * { pointer-events: auto; }
   background: linear-gradient(155deg, var(--c), var(--c2)); border: 3px solid var(--frame); border-radius: 6px 18px 18px 6px;
   box-shadow: inset 18px 0 0 rgba(0, 0, 0, .18), inset 21px 0 0 rgba(255, 255, 255, .18), 0 10px 0 rgba(26, 34, 70, .3), 0 18px 30px rgba(26, 34, 70, .3); }
 .book .cover::after { content: ''; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255, 255, 255, .14); }
-.book b .nw { display: inline-block; white-space: nowrap; }
+.book b .nw, .book em .nw { display: inline-block; white-space: nowrap; }
+.book em .nw + .nw { margin-left: 8px; }
 .book small { font-weight: 900; font-size: 14px; letter-spacing: .1em; opacity: .9; }
 .book b { font-weight: 900; font-size: 34px; line-height: 1.15; margin-top: 4px; text-shadow: 0 3px 0 rgba(0, 0, 0, .2); }
 .book .art { position: absolute; right: 6px; bottom: 52px; width: 110px; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .25)); }
@@ -177,6 +178,7 @@ a.book:active { transform: translateY(-2px) scale(.98); }
 .book.set { width: 250px; height: 300px; }
 .book.set .art { width: 138px; right: 8px; bottom: 96px; }
 .shelf-page .book .art { bottom: 64px; }
+.book .tag.draft { align-self: flex-start; position: relative; z-index: 1; margin-top: 4px; font-size: 12px; }
 .book .due { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 2px; padding: 2px 10px; border-radius: 99px; background: #fff3c4; color: #6b3f00; border: 2px solid var(--frame); font-size: 13px; font-weight: 900; white-space: nowrap; }
 .book .due svg { width: 14px; height: 14px; }
 .shelf-page { justify-content: flex-start; gap: 10px; padding-top: calc(var(--hud-h) + 14px + var(--safe-t)); }
@@ -316,6 +318,9 @@ body.has-panel .maptools { display: none; }
 .gem-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px; margin: 6px 0 10px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .gem-legend .g { width: 14px; height: 16px; margin-left: 6px; vertical-align: middle; }
 .brief .gem-legend { justify-content: flex-start; }
+.gem-cap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; margin: 10px 0 6px; font-size: 15px; font-weight: 900; color: var(--ink-2); }
+.gem-cap b { display: inline-flex; align-items: center; gap: 4px; color: var(--gold-3); }
+.gem-cap svg { width: 18px; height: 18px; }
 
 /* ---------- 對話框（關卡說明、徽章冊） ---------- */
 .modal { position: fixed; inset: 0; z-index: 25; display: grid; place-items: center; padding: calc(var(--hud-h) + 24px + var(--safe-t)) 16px calc(20px + var(--safe-b));
@@ -460,6 +465,10 @@ body.mode-play #app { min-height: 100vh; padding: 0 0 40px; }
 .explain p:last-child { padding-bottom: 14px; }
 .explain .check { margin: 12px 16px 14px; padding: 9px 14px; background: #fff7d6; border-left: 7px solid var(--gold-2); border-radius: 10px; font-weight: 700; }
 .nextrow { display: flex; justify-content: flex-end; margin-top: 18px; }
+/* 答對後詳解還在畫面外：下面浮出來的「看詳解」 */
+.btn.peek { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 20; transform: translateX(-50%); white-space: nowrap; }
+.btn.peek:active { transform: translate(-50%, 4px); }
+.btn.peek[hidden] { display: none; }
 .nextrow .btn { min-width: 240px; }
 
 /* ---------- 過關結算 ---------- */
@@ -614,6 +623,8 @@ body.mode-flat .zpanel { position: fixed; }
   .shelf { padding-top: 8px; gap: 14px; }
   .book { width: 170px; height: 132px; }
   .book .cover { padding: 10px 12px 10px 28px; }
+  .book .tag.draft { position: absolute; right: 4px; top: 35px; margin: 0; padding: 0 5px; font-size: 11px; }
+  .book em { font-size: 11px; }
   .book b { font-size: 24px; }
   .book .art { display: none; }
   .title-foot { display: none; }
