@@ -15,7 +15,7 @@ q('L11-Q2', '聽力：聽音選字', '請聽英文，選出你聽到的字。', 
   [['butter', '母音混淆', '開頭和結尾一樣，中間是短音 u，意思是奶油'],
    ['spicy', '音近字', '都有兩個音節，沒聽清楚開頭'],
    ['sweet', '音近字', '聽到中間有 t 的音就選了']],
-  ['先聽開頭的音。', '開頭是 b 的音，再聽第一個母音。', '第一個母音和 big 一樣。'],
+  ['先聽開頭的音。', '開頭是 b 的音，再聽第一個母音。', '念第一個母音時，嘴角輕輕往兩邊拉，音短短的。'],
   { concept: '念的是 bitter（苦的），第一個母音是短音 i；butter 是奶油', ref: VOC });
 q('L11-Q3', '聽力：聽音選意思', '請聽英文，選出意思正確的中文。', listen('sour', 0.8), '酸的',
   [['鹹的', '中文意思混淆', '鹹的是 salty，開頭也是 s'],
@@ -29,12 +29,12 @@ q('L11-Q4', '字彙：看中文選英文', '「辣的」英文是哪一個？', 
    ['bitter', '中文意思混淆', 'bitter 是苦的']],
   ['回想故事裡 Jello 吃了咖哩，大喊什麼。', '這個字的結尾是 y。', '這個字的開頭是 sp。'],
   { concept: '辣的是 spicy，中間的 c 念 s 的音', ref: VOC });
-q('L11-Q5', '字彙：看情境選味道', '爸爸煮湯時，不小心加了三次鹽。選出最合適的字填入：「The soup is too ____.」', null, 'salty',
-  [['sweet', '情境不合', '加了糖才會太甜'],
-   ['spicy', '情境不合', '加了辣椒才會太辣'],
-   ['sour', '情境不合', '加了醋或檸檬才會太酸']],
-  ['先找線索：湯裡加了什麼？', '鹽加太多，湯會變成什麼味道？', '鹽的英文是 salt，這個字和它很像。'],
-  { concept: '鹽加太多會太鹹：too salty', ref: 'Unit 4 Vocabulary（課本 p.51）' });
+q('L11-Q5', '字彙：看情境選味道', '姐姐泡紅茶時，不小心加了太多糖。選出最合適的字填入：「The tea is too ____.」', null, 'sweet',
+  [['salty', '情境不合', '加了太多鹽才會太鹹'],
+   ['spicy', '情境不合', '加了太多辣椒才會太辣'],
+   ['sour', '情境不合', '加了太多檸檬才會太酸']],
+  ['先找線索：紅茶裡加了什麼？', '糖加太多，紅茶會變成什麼味道？', '糖果和蛋糕吃起來，也是這種味道。'],
+  { concept: '糖加太多會太甜：too sweet', ref: 'Unit 4 Vocabulary（課本 p.51）' });
 q('L11-Q6', '聽力：聽句子選意思', '請聽英文，選出意思正確的中文。', listen('The soup is salty, but the chicken is spicy.', 0.9), '湯很鹹，但雞肉很辣。',
   [['湯很酸，但雞肉很辣。', '音近字', '把 salty 聽成 sour'],
    ['湯很鹹，但雞肉很甜。', '音近字', '把 spicy 聽成 sweet'],
@@ -110,13 +110,13 @@ q('L13-Q3', '發音：找出相同的開頭', '哪一個字的開頭，念起來
   [['whale', '拼讀規則混淆', 'wh 念的是 w 的音，像 white'],
    ['shop', '拼讀規則混淆', 'sh 是 fish 結尾的音，不是開頭的音'],
    ['prince', '拼讀規則混淆', 'pr 的 p 還是念 p 的音']],
-  ['要聽聲音，不要只看字母。', 'f 的音，有時候會用兩個字母來拼。', '這個字和 phone 的開頭一樣。'],
+  ['要聽聲音，不要只看字母。', 'f 的音，有時候會用兩個字母來拼。', '念這個音時，上排牙齒輕輕碰到下唇，只吹氣，喉嚨不振動。'],
   { concept: 'photo 的 ph 念 f 的音，和 fish 的開頭一樣', ref: SO });
 q('L13-Q4', '聽力：聽音選字', '請聽英文，選出你聽到的字。', listen('chips', 0.8), 'chips',
   [['ships', '開頭子音混淆', '開頭是 sh，音可以拉長'],
    ['shops', '開頭子音混淆', '開頭和中間的母音都不同'],
    ['tips', '開頭子音混淆', '開頭只有 t 的音']],
-  ['先聽開頭，再聽中間的母音。', '開頭的音很短、很用力，不能拉長。', '這個字的開頭和 cheese 一樣。'],
+  ['先聽開頭，再聽中間的母音。', '開頭的音很短、很用力，不能拉長。', '嘴巴嘟起來，先頂住再放開，像打噴嚏「哈啾」的「啾」。'],
   { concept: '念的是 chips（洋芋片），開頭是 ch；ships（船）開頭是 sh', ref: 'Unit 4 Phonics（課本 p.58）、Review 2 Phonics Review（課本 p.62）' });
 const night = passage("Peter's friend Yuna is visiting Taiwan. Tonight they are at a night market. First, they try some fried chicken. It's crispy and salty. Next, they have bubble tea. The tea is sweet, and the bubbles are chewy. Last, they share some mango ice. It's soft and sweet. Yuna loves the night market!");
 q('L13-Q5', '閱讀：找出事實', '依上面的短文，他們吃的炸雞怎麼樣？', night, '酥脆，味道鹹',

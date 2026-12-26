@@ -11,7 +11,7 @@ export function writeUnit(unit, lessons) {
     items.forEach((x, i) => out.push({
       id: `${id}-Q${i + 1}`, level, type: x.type, stem: x.stem, attachment: x.use ? { passage } : null,
       answer: x.answer, distractors: x.wrong.map(([text, misconception]) => ({ text, misconception })), hints: x.hints,
-      explanation: `正確概念：${x.concept}\n破誤：${x.wrong.map(([t, m]) => `「${t.replace(/。$/, '')}」：${m}`).join('；')}。\n回頭讀：${x.read}。`,
+      explanation: `正確概念：${x.concept}\n破誤：${x.wrong.map(([t, m]) => `「${t.replace(/。$/, '').replace(/「/g, '『').replace(/」/g, '』')}」：${m}`).join('；')}。\n回頭讀：${x.read}。`,
       verify: { kind: 'judge', basis: x.basis },
     }));
   }

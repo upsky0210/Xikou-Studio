@@ -37,7 +37,7 @@ figs['04-a'] = prism({ pts: [[0, 0], [10, 0], [10 + o7, 6], [o7, 6]], k: 20, W: 
 figs['04-b'] = prism({ pts: [[0, 0], [8, 0], [0, 6]], k: 26, W: 8, H: 6, h: 12, more: (P) => rightMark(...P([0, 0]), 1, -1) + lab(P, 4, 0, '8', 0, 18) + lab(P, 0, 3, '6', -12, 0, 'end') + lab(P, 3.4, 2.7, '10', -8, 6) });
 figs['04-c'] = prism({ pts: [[0, 0], [9, 0], [7, 4], [2, 4]], k: 26, W: 9, H: 4, h: 10, more: (P) => seg(P, [2, 4], [2, 0]) + rightMark(...P([2, 0]), 1, -1) + lab(P, 2, 2, '4', 14) + lab(P, 4.5, 0, '9', 0, 18) + lab(P, 4.7, 4, '5', 0, 16) });
 figs['05-a'] = prism({ pts: [[0, 0], [8, 0], [8, 5], [4, 8], [0, 5]], k: 24, W: 8, H: 8, h: 10, more: (P) => seg(P, [0, 5], [8, 5]) + seg(P, [4, 8], [4, 5]) + rightMark(...P([4, 5]), 1, -1) + lab(P, 4, 6.3, '3', 13) + lab(P, 0, 2.5, '5', -12, 0, 'end') + lab(P, 4, 0, '8', 0, 18) });
-figs['05-c'] = prism({ pts: [[0, 0], [10, 0], [10, 3], [4, 3], [4, 8], [0, 8]], k: 22, W: 10, H: 8, h: 7, d: [84, -54], more: (P) => { const [x1, y1] = P([4, 8]), [x2, y2] = P([10, 8]), [x3, y3] = P([10, 3]); return dash(x1, y1, x2, y2) + dash(x2, y2, x3, y3) + lab(P, 8.4, 8, '6', 0, -14) + lab(P, 10, 5.6, '5', 14) + lab(P, 0, 4, '8', -12, 0, 'end') + lab(P, 5, 0, '10', 0, 18); } });
+figs['05-c'] = prism({ pts: [[0, 0], [10, 0], [10, 3], [4, 3], [4, 8], [0, 8]], k: 22, W: 10, H: 8, h: 7, d: [84, -54], more: (P) => { const [x1, y1] = P([4, 8]), [x2, y2] = P([10, 8]), [x3, y3] = P([10, 3]); return dash(x1, y1, x2, y2) + dash(x2, y2, x3, y3) + lab(P, 8.4, 8, '6', 0, -14) + lab(P, 10, 6.5, '5', 14) + lab(P, 0, 4, '8', -12, 0, 'end') + lab(P, 5, 0, '10', 0, 18); } });
 figs['06-b'] = prism({ pts: [[0, 0], [9, 0], [12, 4], [3, 4]], k: 23, W: 12, H: 4, h: 10, more: (P) => seg(P, [3, 4], [3, 0]) + rightMark(...P([3, 0]), 1, -1) + lab(P, 3, 2, '4', 14) + lab(P, 4.5, 0, '9', 0, 18) + lab(P, 1.5, 2, '5', -10, -6, 'end') });
 
 /* 直立的圓柱：中心 cx、頂面 y、半徑 r、高 h（像素） */
@@ -50,7 +50,7 @@ figs['05-b'] = (() => { const k = 26, cx = 190, y1 = 46, y2 = y1 + 3 * k; let b 
 figs['05-d'] = (() => { const k = 27, cx = 180, y = 66, R = 5 * k, r = 3 * k, h = 8 * k; let b = cyl(cx, y, R, h) + `<ellipse cx="${cx}" cy="${y}" rx="${r}" ry="${f(r * 0.3)}" fill="#8b95a1" stroke="${INK}" stroke-width="2.5"/>`;
   b += dash(cx, y + h, cx + R, y + h) + dot(cx, y + h) + text(cx + R / 2, y + h - 16, '5', 'middle', 21, BLUE);
   b += line(cx + r, y, cx + R, y, RED, 3.5) + text(cx + r + k, y - 48, '2', 'middle', 21, RED) + line(cx + r + k, y - 36, cx + r + k, y - 5, RED, 1.5) + text(cx + R + 14, y + h / 2, '10', 'start', 21, BLUE);
-  return svg(382, y + h + 84, b + text(374, y + h + 68, '（單位：公尺）', 'end', 16)); })();
+  return svg(382, y + h + 84, b + text(374, y + h + 68, '（單位：公分）', 'end', 16)); })();
 figs['05-e'] = (() => { const k = 14, L = 50, T = 40, d = [0.55 * k, -0.45 * k], P = (x, y, z) => [L + x * k + y * d[0], T + 12 * 0.45 * k + (10 - z) * k + y * d[1]];
   let b = poly([P(0, 0, 10), P(20, 0, 10), P(20, 12, 10), P(0, 12, 10)], FILL) + poly([P(0, 0, 0), P(20, 0, 0), P(20, 0, 10), P(0, 0, 10)], SIDE) + poly([P(20, 0, 0), P(20, 12, 0), P(20, 12, 10), P(20, 0, 10)], SIDE2);
   b += poly([P(2, 2, 10), P(18, 2, 10), P(18, 10, 10), P(2, 10, 10)], '#8b95a1');
@@ -97,7 +97,7 @@ figs['10-b'] = grid({ cols: 14, rows: 6, c: 32, items: [
 figs['10-c'] = grid({ cols: 15, rows: 7, c: 30, items: [[[[2, 1], [5, 3], [2, 4]], FILL, '', null, [['A', 1.6, 0.7], ['B', 5.5, 3], ['C', 1.6, 4.3]]]], extra: `<circle cx="${14 + 8 * 30}" cy="${14 + 30}" r="6" fill="${RED}"/>` + text(14 + 8.6 * 30, 14 + 21, '甲', 'middle', 21, RED) });
 /* 線段比例尺：labels 每 1 公分一個刻度 */
 function scaleBar(labels, unit) { const k = 100, L = 40, y = 66, n = labels.length - 1; let b = line(L, y, L + n * k, y, INK, 4); labels.forEach((s, i) => { b += line(L + i * k, y - 12, L + i * k, y + 2, INK, 3) + text(L + i * k, y - 28, String(s), 'middle', 21); });
-  b += text(L + n * k + 24, y - 28, unit, 'start', 19) + line(L, y + 22, L + k, y + 22, BLUE, 2) + line(L, y + 14, L, y + 30, BLUE, 2) + line(L + k, y + 14, L + k, y + 30, BLUE, 2) + text(L + k / 2, y + 46, '1 公分', 'middle', 20, BLUE); return svg(L + n * k + 80, 134, b); }
+  b += text(L + n * k + (String(labels[n]).length > 3 ? 34 : 24), y - 28, unit, 'start', 19) + line(L, y + 22, L + k, y + 22, BLUE, 2) + line(L, y + 14, L, y + 30, BLUE, 2) + line(L + k, y + 14, L + k, y + 30, BLUE, 2) + text(L + k / 2, y + 46, '1 公分', 'middle', 20, BLUE); return svg(L + n * k + 80, 134, b); }
 figs['11-a'] = scaleBar([0, 500, 1000], '公尺');
 figs['11-b'] = scaleBar([0, 2, 4], '公里');
 figs['11-c'] = (() => { const k = 46, L = 60, T = 44, rm = (x, y, w, h, s, fill) => poly([[L + x * k, T + y * k], [L + (x + w) * k, T + y * k], [L + (x + w) * k, T + (y + h) * k], [L + x * k, T + (y + h) * k]], fill, 3) + text(L + (x + w / 2) * k, T + (y + h / 2) * k, s, 'middle', 21);

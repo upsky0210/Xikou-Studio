@@ -57,7 +57,7 @@ const EN6B = {
      [
       "先聽結尾，再聽開頭。",
       "開頭的音，上排牙齒輕輕碰到下唇，喉嚨會振動。",
-      "這個字的開頭和 very 一樣。"
+      "有三個字的開頭要先閉起嘴唇，只有這個字不用。"
      ],
      "正確概念：念的是 volleyball（排球），開頭是 v 的音；baseball、basketball、badminton 開頭都是 b 的音\n破誤：「baseball」：結尾都是 ball，只聽結尾就作答；「basketball」：結尾都是 ball，沒聽清楚前面；「badminton」：記得有三個音節，但沒聽出開頭和結尾。\n回頭讀：Unit 1 Vocabulary（課本 pp.10–11）。",
      {
@@ -144,7 +144,7 @@ const EN6B = {
      [
       "句子說了兩個人，分開聽。",
       "but 前面說媽媽，but 後面說我。",
-      "媽媽的運動要用球棒，我的運動要用腳。"
+      "前面的運動有幾個音節？後面的運動，結尾聽得到 ball 嗎？"
      ],
      "正確概念：媽媽喜歡 baseball（棒球），我喜歡 soccer（足球）\n破誤：「媽媽喜歡打籃球，我喜歡踢足球。」：把 baseball 聽成 basketball；「媽媽喜歡打棒球，我喜歡打排球。」：前半句聽對了，但沒聽清楚 but 後面的運動；「媽媽喜歡打籃球，我喜歡打排球。」：兩種運動都沒有聽清楚。\n回頭讀：Unit 1 Sentence A（課本 p.12）。",
      {
@@ -207,7 +207,7 @@ const EN6B = {
      [
       "句子裡已經有動詞 like，所以要找一個助動詞。",
       "Cindy 是一個人，可以換成 she。",
-      "回答這一類問句時，會說 Yes, she …。"
+      "問 they 的時候用 do；換成問 she，要用哪一個？"
      ],
      "正確概念：Cindy 是第三人稱單數，問句用 does，後面的 like 用原形\n破誤：「do」：do 用在 you、we、they，Cindy 是一個人；「is」：句子裡已經有動詞 like，不能再用 is 來問；「are」：句子裡已經有動詞 like，不能用 are 來問。\n回頭讀：Unit 1 Story：Let's Find Out（課本 p.9）。"
     ],
@@ -336,66 +336,68 @@ const EN6B = {
      [
       "先跟著念一次，注意中間的音。",
       "嘴巴只要輕輕打開，音很短。",
-      "這個音和 sun 的母音一樣。"
+      "嘴巴放鬆、短短地發聲，像肚子被輕輕碰到時發出的聲音。"
      ],
-     "正確概念：念的是 hug（擁抱），中間是短音 u，和 sun、bug 一樣\n破誤：「a」：短音 a 嘴巴張得比較大，像 cat；「e」：短音 e 嘴巴往兩邊開，像 jet；「o」：短音 o 嘴巴張得圓一些，像 box。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
+     "正確概念：念的是 hug（擁抱），中間是短音 u，和 sun、bug 一樣\n破誤：「a」：短音 a 嘴巴張得比較大，像 cat；「e」：短音 e 嘴巴往兩邊開，像 jet；「o」：短音 o 嘴巴張得很開，像說「啊」，例如 box。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
      {
       "listen": "hug",
       "rate": 0.8
      }
     ],
     [
-     "下面四個字，哪一個字的母音念法和其他三個不同？可以按喇叭聽每個字。",
-     "pig",
+     "請聽三個英文字。哪一個字中間的母音和另外兩個不同？",
+     "第三個字",
      [
-      "jet",
-      "pet",
-      "red"
+      "第一個字",
+      "第二個字",
+      "三個字都一樣"
      ],
      [
-      "每個字都聽一次，只注意中間的音。",
-      "有三個字的母音是短音 e。",
-      "看看哪個字中間的字母和別人不同。"
+      "每個字只注意中間的音，可以按「慢速播放」。",
+      "跟著念念看：念中間的音時，嘴巴打開的大小一樣嗎？",
+      "有一個字的母音，嘴巴開得比較小。是第幾個字？"
      ],
-     "正確概念：jet、pet、red 都念短音 e；pig 念短音 i\n破誤：「jet」：jet 的 e 念短音 e，和另外兩個字一樣；「pet」：pet 的 e 念短音 e，和另外兩個字一樣；「red」：red 的 e 念短音 e，和另外兩個字一樣。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
+     "正確概念：念的是 pet、red、pig。pet 和 red 都是短音 e，pig 是短音 i\n破誤：「第一個字」：第一個字是 pet，母音和第二個字 red 一樣，都是短音 e；「第二個字」：第二個字是 red，母音和第一個字 pet 一樣，都是短音 e；「三個字都一樣」：沒有聽出第三個字 pig 的母音是短音 i。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
      {
-      "speakOptions": true
+      "listen": "pet. red. pig.",
+      "rate": 0.75
      }
     ],
     [
-     "哪一個字的母音和 box 一樣？可以按喇叭聽每個字。",
-     "sock",
+     "請聽三個英文字。哪一個字中間的母音和 box 一樣？",
+     "第二個字",
      [
-      "hug",
-      "jet",
-      "gift"
+      "第一個字",
+      "第三個字",
+      "三個字都不是"
      ],
      [
-      "先念 box，記住中間的音。",
-      "box 中間是短音 o。",
-      "這個字是穿在腳上的東西。"
+      "先自己念 box，記住中間的音。",
+      "念 box 中間的音，嘴巴要張得很開。",
+      "聽一個字，就跟著念一次。哪一個字的嘴巴也張得一樣開？"
      ],
-     "正確概念：box 和 sock 中間都是短音 o\n破誤：「hug」：hug 念短音 u；「jet」：jet 念短音 e；「gift」：gift 念短音 i。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
+     "正確概念：念的是 hug、sock、jet。sock 和 box 中間都是短音 o\n破誤：「第一個字」：第一個字是 hug，母音是短音 u；「第三個字」：第三個字是 jet，母音是短音 e；「三個字都不是」：沒有聽出第二個字 sock 的母音和 box 一樣。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
      {
-      "speakOptions": true
+      "listen": "hug. sock. jet.",
+      "rate": 0.75
      }
     ],
     [
      "請聽英文，選出你聽到的字。",
-     "bug",
+     "bag",
      [
       "big",
-      "bag",
-      "hug"
+      "bug",
+      "tag"
      ],
      [
       "先聽開頭，再聽中間。",
-      "開頭是 b 的音，再分清楚中間的母音。",
-      "中間的母音和 sun 一樣。"
+      "開頭要先閉起嘴唇，再分清楚中間的母音。",
+      "念中間的音時，嘴巴往兩邊張大，下巴往下。"
      ],
-     "正確概念：念的是 bug（蟲子）：b 的音加上短音 u 和 g\n破誤：「big」：開頭和結尾一樣，中間是短音 i；「bag」：開頭和結尾一樣，中間是短音 a；「hug」：母音和結尾一樣，開頭是 h 的音。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
+     "正確概念：念的是 bag（袋子）：b 的音加上短音 a 和 g\n破誤：「big」：開頭和結尾一樣，中間是短音 i；「bug」：開頭和結尾一樣，中間是短音 u；「tag」：母音和結尾一樣，開頭是 t 的音。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
      {
-      "listen": "bug",
+      "listen": "bag",
       "rate": 0.8
      }
     ],
@@ -765,7 +767,7 @@ const EN6B = {
      [
       "每個字都聽一次，不要只看字母。",
       "有三個字念長音 e，只是拼法不同。",
-      "找一找哪個字只有一個 e，後面也沒有不發音的 e。"
+      "有三個字的母音可以拉長，只有一個字的母音短短的。"
      ],
      "正確概念：tea、cheese、Pete 都念長音 e；pet 念短音 e\n破誤：「tea」：ea 念長音 e，和 Pete、cheese 一樣；「cheese」：ee 念長音 e，和 Pete、tea 一樣；「Pete」：字尾的 e 不發音，前面的 e 念長音。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.30）。",
      {
@@ -783,7 +785,7 @@ const EN6B = {
      [
       "先念 lime，記住中間的音。",
       "lime 念的是長音 i，像字母 I 的名字。",
-      "這個字是一種點心，ie 放在最後。"
+      "有三個字的母音短短的，找出母音可以拉長的那一個。"
      ],
      "正確概念：lime 的 i_e 和 pie 的 ie 都念長音 i\n破誤：「pink」：pink 的 i 念短音；「big」：big 的 i 念短音；「gift」：gift 的 i 念短音。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.30）。",
      {
@@ -1007,7 +1009,7 @@ const EN6B = {
      [
       "先聽開頭，再數一數有幾個音節。",
       "開頭是 s 的音，一共有三個音節，再比較第一個母音。",
-      "第一個母音和 sandwich 的 a 不同，中間的音節也沒有 w 的音。"
+      "三個音節的字不只一個。念第一個音節時，嘴巴是往兩邊張大，還是比較圓？"
      ],
      "正確概念：念的是 sausages（香腸），有三個音節；sandwiches 的第一個母音不同，中間的音節有 w 的音\n破誤：「sandwiches」：也是三個音節，但第一個母音不同，中間的音節有 w 的音；「sushi」：開頭都是 s 的音，但只有兩個音節；「tacos」：只聽到結尾有 s 的音。\n回頭讀：Unit 3 Vocabulary（課本 pp.38–39）。",
      {
@@ -1079,7 +1081,7 @@ const EN6B = {
      [
       "先找線索：是飯還是麵？來自哪一國？",
       "是飯，吃之前要拌，來自南韓。",
-      "這個字裡有三個 b。"
+      "這個字有三個音節，跟著念時，嘴唇要閉起來好幾次。"
      ],
      "正確概念：bibimbap 是韓式拌飯，來自南韓\n破誤：「sushi」：壽司也有飯，但不用拌，而且是日本的食物；「ramen」：拉麵是麵，不是飯；「pho」：pho 是越南的河粉，不是飯。\n回頭讀：Unit 3 Vocabulary（課本 pp.38–39）。"
     ],
@@ -1210,16 +1212,16 @@ const EN6B = {
      "依課本 Unit 3 的介紹，請聽問句，選出最合適的回答。",
      "Sausages are the most famous.",
      [
-      "Yes, I'd like to try some.",
-      "Germany is a big country.",
-      "I'm from Germany, not Japan."
+      "Tacos are the most famous.",
+      "Sushi is the most famous.",
+      "Pho is the most famous."
      ],
      [
-      "先聽第一個字，再聽問的是什麼東西。",
-      "問的是 food，回答要說出一種食物。",
+      "先聽問的是什麼，再聽句尾的國家。",
+      "四個回答都是食物，要聽清楚問的是哪一個國家。",
       "句尾的國家在歐洲，國名開頭的音和 jet 一樣。"
      ],
-     "正確概念：依課本的介紹，德國最有名的食物是香腸：Sausages are the most famous food in Germany.\n破誤：「Yes, I'd like to try some.」：這是回答想不想吃，沒有說出是哪一種食物；「Germany is a big country.」：問的是食物，不是國家的大小；「I'm from Germany, not Japan.」：問的是食物，不是你來自哪裡。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
+     "正確概念：依課本的介紹，德國最有名的食物是香腸：Sausages are the most famous food in Germany.\n破誤：「Tacos are the most famous.」：墨西哥夾餅是墨西哥有名的食物，問的是德國；「Sushi is the most famous.」：壽司是日本有名的食物，問的是德國；「Pho is the most famous.」：河粉是越南有名的食物，問的是德國。\n回頭讀：Unit 3 Sentence A（課本 p.40）。",
      {
       "listen": "What is the most famous food in Germany?",
       "rate": 0.9
@@ -1277,57 +1279,59 @@ const EN6B = {
    "q": [
     [
      "請聽英文，這個字的開頭是哪一組字母？",
-     "cr",
+     "br",
      [
-      "cl",
+      "bl",
       "pr",
-      "pl"
+      "cr"
      ],
      [
       "開頭有兩個子音，一個一個聽。",
-      "開頭先是 k 的音，再聽後面是 l 還是 r。",
-      "第二個音，和 red 的開頭一樣。"
+      "第一個音要先閉起嘴唇，喉嚨會振動。",
+      "跟著念第二個音：舌尖沒有碰到上排牙齒的後面。"
      ],
-     "正確概念：念的是 crown（皇冠），開頭是 cr；clown（小丑）開頭是 cl\n破誤：「cl」：cl 的第二個音像 class，cr 的第二個音像 cry；「pr」：第二個音對了，但開頭是 k 的音，不是 p；「pl」：兩個音都沒有聽清楚。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.46）。",
+     "正確概念：念的是 bread（麵包），開頭是 br\n破誤：「bl」：第一個音對了，bl 的第二個音像 black；「pr」：第二個音對了，但開頭是 b 的音，喉嚨會振動；「cr」：第二個音對了，但開頭是 b 的音，要先閉起嘴唇。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.46）。",
      {
-      "listen": "crown",
+      "listen": "bread",
       "rate": 0.8
      }
     ],
     [
-     "下面四個字，哪一個字的開頭念法和其他三個不同？可以按喇叭聽每個字。",
-     "grass",
+     "請聽三個英文字。哪一個字的開頭和另外兩個不同？",
+     "第一個字",
      [
-      "glass",
-      "glad",
-      "glue"
+      "第二個字",
+      "第三個字",
+      "三個字都一樣"
      ],
      [
-      "四個字開頭都是 g，要聽第二個音。",
-      "有三個字的第二個音是 l。",
-      "找一找哪個字的第二個音，和 red 的開頭一樣。"
+      "三個字的第一個音都一樣，要聽第二個音。可以按「慢速播放」。",
+      "跟著念念看：念第二個音時，舌尖有沒有碰到上排牙齒的後面？",
+      "有兩個字會碰到，有一個不會。不會的是第幾個字？"
      ],
-     "正確概念：glass、glad、glue 開頭是 gl；grass（草）開頭是 gr\n破誤：「glass」：glass 開頭是 gl，和 glad、glue 一樣；「glad」：glad 開頭是 gl，和另外兩個字一樣；「glue」：glue 開頭是 gl，和另外兩個字一樣。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.46）。",
+     "正確概念：念的是 grass、glad、glue。glad 和 glue 開頭是 gl，grass（草）開頭是 gr\n破誤：「第二個字」：第二個字是 glad，開頭和第三個字 glue 一樣，都是 gl；「第三個字」：第三個字是 glue，開頭和第二個字 glad 一樣，都是 gl；「三個字都一樣」：沒有聽出第一個字 grass 的開頭是 gr。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.46）。",
      {
-      "speakOptions": true
+      "listen": "grass. glad. glue.",
+      "rate": 0.75
      }
     ],
     [
-     "哪一個字的開頭和 play 一樣？可以按喇叭聽每個字。",
-     "plane",
+     "請聽三個英文字。哪一個字開頭的兩個音和 play 一樣？",
+     "第三個字",
      [
-      "pray",
-      "prince",
-      "black"
+      "第一個字",
+      "第二個字",
+      "三個字都不是"
      ],
      [
-      "play 的開頭有兩個子音，兩個都要一樣。",
-      "先找開頭是 p 的，再看第二個音。",
-      "這個字是一種交通工具。"
+      "先自己念 play，記住開頭的兩個音。",
+      "第一個音只吹氣，喉嚨不振動；聽聽看哪些字也是這樣。",
+      "再比第二個音：舌尖要碰到上排牙齒的後面，和 play 一樣。"
      ],
-     "正確概念：play 和 plane 開頭都是 pl\n破誤：「pray」：pray 開頭是 pr，後面的音和 play 一樣；「prince」：prince 開頭是 pr；「black」：black 開頭是 bl，第二個音對了，第一個音不同。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.46）。",
+     "正確概念：念的是 pray、black、plane。plane（飛機）和 play 開頭都是 pl\n破誤：「第一個字」：第一個字是 pray，開頭是 pr，第二個音不同；「第二個字」：第二個字是 black，開頭是 bl，第一個音不同；「三個字都不是」：沒有聽出第三個字 plane 的開頭也是 pl。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.46）。",
      {
-      "speakOptions": true
+      "listen": "pray. black. plane.",
+      "rate": 0.75
      }
     ],
     [
@@ -1440,7 +1444,7 @@ const EN6B = {
      [
       "先聽開頭的音。",
       "開頭是 b 的音，再聽第一個母音。",
-      "第一個母音和 big 一樣。"
+      "念第一個母音時，嘴角輕輕往兩邊拉，音短短的。"
      ],
      "正確概念：念的是 bitter（苦的），第一個母音是短音 i；butter 是奶油\n破誤：「butter」：開頭和結尾一樣，中間是短音 u，意思是奶油；「spicy」：都有兩個音節，沒聽清楚開頭；「sweet」：聽到中間有 t 的音就選了。\n回頭讀：Unit 4 Vocabulary（課本 pp.50–51）。",
      {
@@ -1483,19 +1487,19 @@ const EN6B = {
      "正確概念：辣的是 spicy，中間的 c 念 s 的音\n破誤：「salty」：salty 是鹹的，也是 s 開頭、y 結尾；「sour」：sour 是酸的；「bitter」：bitter 是苦的。\n回頭讀：Unit 4 Vocabulary（課本 pp.50–51）。"
     ],
     [
-     "爸爸煮湯時，不小心加了三次鹽。選出最合適的字填入：「The soup is too ____.」",
-     "salty",
+     "姐姐泡紅茶時，不小心加了太多糖。選出最合適的字填入：「The tea is too ____.」",
+     "sweet",
      [
-      "sweet",
+      "salty",
       "spicy",
       "sour"
      ],
      [
-      "先找線索：湯裡加了什麼？",
-      "鹽加太多，湯會變成什麼味道？",
-      "鹽的英文是 salt，這個字和它很像。"
+      "先找線索：紅茶裡加了什麼？",
+      "糖加太多，紅茶會變成什麼味道？",
+      "糖果和蛋糕吃起來，也是這種味道。"
      ],
-     "正確概念：鹽加太多會太鹹：too salty\n破誤：「sweet」：加了糖才會太甜；「spicy」：加了辣椒才會太辣；「sour」：加了醋或檸檬才會太酸。\n回頭讀：Unit 4 Vocabulary（課本 p.51）。"
+     "正確概念：糖加太多會太甜：too sweet\n破誤：「salty」：加了太多鹽才會太鹹；「spicy」：加了太多辣椒才會太辣；「sour」：加了太多檸檬才會太酸。\n回頭讀：Unit 4 Vocabulary（課本 p.51）。"
     ],
     [
      "請聽英文，選出意思正確的中文。",
@@ -1737,7 +1741,7 @@ const EN6B = {
      [
       "要聽聲音，不要只看字母。",
       "f 的音，有時候會用兩個字母來拼。",
-      "這個字和 phone 的開頭一樣。"
+      "念這個音時，上排牙齒輕輕碰到下唇，只吹氣，喉嚨不振動。"
      ],
      "正確概念：photo 的 ph 念 f 的音，和 fish 的開頭一樣\n破誤：「whale」：wh 念的是 w 的音，像 white；「shop」：sh 是 fish 結尾的音，不是開頭的音；「prince」：pr 的 p 還是念 p 的音。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.58）。",
      {
@@ -1755,7 +1759,7 @@ const EN6B = {
      [
       "先聽開頭，再聽中間的母音。",
       "開頭的音很短、很用力，不能拉長。",
-      "這個字的開頭和 cheese 一樣。"
+      "嘴巴嘟起來，先頂住再放開，像打噴嚏「哈啾」的「啾」。"
      ],
      "正確概念：念的是 chips（洋芋片），開頭是 ch；ships（船）開頭是 sh\n破誤：「ships」：開頭是 sh，音可以拉長；「shops」：開頭和中間的母音都不同；「tips」：開頭只有 t 的音。\n回頭讀：Unit 4 Phonics（課本 p.58）、Review 2 Phonics Review（課本 p.62）。",
      {
@@ -1794,7 +1798,7 @@ const EN6B = {
       "再想一想：chewy 是嘗到的味道，還是咬起來的感覺？",
       "chewy 是「有嚼勁的」，說的是珍珠。"
      ],
-     "正確概念：短文說 the bubbles are chewy，bubbles 是珍珠奶茶的珍珠；chewy（有嚼勁的）是口感\n破誤：「bubble tea 的「味道」」：chewy 說的是咬起來的感覺，不是味道；味道是 sweet；「mango ice 的「口感」」：芒果冰的口感是 soft；「mango ice 的「味道」」：芒果冰的味道是 sweet。\n回頭讀：Reading Skills：Mind Map（課本 p.5）、Unit 4 Reading（課本 p.57）。",
+     "正確概念：短文說 the bubbles are chewy，bubbles 是珍珠奶茶的珍珠；chewy（有嚼勁的）是口感\n破誤：「bubble tea 的『味道』」：chewy 說的是咬起來的感覺，不是味道；味道是 sweet；「mango ice 的『口感』」：芒果冰的口感是 soft；「mango ice 的『味道』」：芒果冰的味道是 sweet。\n回頭讀：Reading Skills：Mind Map（課本 p.5）、Unit 4 Reading（課本 p.57）。",
      {
       "passage": "Peter's friend Yuna is visiting Taiwan. Tonight they are at a night market. First, they try some fried chicken. It's crispy and salty. Next, they have bubble tea. The tea is sweet, and the bubbles are chewy. Last, they share some mango ice. It's soft and sweet. Yuna loves the night market!"
      }
@@ -1885,21 +1889,22 @@ const EN6B = {
      "正確概念：問食物的味道怎麼樣，用 How is／are …?；noodles 是複數，用 are\n破誤：「Where are the noodles?」：Where 問的是麵在哪裡；「Would you like some noodles?」：這是問對方想不想吃麵；「Whose noodles are they?」：Whose 問的是誰的麵。\n回頭讀：Unit 4 Sentence A、Grammar Tips（課本 p.52）。"
     ],
     [
-     "哪一組的三個字，開頭的念法都一樣？可以按喇叭聽每一組。",
-     "black, blue, blocks",
+     "請聽三組英文字，每組有兩個字。哪一組的兩個字，開頭的念法完全相同？",
+     "第二組",
      [
-      "glad, grass, glue",
-      "ship, shop, chair",
-      "crown, crab, clown"
+      "第一組",
+      "第三組",
+      "三組都不相同"
      ],
      [
-      "一組一組看，每個字的前兩個字母都要比。",
-      "有三組都混進了一個不一樣的字。",
-      "找一找哪一組三個字的第二個音都一樣。"
+      "聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。",
+      "有的組是第一個音不同，有的組是第二個音不同，都要注意。",
+      "有一組的兩個字，開頭都要先閉起嘴唇，第二個音也一樣。是第幾組？"
      ],
-     "正確概念：black、blue、blocks 開頭都是 bl\n破誤：「glad, grass, glue」：grass 開頭是 gr，另外兩個是 gl；「ship, shop, chair」：chair 開頭是 ch，另外兩個是 sh；「crown, crab, clown」：clown 開頭是 cl，另外兩個是 cr。\n回頭讀：Review 2 Phonics Review（課本 p.62）。",
+     "正確概念：第二組是 black 和 blue，開頭都是 bl；另外兩組的開頭都不一樣\n破誤：「第一組」：第一組是 ship 和 chair，開頭是 sh 和 ch；「第三組」：第三組是 clown 和 crown，開頭是 cl 和 cr；「三組都不相同」：沒有聽出第二組 black 和 blue 的開頭都是 bl。\n回頭讀：Review 2 Phonics Review（課本 p.62）。",
      {
-      "speakOptions": true
+      "listen": "One. ship, chair. Two. black, blue. Three. clown, crown.",
+      "rate": 0.75
      }
     ],
     [
@@ -1961,7 +1966,7 @@ const EN6B = {
      [
       "先聽開頭，再聽結尾。",
       "開頭的舌頭要放在牙齒中間。",
-      "這個字的開頭和 three 一樣。"
+      "開頭只吹氣，喉嚨不振動；結尾的音，舌頭會頂一下。"
      ],
      "正確概念：念的是 third（第三），開頭是 th\n破誤：「first」：中間的母音一樣，但開頭是 f 的音；「second」：記得是前面幾個，但沒聽清楚開頭；「tenth」：聽到 th 的音就選了，但 tenth 的 th 在結尾。\n回頭讀：Culture & Festivals Listen and Say（課本 p.63）。",
      {
@@ -2060,8 +2065,8 @@ const EN6B = {
      ],
      [
       "先聽是哪個國家、幾月。",
-      "再聽大家在做什麼：跑步、跌倒、第一名。",
-      "大家從山坡上往下跑，追著一樣圓圓的東西。"
+      "再聽大家在做什麼動作，注意 run 這個字。",
+      "hill 是山坡。哪一個節慶是在山坡上舉行的？"
      ],
      "正確概念：五月最後一個星期一，在英國的陡坡上賽跑，是 Cheese Rolling Festival（滾起司大賽）\n破誤：「番茄大戰」：番茄大戰在八月，大家互相丟番茄，不是賽跑；「潑水節」：潑水節在四月的泰國，大家玩水；「亡靈節」：亡靈節在十一月的墨西哥，家人懷念親人。\n回頭讀：Culture & Festivals：Cheese Rolling Festival（課本 p.65）。",
      {

@@ -8,7 +8,7 @@ q('L01-Q1', '聽力：聽音選字', '請聽英文，選出你聽到的運動。
   [['baseball', '音近字', '結尾都是 ball，只聽結尾就作答'],
    ['basketball', '音近字', '結尾都是 ball，沒聽清楚前面'],
    ['badminton', '音近字', '記得有三個音節，但沒聽出開頭和結尾']],
-  ['先聽結尾，再聽開頭。', '開頭的音，上排牙齒輕輕碰到下唇，喉嚨會振動。', '這個字的開頭和 very 一樣。'],
+  ['先聽結尾，再聽開頭。', '開頭的音，上排牙齒輕輕碰到下唇，喉嚨會振動。', '有三個字的開頭要先閉起嘴唇，只有這個字不用。'],
   { concept: '念的是 volleyball（排球），開頭是 v 的音；baseball、basketball、badminton 開頭都是 b 的音', ref: VOC });
 q('L01-Q2', '聽力：聽音選字', '請聽英文，選出你聽到的運動。', listen('table tennis', 0.8), 'table tennis',
   [['tennis', '漏聽開頭', '只聽到後面的 tennis，漏了前面還有一個字'],
@@ -38,7 +38,7 @@ q('L01-Q6', '聽力：聽句子選意思', '請聽英文，選出意思正確的
   [['媽媽喜歡打籃球，我喜歡踢足球。', '音近字', '把 baseball 聽成 basketball'],
    ['媽媽喜歡打棒球，我喜歡打排球。', '細節聽錯', '前半句聽對了，但沒聽清楚 but 後面的運動'],
    ['媽媽喜歡打籃球，我喜歡打排球。', '細節聽錯', '兩種運動都沒有聽清楚']],
-  ['句子說了兩個人，分開聽。', 'but 前面說媽媽，but 後面說我。', '媽媽的運動要用球棒，我的運動要用腳。'],
+  ['句子說了兩個人，分開聽。', 'but 前面說媽媽，but 後面說我。', '前面的運動有幾個音節？後面的運動，結尾聽得到 ball 嗎？'],
   { concept: '媽媽喜歡 baseball（棒球），我喜歡 soccer（足球）', ref: 'Unit 1 Sentence A（課本 p.12）' });
 q('L01-Q7', '聽力：聽短對話', '請聽對話。Zoe 喜歡做什麼運動？',
   listen("Peter: Do you like to play tennis, Zoe? Zoe: No, I don't. I like to play volleyball. What about you? Peter: I like to play badminton.", 0.9), '排球',
@@ -58,7 +58,7 @@ q('L02-Q2', '句型：問別人喜歡的運動', '選出正確的字填入空格
   [['do', '第三人稱混淆', 'do 用在 you、we、they，Cindy 是一個人'],
    ['is', '助動詞混淆', '句子裡已經有動詞 like，不能再用 is 來問'],
    ['are', '助動詞混淆', '句子裡已經有動詞 like，不能用 are 來問']],
-  ['句子裡已經有動詞 like，所以要找一個助動詞。', 'Cindy 是一個人，可以換成 she。', '回答這一類問句時，會說 Yes, she …。'],
+  ['句子裡已經有動詞 like，所以要找一個助動詞。', 'Cindy 是一個人，可以換成 she。', '問 they 的時候用 do；換成問 she，要用哪一個？'],
   { concept: 'Cindy 是第三人稱單數，問句用 does，後面的 like 用原形', ref: 'Unit 1 Story：Let\'s Find Out（課本 p.9）' });
 q('L02-Q3', '句型：回答喜不喜歡', 'Danny 不喜歡足球，他喜歡棒球。有人問他：「Do you like to play soccer?」他要怎麼回答？', null, "No, I don't. I like to play baseball.",
   [['Yes, I do. I like to play baseball.', '簡答不一致', '他不喜歡足球，不能回答 Yes'],
@@ -96,27 +96,27 @@ const SO = 'Unit 1 Phonics Sound It Out（課本 p.18）';
 q('L03-Q1', '聽力：聽音辨母音', '請聽英文，中間的母音是哪一個字母？', listen('hug', 0.8), 'u',
   [['a', '短母音混淆', '短音 a 嘴巴張得比較大，像 cat'],
    ['e', '短母音混淆', '短音 e 嘴巴往兩邊開，像 jet'],
-   ['o', '短母音混淆', '短音 o 嘴巴張得圓一些，像 box']],
-  ['先跟著念一次，注意中間的音。', '嘴巴只要輕輕打開，音很短。', '這個音和 sun 的母音一樣。'],
+   ['o', '短母音混淆', '短音 o 嘴巴張得很開，像說「啊」，例如 box']],
+  ['先跟著念一次，注意中間的音。', '嘴巴只要輕輕打開，音很短。', '嘴巴放鬆、短短地發聲，像肚子被輕輕碰到時發出的聲音。'],
   { concept: '念的是 hug（擁抱），中間是短音 u，和 sun、bug 一樣', ref: SO });
-q('L03-Q2', '發音：選出母音不同的字', '下面四個字，哪一個字的母音念法和其他三個不同？可以按喇叭聽每個字。', SAY, 'pig',
-  [['jet', '短母音混淆', 'jet 的 e 念短音 e，和另外兩個字一樣'],
-   ['pet', '短母音混淆', 'pet 的 e 念短音 e，和另外兩個字一樣'],
-   ['red', '短母音混淆', 'red 的 e 念短音 e，和另外兩個字一樣']],
-  ['每個字都聽一次，只注意中間的音。', '有三個字的母音是短音 e。', '看看哪個字中間的字母和別人不同。'],
-  { concept: 'jet、pet、red 都念短音 e；pig 念短音 i', ref: SO });
-q('L03-Q3', '發音：找出相同的母音', '哪一個字的母音和 box 一樣？可以按喇叭聽每個字。', SAY, 'sock',
-  [['hug', '短母音混淆', 'hug 念短音 u'],
-   ['jet', '短母音混淆', 'jet 念短音 e'],
-   ['gift', '短母音混淆', 'gift 念短音 i']],
-  ['先念 box，記住中間的音。', 'box 中間是短音 o。', '這個字是穿在腳上的東西。'],
-  { concept: 'box 和 sock 中間都是短音 o', ref: SO });
-q('L03-Q4', '聽力：聽音選字', '請聽英文，選出你聽到的字。', listen('bug', 0.8), 'bug',
+q('L03-Q2', '聽力：找出母音不同的字', '請聽三個英文字。哪一個字中間的母音和另外兩個不同？', listen('pet. red. pig.', 0.75), '第三個字',
+  [['第一個字', '短母音混淆', '第一個字是 pet，母音和第二個字 red 一樣，都是短音 e'],
+   ['第二個字', '短母音混淆', '第二個字是 red，母音和第一個字 pet 一樣，都是短音 e'],
+   ['三個字都一樣', '短母音混淆', '沒有聽出第三個字 pig 的母音是短音 i']],
+  ['每個字只注意中間的音，可以按「慢速播放」。', '跟著念念看：念中間的音時，嘴巴打開的大小一樣嗎？', '有一個字的母音，嘴巴開得比較小。是第幾個字？'],
+  { concept: '念的是 pet、red、pig。pet 和 red 都是短音 e，pig 是短音 i', ref: SO });
+q('L03-Q3', '聽力：找出相同的母音', '請聽三個英文字。哪一個字中間的母音和 box 一樣？', listen('hug. sock. jet.', 0.75), '第二個字',
+  [['第一個字', '短母音混淆', '第一個字是 hug，母音是短音 u'],
+   ['第三個字', '短母音混淆', '第三個字是 jet，母音是短音 e'],
+   ['三個字都不是', '短母音混淆', '沒有聽出第二個字 sock 的母音和 box 一樣']],
+  ['先自己念 box，記住中間的音。', '念 box 中間的音，嘴巴要張得很開。', '聽一個字，就跟著念一次。哪一個字的嘴巴也張得一樣開？'],
+  { concept: '念的是 hug、sock、jet。sock 和 box 中間都是短音 o', ref: SO });
+q('L03-Q4', '聽力：聽音選字', '請聽英文，選出你聽到的字。', listen('bag', 0.8), 'bag',
   [['big', '短母音混淆', '開頭和結尾一樣，中間是短音 i'],
-   ['bag', '短母音混淆', '開頭和結尾一樣，中間是短音 a'],
-   ['hug', '音近字', '母音和結尾一樣，開頭是 h 的音']],
-  ['先聽開頭，再聽中間。', '開頭是 b 的音，再分清楚中間的母音。', '中間的母音和 sun 一樣。'],
-  { concept: '念的是 bug（蟲子）：b 的音加上短音 u 和 g', ref: SO });
+   ['bug', '短母音混淆', '開頭和結尾一樣，中間是短音 u'],
+   ['tag', '開頭子音混淆', '母音和結尾一樣，開頭是 t 的音']],
+  ['先聽開頭，再聽中間。', '開頭要先閉起嘴唇，再分清楚中間的母音。', '念中間的音時，嘴巴往兩邊張大，下巴往下。'],
+  { concept: '念的是 bag（袋子）：b 的音加上短音 a 和 g', ref: SO });
 const dodge = passage("Dodgeball is a fun team sport. Two teams play on one court. You throw soft balls at the other team. Can you move fast? Then the balls can't hit you! You don't need a racket or a bat. You only need soft balls and good friends. Our dodgeball team plays every Friday after school. Come and join us!");
 q('L03-Q5', '閱讀：找出事實', '依上面的短文，打躲避球（dodgeball）需要什麼？', dodge, '軟的球',
   [['球拍', '細節讀錯', "短文說 You don't need a racket，不需要球拍"],

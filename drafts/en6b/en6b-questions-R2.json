@@ -142,35 +142,36 @@
  {
   "id": "L14-Q5",
   "level": "L14",
-  "type": "發音：開頭子音分組",
-  "stem": "哪一組的三個字，開頭的念法都一樣？可以按喇叭聽每一組。",
+  "type": "聽力：找出開頭相同的一組",
+  "stem": "請聽三組英文字，每組有兩個字。哪一組的兩個字，開頭的念法完全相同？",
   "attachment": {
-   "speakOptions": true
+   "listen": "One. ship, chair. Two. black, blue. Three. clown, crown.",
+   "rate": 0.75
   },
-  "answer": "black, blue, blocks",
+  "answer": "第二組",
   "distractors": [
    {
-    "text": "glad, grass, glue",
-    "misconception": "grass 開頭是 gr，另外兩個是 gl",
-    "trap": "l 和 r 混淆"
-   },
-   {
-    "text": "ship, shop, chair",
-    "misconception": "chair 開頭是 ch，另外兩個是 sh",
+    "text": "第一組",
+    "misconception": "第一組是 ship 和 chair，開頭是 sh 和 ch",
     "trap": "開頭子音混淆"
    },
    {
-    "text": "crown, crab, clown",
-    "misconception": "clown 開頭是 cl，另外兩個是 cr",
+    "text": "第三組",
+    "misconception": "第三組是 clown 和 crown，開頭是 cl 和 cr",
     "trap": "l 和 r 混淆"
+   },
+   {
+    "text": "三組都不相同",
+    "misconception": "沒有聽出第二組 black 和 blue 的開頭都是 bl",
+    "trap": "開頭子音混淆"
    }
   ],
   "hints": [
-   "一組一組看，每個字的前兩個字母都要比。",
-   "有三組都混進了一個不一樣的字。",
-   "找一找哪一組三個字的第二個音都一樣。"
+   "聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。",
+   "有的組是第一個音不同，有的組是第二個音不同，都要注意。",
+   "有一組的兩個字，開頭都要先閉起嘴唇，第二個音也一樣。是第幾組？"
   ],
-  "explanation": "正確概念：black、blue、blocks 開頭都是 bl\n破誤：「glad, grass, glue」：grass 開頭是 gr，另外兩個是 gl；「ship, shop, chair」：chair 開頭是 ch，另外兩個是 sh；「crown, crab, clown」：clown 開頭是 cl，另外兩個是 cr。\n回頭讀：Review 2 Phonics Review（課本 p.62）。",
+  "explanation": "正確概念：第二組是 black 和 blue，開頭都是 bl；另外兩組的開頭都不一樣\n破誤：「第一組」：第一組是 ship 和 chair，開頭是 sh 和 ch；「第三組」：第三組是 clown 和 crown，開頭是 cl 和 cr；「三組都不相同」：沒有聽出第二組 black 和 blue 的開頭都是 bl。\n回頭讀：Review 2 Phonics Review（課本 p.62）。",
   "verify": {
    "kind": "judge",
    "basis": "Review 2 Phonics Review（課本 p.62）；聽力對話與閱讀短文為自行編寫"

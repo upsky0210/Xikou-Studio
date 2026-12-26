@@ -20,7 +20,7 @@ export function buildUnit(name) {
       id, level: id.slice(0, 3), type, stem, attachment, answer,
       distractors: d.map(([text, trap, misconception]) => ({ text, misconception, trap })),
       hints,
-      explanation: `正確概念：${e.concept}\n破誤：${d.map(([t, , m]) => `「${t}」：${m}`).join('；')}。\n回頭讀：${e.ref}。`,
+      explanation: `正確概念：${e.concept}\n破誤：${d.map(([t, , m]) => `「${t.replace(/「/g, '『').replace(/」/g, '』')}」：${m}`).join('；')}。\n回頭讀：${e.ref}。`,
       verify: { kind: 'judge', basis: `${e.ref}${e.basis ? '：' + e.basis : ''}；聽力對話與閱讀短文為自行編寫` },
     });
   }

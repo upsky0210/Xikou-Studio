@@ -29,7 +29,7 @@
   "hints": [
    "先聽結尾，再聽開頭。",
    "開頭的音，上排牙齒輕輕碰到下唇，喉嚨會振動。",
-   "這個字的開頭和 very 一樣。"
+   "有三個字的開頭要先閉起嘴唇，只有這個字不用。"
   ],
   "explanation": "正確概念：念的是 volleyball（排球），開頭是 v 的音；baseball、basketball、badminton 開頭都是 b 的音\n破誤：「baseball」：結尾都是 ball，只聽結尾就作答；「basketball」：結尾都是 ball，沒聽清楚前面；「badminton」：記得有三個音節，但沒聽出開頭和結尾。\n回頭讀：Unit 1 Vocabulary（課本 pp.10–11）。",
   "verify": {
@@ -213,7 +213,7 @@
   "hints": [
    "句子說了兩個人，分開聽。",
    "but 前面說媽媽，but 後面說我。",
-   "媽媽的運動要用球棒，我的運動要用腳。"
+   "前面的運動有幾個音節？後面的運動，結尾聽得到 ball 嗎？"
   ],
   "explanation": "正確概念：媽媽喜歡 baseball（棒球），我喜歡 soccer（足球）\n破誤：「媽媽喜歡打籃球，我喜歡踢足球。」：把 baseball 聽成 basketball；「媽媽喜歡打棒球，我喜歡打排球。」：前半句聽對了，但沒聽清楚 but 後面的運動；「媽媽喜歡打籃球，我喜歡打排球。」：兩種運動都沒有聽清楚。\n回頭讀：Unit 1 Sentence A（課本 p.12）。",
   "verify": {
@@ -321,7 +321,7 @@
   "hints": [
    "句子裡已經有動詞 like，所以要找一個助動詞。",
    "Cindy 是一個人，可以換成 she。",
-   "回答這一類問句時，會說 Yes, she …。"
+   "問 they 的時候用 do；換成問 she，要用哪一個？"
   ],
   "explanation": "正確概念：Cindy 是第三人稱單數，問句用 does，後面的 like 用原形\n破誤：「do」：do 用在 you、we、they，Cindy 是一個人；「is」：句子裡已經有動詞 like，不能再用 is 來問；「are」：句子裡已經有動詞 like，不能用 are 來問。\n回頭讀：Unit 1 Story：Let's Find Out（課本 p.9）。",
   "verify": {
@@ -554,16 +554,16 @@
    },
    {
     "text": "o",
-    "misconception": "短音 o 嘴巴張得圓一些，像 box",
+    "misconception": "短音 o 嘴巴張得很開，像說「啊」，例如 box",
     "trap": "短母音混淆"
    }
   ],
   "hints": [
    "先跟著念一次，注意中間的音。",
    "嘴巴只要輕輕打開，音很短。",
-   "這個音和 sun 的母音一樣。"
+   "嘴巴放鬆、短短地發聲，像肚子被輕輕碰到時發出的聲音。"
   ],
-  "explanation": "正確概念：念的是 hug（擁抱），中間是短音 u，和 sun、bug 一樣\n破誤：「a」：短音 a 嘴巴張得比較大，像 cat；「e」：短音 e 嘴巴往兩邊開，像 jet；「o」：短音 o 嘴巴張得圓一些，像 box。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
+  "explanation": "正確概念：念的是 hug（擁抱），中間是短音 u，和 sun、bug 一樣\n破誤：「a」：短音 a 嘴巴張得比較大，像 cat；「e」：短音 e 嘴巴往兩邊開，像 jet；「o」：短音 o 嘴巴張得很開，像說「啊」，例如 box。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Phonics Sound It Out（課本 p.18）；聽力對話與閱讀短文為自行編寫"
@@ -572,35 +572,36 @@
  {
   "id": "L03-Q2",
   "level": "L03",
-  "type": "發音：選出母音不同的字",
-  "stem": "下面四個字，哪一個字的母音念法和其他三個不同？可以按喇叭聽每個字。",
+  "type": "聽力：找出母音不同的字",
+  "stem": "請聽三個英文字。哪一個字中間的母音和另外兩個不同？",
   "attachment": {
-   "speakOptions": true
+   "listen": "pet. red. pig.",
+   "rate": 0.75
   },
-  "answer": "pig",
+  "answer": "第三個字",
   "distractors": [
    {
-    "text": "jet",
-    "misconception": "jet 的 e 念短音 e，和另外兩個字一樣",
+    "text": "第一個字",
+    "misconception": "第一個字是 pet，母音和第二個字 red 一樣，都是短音 e",
     "trap": "短母音混淆"
    },
    {
-    "text": "pet",
-    "misconception": "pet 的 e 念短音 e，和另外兩個字一樣",
+    "text": "第二個字",
+    "misconception": "第二個字是 red，母音和第一個字 pet 一樣，都是短音 e",
     "trap": "短母音混淆"
    },
    {
-    "text": "red",
-    "misconception": "red 的 e 念短音 e，和另外兩個字一樣",
+    "text": "三個字都一樣",
+    "misconception": "沒有聽出第三個字 pig 的母音是短音 i",
     "trap": "短母音混淆"
    }
   ],
   "hints": [
-   "每個字都聽一次，只注意中間的音。",
-   "有三個字的母音是短音 e。",
-   "看看哪個字中間的字母和別人不同。"
+   "每個字只注意中間的音，可以按「慢速播放」。",
+   "跟著念念看：念中間的音時，嘴巴打開的大小一樣嗎？",
+   "有一個字的母音，嘴巴開得比較小。是第幾個字？"
   ],
-  "explanation": "正確概念：jet、pet、red 都念短音 e；pig 念短音 i\n破誤：「jet」：jet 的 e 念短音 e，和另外兩個字一樣；「pet」：pet 的 e 念短音 e，和另外兩個字一樣；「red」：red 的 e 念短音 e，和另外兩個字一樣。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
+  "explanation": "正確概念：念的是 pet、red、pig。pet 和 red 都是短音 e，pig 是短音 i\n破誤：「第一個字」：第一個字是 pet，母音和第二個字 red 一樣，都是短音 e；「第二個字」：第二個字是 red，母音和第一個字 pet 一樣，都是短音 e；「三個字都一樣」：沒有聽出第三個字 pig 的母音是短音 i。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Phonics Sound It Out（課本 p.18）；聽力對話與閱讀短文為自行編寫"
@@ -609,35 +610,36 @@
  {
   "id": "L03-Q3",
   "level": "L03",
-  "type": "發音：找出相同的母音",
-  "stem": "哪一個字的母音和 box 一樣？可以按喇叭聽每個字。",
+  "type": "聽力：找出相同的母音",
+  "stem": "請聽三個英文字。哪一個字中間的母音和 box 一樣？",
   "attachment": {
-   "speakOptions": true
+   "listen": "hug. sock. jet.",
+   "rate": 0.75
   },
-  "answer": "sock",
+  "answer": "第二個字",
   "distractors": [
    {
-    "text": "hug",
-    "misconception": "hug 念短音 u",
+    "text": "第一個字",
+    "misconception": "第一個字是 hug，母音是短音 u",
     "trap": "短母音混淆"
    },
    {
-    "text": "jet",
-    "misconception": "jet 念短音 e",
+    "text": "第三個字",
+    "misconception": "第三個字是 jet，母音是短音 e",
     "trap": "短母音混淆"
    },
    {
-    "text": "gift",
-    "misconception": "gift 念短音 i",
+    "text": "三個字都不是",
+    "misconception": "沒有聽出第二個字 sock 的母音和 box 一樣",
     "trap": "短母音混淆"
    }
   ],
   "hints": [
-   "先念 box，記住中間的音。",
-   "box 中間是短音 o。",
-   "這個字是穿在腳上的東西。"
+   "先自己念 box，記住中間的音。",
+   "念 box 中間的音，嘴巴要張得很開。",
+   "聽一個字，就跟著念一次。哪一個字的嘴巴也張得一樣開？"
   ],
-  "explanation": "正確概念：box 和 sock 中間都是短音 o\n破誤：「hug」：hug 念短音 u；「jet」：jet 念短音 e；「gift」：gift 念短音 i。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
+  "explanation": "正確概念：念的是 hug、sock、jet。sock 和 box 中間都是短音 o\n破誤：「第一個字」：第一個字是 hug，母音是短音 u；「第三個字」：第三個字是 jet，母音是短音 e；「三個字都不是」：沒有聽出第二個字 sock 的母音和 box 一樣。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Phonics Sound It Out（課本 p.18）；聽力對話與閱讀短文為自行編寫"
@@ -649,10 +651,10 @@
   "type": "聽力：聽音選字",
   "stem": "請聽英文，選出你聽到的字。",
   "attachment": {
-   "listen": "bug",
+   "listen": "bag",
    "rate": 0.8
   },
-  "answer": "bug",
+  "answer": "bag",
   "distractors": [
    {
     "text": "big",
@@ -660,22 +662,22 @@
     "trap": "短母音混淆"
    },
    {
-    "text": "bag",
-    "misconception": "開頭和結尾一樣，中間是短音 a",
+    "text": "bug",
+    "misconception": "開頭和結尾一樣，中間是短音 u",
     "trap": "短母音混淆"
    },
    {
-    "text": "hug",
-    "misconception": "母音和結尾一樣，開頭是 h 的音",
-    "trap": "音近字"
+    "text": "tag",
+    "misconception": "母音和結尾一樣，開頭是 t 的音",
+    "trap": "開頭子音混淆"
    }
   ],
   "hints": [
    "先聽開頭，再聽中間。",
-   "開頭是 b 的音，再分清楚中間的母音。",
-   "中間的母音和 sun 一樣。"
+   "開頭要先閉起嘴唇，再分清楚中間的母音。",
+   "念中間的音時，嘴巴往兩邊張大，下巴往下。"
   ],
-  "explanation": "正確概念：念的是 bug（蟲子）：b 的音加上短音 u 和 g\n破誤：「big」：開頭和結尾一樣，中間是短音 i；「bag」：開頭和結尾一樣，中間是短音 a；「hug」：母音和結尾一樣，開頭是 h 的音。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
+  "explanation": "正確概念：念的是 bag（袋子）：b 的音加上短音 a 和 g\n破誤：「big」：開頭和結尾一樣，中間是短音 i；「bug」：開頭和結尾一樣，中間是短音 u；「tag」：母音和結尾一樣，開頭是 t 的音。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.18）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Phonics Sound It Out（課本 p.18）；聽力對話與閱讀短文為自行編寫"

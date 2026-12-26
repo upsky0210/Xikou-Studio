@@ -10,7 +10,7 @@ const T = (x, y, s, size = 15, a = 'middle') => `<text x="${x}" y="${y}" text-an
 // bars：[[名稱（可用 / 換行）, 數值, 顏色]]
 function chart(file, title, unit, max, step, bars, xname = '') {
   const W = 360, H = 270, L = 46, R = 12, top = 62, base = 212, h = base - top;
-  let s = T(W / 2, 18, title, 16) + T(8, 43, unit, 13, 'start');
+  let s = T(W / 2, 18, title, 16) + T(8, bars.some((b) => b[1] > max * 0.95) ? 37 : 43, unit, 13, 'start');
   for (let v = 0; v <= max; v += step) {
     const y = base - (v / max) * h;
     s += `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="${v ? '#d5d5d5' : INK}" stroke-width="${v ? 1 : 2}"/>` + T(L - 7, y, v, 13, 'end');

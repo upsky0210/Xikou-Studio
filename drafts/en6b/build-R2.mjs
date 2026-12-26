@@ -25,12 +25,12 @@ q('L14-Q4', '句型：依情境提問', '同學正在吃麵，你想知道那碗
    ['Whose noodles are they?', '疑問詞混淆', 'Whose 問的是誰的麵']],
   ['先想清楚：是要請他吃，還是要問怎麼樣？', '問「怎麼樣」要用哪一個疑問詞？', '這個疑問詞也用在 ____ are you?'],
   { concept: '問食物的味道怎麼樣，用 How is／are …?；noodles 是複數，用 are', ref: 'Unit 4 Sentence A、Grammar Tips（課本 p.52）' });
-q('L14-Q5', '發音：開頭子音分組', '哪一組的三個字，開頭的念法都一樣？可以按喇叭聽每一組。', SAY, 'black, blue, blocks',
-  [['glad, grass, glue', 'l 和 r 混淆', 'grass 開頭是 gr，另外兩個是 gl'],
-   ['ship, shop, chair', '開頭子音混淆', 'chair 開頭是 ch，另外兩個是 sh'],
-   ['crown, crab, clown', 'l 和 r 混淆', 'clown 開頭是 cl，另外兩個是 cr']],
-  ['一組一組看，每個字的前兩個字母都要比。', '有三組都混進了一個不一樣的字。', '找一找哪一組三個字的第二個音都一樣。'],
-  { concept: 'black、blue、blocks 開頭都是 bl', ref: 'Review 2 Phonics Review（課本 p.62）' });
+q('L14-Q5', '聽力：找出開頭相同的一組', '請聽三組英文字，每組有兩個字。哪一組的兩個字，開頭的念法完全相同？', listen('One. ship, chair. Two. black, blue. Three. clown, crown.', 0.75), '第二組',
+  [['第一組', '開頭子音混淆', '第一組是 ship 和 chair，開頭是 sh 和 ch'],
+   ['第三組', 'l 和 r 混淆', '第三組是 clown 和 crown，開頭是 cl 和 cr'],
+   ['三組都不相同', '開頭子音混淆', '沒有聽出第二組 black 和 blue 的開頭都是 bl']],
+  ['聽到 One、Two、Three，就是要換下一組了。可以按「慢速播放」。', '有的組是第一個音不同，有的組是第二個音不同，都要注意。', '有一組的兩個字，開頭都要先閉起嘴唇，第二個音也一樣。是第幾組？'],
+  { concept: '第二組是 black 和 blue，開頭都是 bl；另外兩組的開頭都不一樣', ref: 'Review 2 Phonics Review（課本 p.62）' });
 q('L14-Q6', '聽力：聽句子選意思', '請聽英文，選出意思正確的中文。', listen("I'd like to try some tacos, but they're too spicy.", 0.9), '我想吃墨西哥夾餅，但是太辣了。',
   [['我想吃墨西哥夾餅，但是太鹹了。', '音近字', '把 spicy 聽成 salty'],
    ['我想吃香腸，但是太辣了。', '細節聽錯', '沒聽清楚食物，香腸是 sausages'],

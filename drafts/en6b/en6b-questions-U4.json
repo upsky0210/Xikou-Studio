@@ -67,7 +67,7 @@
   "hints": [
    "先聽開頭的音。",
    "開頭是 b 的音，再聽第一個母音。",
-   "第一個母音和 big 一樣。"
+   "念第一個母音時，嘴角輕輕往兩邊拉，音短短的。"
   ],
   "explanation": "正確概念：念的是 bitter（苦的），第一個母音是短音 i；butter 是奶油\n破誤：「butter」：開頭和結尾一樣，中間是短音 u，意思是奶油；「spicy」：都有兩個音節，沒聽清楚開頭；「sweet」：聽到中間有 t 的音就選了。\n回頭讀：Unit 4 Vocabulary（課本 pp.50–51）。",
   "verify": {
@@ -152,32 +152,32 @@
   "id": "L11-Q5",
   "level": "L11",
   "type": "字彙：看情境選味道",
-  "stem": "爸爸煮湯時，不小心加了三次鹽。選出最合適的字填入：「The soup is too ____.」",
+  "stem": "姐姐泡紅茶時，不小心加了太多糖。選出最合適的字填入：「The tea is too ____.」",
   "attachment": null,
-  "answer": "salty",
+  "answer": "sweet",
   "distractors": [
    {
-    "text": "sweet",
-    "misconception": "加了糖才會太甜",
+    "text": "salty",
+    "misconception": "加了太多鹽才會太鹹",
     "trap": "情境不合"
    },
    {
     "text": "spicy",
-    "misconception": "加了辣椒才會太辣",
+    "misconception": "加了太多辣椒才會太辣",
     "trap": "情境不合"
    },
    {
     "text": "sour",
-    "misconception": "加了醋或檸檬才會太酸",
+    "misconception": "加了太多檸檬才會太酸",
     "trap": "情境不合"
    }
   ],
   "hints": [
-   "先找線索：湯裡加了什麼？",
-   "鹽加太多，湯會變成什麼味道？",
-   "鹽的英文是 salt，這個字和它很像。"
+   "先找線索：紅茶裡加了什麼？",
+   "糖加太多，紅茶會變成什麼味道？",
+   "糖果和蛋糕吃起來，也是這種味道。"
   ],
-  "explanation": "正確概念：鹽加太多會太鹹：too salty\n破誤：「sweet」：加了糖才會太甜；「spicy」：加了辣椒才會太辣；「sour」：加了醋或檸檬才會太酸。\n回頭讀：Unit 4 Vocabulary（課本 p.51）。",
+  "explanation": "正確概念：糖加太多會太甜：too sweet\n破誤：「salty」：加了太多鹽才會太鹹；「spicy」：加了太多辣椒才會太辣；「sour」：加了太多檸檬才會太酸。\n回頭讀：Unit 4 Vocabulary（課本 p.51）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 4 Vocabulary（課本 p.51）；聽力對話與閱讀短文為自行編寫"
@@ -635,7 +635,7 @@
   "hints": [
    "要聽聲音，不要只看字母。",
    "f 的音，有時候會用兩個字母來拼。",
-   "這個字和 phone 的開頭一樣。"
+   "念這個音時，上排牙齒輕輕碰到下唇，只吹氣，喉嚨不振動。"
   ],
   "explanation": "正確概念：photo 的 ph 念 f 的音，和 fish 的開頭一樣\n破誤：「whale」：wh 念的是 w 的音，像 white；「shop」：sh 是 fish 結尾的音，不是開頭的音；「prince」：pr 的 p 還是念 p 的音。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.58）。",
   "verify": {
@@ -673,7 +673,7 @@
   "hints": [
    "先聽開頭，再聽中間的母音。",
    "開頭的音很短、很用力，不能拉長。",
-   "這個字的開頭和 cheese 一樣。"
+   "嘴巴嘟起來，先頂住再放開，像打噴嚏「哈啾」的「啾」。"
   ],
   "explanation": "正確概念：念的是 chips（洋芋片），開頭是 ch；ships（船）開頭是 sh\n破誤：「ships」：開頭是 sh，音可以拉長；「shops」：開頭和中間的母音都不同；「tips」：開頭只有 t 的音。\n回頭讀：Unit 4 Phonics（課本 p.58）、Review 2 Phonics Review（課本 p.62）。",
   "verify": {
@@ -749,7 +749,7 @@
    "再想一想：chewy 是嘗到的味道，還是咬起來的感覺？",
    "chewy 是「有嚼勁的」，說的是珍珠。"
   ],
-  "explanation": "正確概念：短文說 the bubbles are chewy，bubbles 是珍珠奶茶的珍珠；chewy（有嚼勁的）是口感\n破誤：「bubble tea 的「味道」」：chewy 說的是咬起來的感覺，不是味道；味道是 sweet；「mango ice 的「口感」」：芒果冰的口感是 soft；「mango ice 的「味道」」：芒果冰的味道是 sweet。\n回頭讀：Reading Skills：Mind Map（課本 p.5）、Unit 4 Reading（課本 p.57）。",
+  "explanation": "正確概念：短文說 the bubbles are chewy，bubbles 是珍珠奶茶的珍珠；chewy（有嚼勁的）是口感\n破誤：「bubble tea 的『味道』」：chewy 說的是咬起來的感覺，不是味道；味道是 sweet；「mango ice 的『口感』」：芒果冰的口感是 soft；「mango ice 的『味道』」：芒果冰的味道是 sweet。\n回頭讀：Reading Skills：Mind Map（課本 p.5）、Unit 4 Reading（課本 p.57）。",
   "verify": {
    "kind": "judge",
    "basis": "Reading Skills：Mind Map（課本 p.5）、Unit 4 Reading（課本 p.57）；聽力對話與閱讀短文為自行編寫"
