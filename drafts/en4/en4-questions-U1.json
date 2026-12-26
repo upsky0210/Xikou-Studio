@@ -66,8 +66,8 @@
   ],
   "hints": [
    "先聽這個字有幾個音節。",
-   "這個字開頭的音和 lemon 很像。",
-   "想想 cola、soy milk、hot chocolate 念起來是什麼樣子，再和聽到的字比一比。"
+   "這個字開頭的音是 l，和 like 的開頭一樣。",
+   "把四種飲料的英文都念一遍，哪一種的開頭也是 l？"
   ],
   "explanation": "正確概念：念的是 lemonade（檸檬水）。lemonade 有三個音節，開頭的音和 lemon 很像。\n破誤：「可樂」：課本把 cola 和 lemonade 畫在一起，兩種冷飲的英文記反了；「豆漿」：聽到不熟的字，就選了印象最深的飲料；「熱巧克力」：lemonade 的 -ade 和 chocolate 的 -ate 聽起來很像。\n回頭讀：Unit 1 Vocabulary（課本 p.20）。",
   "verify": {
@@ -137,7 +137,7 @@
   "hints": [
    "先看開頭是 co 還是 ca。",
    "再數一數中間有幾個 f。",
-   "最後看結尾：coffee 結尾有兩個 e。"
+   "最後看結尾：念起來是長音 e，這裡要寫幾個 e？"
   ],
   "explanation": "正確概念：咖啡是 coffee：c-o-f-f-e-e，中間兩個 f，結尾兩個 e。\n破誤：「cofee」：只寫了一個 f，忘了 coffee 有兩個 f；「coffe」：照念的音拼，漏掉了結尾的 e；「caffee」：把開頭的 o 寫成 a。\n回頭讀：Unit 1 Vocabulary（課本 p.20）。",
   "verify": {
@@ -388,7 +388,7 @@
   "hints": [
    "先看主詞是誰。",
    "Jason 可以用 he 代替。",
-   "回想課本：Boka likes milk tea. 的 likes 怎麼寫。"
+   "回想課本 Grammar Tips：主詞是 he 或 she 時，like 要不要變？"
   ],
   "explanation": "正確概念：Jason 是一個人（he），說他喜歡什麼時，like 要加 s：Jason likes soy milk.\n破誤：「like」：忘了 Jason 是一個人，like 後面要加 s；「liking」：把 like 加了 ing，但這句沒有 is；「to like」：在動詞前面多加了 to。\n回頭讀：Unit 1 Sentence B（課本 p.23）、Grammar Tips（課本 p.25）。",
   "verify": {
@@ -524,11 +524,10 @@
   "id": "L03-Q1",
   "level": "L03",
   "type": "聽力：聽音選字",
-  "stem": "請聽英文，選出你聽到的字。可以按喇叭聽每個選項。",
+  "stem": "請聽英文，選出你聽到的字。",
   "attachment": {
    "listen": "seat",
-   "rate": 0.8,
-   "speakOptions": true
+   "rate": 0.8
   },
   "answer": "seat",
   "distractors": [
@@ -599,35 +598,36 @@
  {
   "id": "L03-Q3",
   "level": "L03",
-  "type": "發音：長音 e",
-  "stem": "哪一個字裡的 e 念長音，和 Eve 的第一個音一樣？可以按喇叭聽每個字。",
+  "type": "發音：聽出長音 e",
+  "stem": "請聽三個英文字。哪一個字的母音和 Eve 的第一個音一樣？",
   "attachment": {
-   "speakOptions": true
+   "listen": "red. these. bed.",
+   "rate": 0.8
   },
-  "answer": "these",
+  "answer": "第二個字",
   "distractors": [
    {
-    "text": "red",
-    "misconception": "看到字裡有 e，就以為都念長音",
+    "text": "第一個字",
+    "misconception": "第一個字是 red，e 念短音",
     "trap": "長短音混淆"
    },
    {
-    "text": "bet",
-    "misconception": "看到 e 就選了，沒注意後面沒有不發音的 e",
+    "text": "第三個字",
+    "misconception": "第三個字是 bed，e 念短音",
     "trap": "長短音混淆"
    },
    {
-    "text": "bed",
-    "misconception": "bed 只有一個 e，後面沒有不發音的 e，念短音",
+    "text": "三個字都不是",
+    "misconception": "沒有聽出第二個字 these 的母音是長音 e",
     "trap": "長短音混淆"
    }
   ],
   "hints": [
-   "先聽每個字的母音是長音還是短音。",
-   "長音 e 可以拼成 e_e、ea 或 ee。",
-   "找字尾有一個不發音的 e 的字。"
+   "先自己念 Eve，記住第一個音。",
+   "三個字只注意中間的母音，可以按「慢速播放」。",
+   "跟著念每個字：哪一個字的母音，念的時候嘴角往兩邊拉開、聲音比較長？"
   ],
-  "explanation": "正確概念：these 是 e_e 的拼法：字尾的 e 不發音，前面的 e 念長音，和 Eve 一樣。red、bet、bed 的 e 念短音。\n破誤：「red」：看到字裡有 e，就以為都念長音；「bet」：看到 e 就選了，沒注意後面沒有不發音的 e；「bed」：bed 只有一個 e，後面沒有不發音的 e，念短音。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.28）、Listen and Circle（課本 p.29）。",
+  "explanation": "正確概念：念的是 red、these、bed。these 的 e 念長音，和 Eve 一樣；red、bed 的 e 念短音。\n破誤：「第一個字」：第一個字是 red，e 念短音；「第三個字」：第三個字是 bed，e 念短音；「三個字都不是」：沒有聽出第二個字 these 的母音是長音 e。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.28）、Listen and Circle（課本 p.29）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 1 Phonics Sound It Out（課本 p.28）、Listen and Circle（課本 p.29）；聽力對話與閱讀短文為自行編寫"

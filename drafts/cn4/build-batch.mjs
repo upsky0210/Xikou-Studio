@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 export const d = (text, misconception) => ({ text, misconception });
 
 export function question(type, stem, answer, distractors, hints, concept, basis, read) {
-  const corrections = distractors.map(({ text, misconception }) => `「${text}」：${misconception}`).join(' ');
+  const corrections = distractors.map(({ text, misconception }) => `「${text.replace(/「/g, "『").replace(/」/g, "』")}」：${misconception}`).join(' ');
   return {
     type,
     stem,

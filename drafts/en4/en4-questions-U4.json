@@ -67,7 +67,7 @@
   "hints": [
    "先聽一共念了幾個字。",
    "這個科目有兩個字，第二個字是 studies。",
-   "想想課本上學地方、歷史和生活的那一科。"
+   "studies 和 study 長得很像。哪一科的英文用到這個字？"
   ],
   "explanation": "正確概念：念的是 social studies（社會），有兩個字；science 是自然科學，只有一個字。\n破誤：「自然科學」：social 和 science 開頭都是 s 的音，只聽開頭就作答；「音樂」：沒聽清楚，就選了課本上排在旁邊的科目；「體育」：social studies 和 Physical Education 都是兩個字，把兩科記混了。\n回頭讀：Unit 4 Vocabulary（課本 p.67）。",
   "verify": {
@@ -136,8 +136,8 @@
   ],
   "hints": [
    "這個字開頭的 s 後面有一個不發音的字母。",
-   "先寫 sci，再寫 en。",
-   "結尾和 nice 的結尾一樣，是 ce。"
+   "中間有兩個母音字母連在一起，有沒有漏掉一個？",
+   "結尾念 s 的音，要寫 se 還是 ce？想想 nice、rice 的結尾。"
   ],
   "explanation": "正確概念：自然科學是 science：s-c-i-e-n-c-e。開頭 sc 念 s 的音，結尾是 ce。\n破誤：「sience」：照念的音拼，漏掉了 s 後面不發音的 c；「scence」：漏掉了中間的 i；「sciense」：把結尾的 ce 寫成 se。\n回頭讀：Unit 4 Vocabulary（課本 p.67）。",
   "verify": {
@@ -511,7 +511,7 @@
    "再看「她的」寫對了沒有。",
    "最後看 What's 裡的 is 和後面的 subject 單複數有沒有配合。"
   ],
-  "explanation": "正確概念：What's 是 What is；「她的」是 her；is 配單數 subject：What's her favorite subject?（問好幾科要說 What are her favorite subjects?）\n破誤：「What's she favorite subject?」：用了「她」，沒有用「她的」；「What her favorite subject?」：漏了 is，What's 是 What is 的縮寫；「What's her favorite subjects?」：What's 裡的 is 要配單數 subject；說好幾科時，is 要改成 are，subject 也要加 s。\n回頭讀：Unit 4 Sentence B（課本 p.69）。",
+  "explanation": "正確概念：What's 是 What is；「她的」是 her；is 配單數 subject：What's her favorite subject?（問好幾科要說 What are her favorite subjects?）。\n破誤：「What's she favorite subject?」：用了「她」，沒有用「她的」；「What her favorite subject?」：漏了 is，What's 是 What is 的縮寫；「What's her favorite subjects?」：What's 裡的 is 要配單數 subject；說好幾科時，is 要改成 are，subject 也要加 s。\n回頭讀：Unit 4 Sentence B（課本 p.69）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 4 Sentence B（課本 p.69）；聽力對話與閱讀短文為自行編寫"
@@ -521,11 +521,10 @@
   "id": "L13-Q1",
   "level": "L13",
   "type": "聽力：聽音選字",
-  "stem": "請聽英文，選出你聽到的字。可以按喇叭聽每個選項。",
+  "stem": "請聽英文，選出你聽到的字。",
   "attachment": {
    "listen": "glue",
-   "rate": 0.8,
-   "speakOptions": true
+   "rate": 0.8
   },
   "answer": "glue",
   "distractors": [
@@ -559,35 +558,36 @@
  {
   "id": "L13-Q2",
   "level": "L13",
-  "type": "發音：選出母音念法不同的字",
-  "stem": "下面四個字，哪一個字的母音念法和其他三個不同？可以按喇叭聽每個字。",
+  "type": "發音：聽出母音念法不同的字",
+  "stem": "請聽三個英文字。哪一個字的母音和另外兩個不同？",
   "attachment": {
-   "speakOptions": true
+   "listen": "Luke. clay. fruit.",
+   "rate": 0.8
   },
-  "answer": "clay",
+  "answer": "第二個字",
   "distractors": [
    {
-    "text": "Luke",
-    "misconception": "看到 u_e 和 ue、ui 的字母不同，就以為念法也不同",
-    "trap": "拼字組合混淆"
+    "text": "第一個字",
+    "misconception": "第一個字是 Luke，母音和第三個字 fruit 一樣",
+    "trap": "母音混淆"
    },
    {
-    "text": "glue",
-    "misconception": "看到 ue 和 u_e、ui 的字母不同，就以為念法也不同",
-    "trap": "拼字組合混淆"
+    "text": "第三個字",
+    "misconception": "第三個字是 fruit，母音和第一個字 Luke 一樣",
+    "trap": "母音混淆"
    },
    {
-    "text": "fruit",
-    "misconception": "看到 ui 和 u_e、ue 的字母不同，就以為念法也不同",
-    "trap": "拼字組合混淆"
+    "text": "三個字都一樣",
+    "misconception": "沒有聽出第二個字 clay 的母音和另外兩個不同",
+    "trap": "母音混淆"
    }
   ],
   "hints": [
-   "先聽每個字的母音，不要只看拼法。",
-   "Luke 的 u_e、glue 的 ue、fruit 的 ui 念法一樣。",
-   "找一找哪一個字裡沒有 u，母音和 day 一樣。"
+   "先不管開頭和結尾的子音，只聽母音，可以按「慢速播放」。",
+   "跟著念念看：念母音時，嘴巴是圓圓的，還是往兩邊拉開？",
+   "有兩個字念母音時，嘴巴是圓的。另一個是第幾個字？"
   ],
-  "explanation": "正確概念：Luke、glue、fruit 的母音念法一樣；clay 的 ay 念長音 a，和 day 一樣，所以不同。\n破誤：「Luke」：看到 u_e 和 ue、ui 的字母不同，就以為念法也不同；「glue」：看到 ue 和 u_e、ui 的字母不同，就以為念法也不同；「fruit」：看到 ui 和 u_e、ue 的字母不同，就以為念法也不同。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.74）、Listen and Circle（課本 p.75）。",
+  "explanation": "正確概念：念的是 Luke、clay、fruit。Luke 的 u_e 和 fruit 的 ui 念法一樣；clay 的 ay 念長音 a，所以不同。\n破誤：「第一個字」：第一個字是 Luke，母音和第三個字 fruit 一樣；「第三個字」：第三個字是 fruit，母音和第一個字 Luke 一樣；「三個字都一樣」：沒有聽出第二個字 clay 的母音和另外兩個不同。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.74）、Listen and Circle（課本 p.75）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 4 Phonics Sound It Out（課本 p.74）、Listen and Circle（課本 p.75）；聽力對話與閱讀短文為自行編寫"
@@ -621,7 +621,7 @@
   ],
   "hints": [
    "先念 cute，c 和 u 之間像多了一個 y 的音。",
-   "Luke 的 u_e 沒有 y 的音，是另一種念法。",
+   "念念看 cute 和 Luke，母音前面的聲音一樣嗎？",
    "一個一個聽，找母音前面也有 y 的音的字。"
   ],
   "explanation": "正確概念：u_e 有兩種念法：cute、mule 念 [ju]（母音前有 y 的音）；Luke、flute 念 [u]。glue 的 ue 也念 [u]。\n破誤：「Luke」：Luke 也是 u_e，但它的母音前面沒有 y 的音；「flute」：flute 也是 u_e，但念法和 Luke 一樣；「glue」：glue 是 ue 的拼法，母音前面沒有 y 的音。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.74）、Listen and Circle（課本 p.75）。",
@@ -730,8 +730,8 @@
   ],
   "hints": [
    "回想課本裡 Boka 星期二上的課。",
-   "他在那堂課 is playing 某一種球。",
-   "那種球的英文是兩個字，第二個字是 ball。"
+   "課本用 He is … 那一句說他正在做什麼。",
+   "另外三件事，是在哪些課或哪個故事裡做的？先把它們去掉。"
   ],
   "explanation": "正確概念：課本說 Boka has PE class on Tuesday. He is playing tee ball.：Boka 在體育課打樂樂棒球。\n破誤：「畫畫（painting）」：這是 Jello 在美術課做的事；「寫中文字（writing Chinese words）」：這是 Boka 和 Jello 一起在國語課做的事；「做菜（cooking）」：把故事裡的烹飪課和課本短文記混了。\n回頭讀：Unit 4 Reading（課本 p.72）。",
   "verify": {

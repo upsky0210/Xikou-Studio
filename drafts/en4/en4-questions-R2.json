@@ -64,7 +64,7 @@
   "hints": [
    "先聽今天是星期幾，開頭是 W。",
    "再聽 Lily 上的是哪一堂課。",
-   "最後聽 She is 後面的動作。"
+   "最後聽 Lily is 後面的動作。"
   ],
   "explanation": "正確概念：Today is Wednesday. Lily is swimming in PE class.：今天是星期三，Lily 在體育課游泳。\n破誤：「今天是星期四，Lily 在體育課游泳。」：沒聽清楚 Today is 後面的星期；「今天是星期三，Lily 在音樂課唱歌。」：星期聽對了，但課和動作都聽錯了；「今天是星期三，Lily 在體育課畫畫。」：課聽對了，但沒聽清楚她在做什麼。\n回頭讀：Unit 3 Sentence A（課本 p.54）、Review 2 Listen and Number（課本 p.77）。",
   "verify": {

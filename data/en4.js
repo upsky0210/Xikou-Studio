@@ -70,8 +70,8 @@ const EN4 = {
      ],
      [
       "先聽這個字有幾個音節。",
-      "這個字開頭的音和 lemon 很像。",
-      "想想 cola、soy milk、hot chocolate 念起來是什麼樣子，再和聽到的字比一比。"
+      "這個字開頭的音是 l，和 like 的開頭一樣。",
+      "把四種飲料的英文都念一遍，哪一種的開頭也是 l？"
      ],
      "正確概念：念的是 lemonade（檸檬水）。lemonade 有三個音節，開頭的音和 lemon 很像。\n破誤：「可樂」：課本把 cola 和 lemonade 畫在一起，兩種冷飲的英文記反了；「豆漿」：聽到不熟的字，就選了印象最深的飲料；「熱巧克力」：lemonade 的 -ade 和 chocolate 的 -ate 聽起來很像。\n回頭讀：Unit 1 Vocabulary（課本 p.20）。",
      {
@@ -105,7 +105,7 @@ const EN4 = {
      [
       "先看開頭是 co 還是 ca。",
       "再數一數中間有幾個 f。",
-      "最後看結尾：coffee 結尾有兩個 e。"
+      "最後看結尾：念起來是長音 e，這裡要寫幾個 e？"
      ],
      "正確概念：咖啡是 coffee：c-o-f-f-e-e，中間兩個 f，結尾兩個 e。\n破誤：「cofee」：只寫了一個 f，忘了 coffee 有兩個 f；「coffe」：照念的音拼，漏掉了結尾的 e；「caffee」：把開頭的 o 寫成 a。\n回頭讀：Unit 1 Vocabulary（課本 p.20）。"
     ],
@@ -227,7 +227,7 @@ const EN4 = {
      [
       "先看主詞是誰。",
       "Jason 可以用 he 代替。",
-      "回想課本：Boka likes milk tea. 的 likes 怎麼寫。"
+      "回想課本 Grammar Tips：主詞是 he 或 she 時，like 要不要變？"
      ],
      "正確概念：Jason 是一個人（he），說他喜歡什麼時，like 要加 s：Jason likes soy milk.\n破誤：「like」：忘了 Jason 是一個人，like 後面要加 s；「liking」：把 like 加了 ing，但這句沒有 is；「to like」：在動詞前面多加了 to。\n回頭讀：Unit 1 Sentence B（課本 p.23）、Grammar Tips（課本 p.25）。"
     ],
@@ -306,7 +306,7 @@ const EN4 = {
    "intro": "e_e、ea、ee 都念長音 e（Eve、tea、tree）；讀飲料的營養標示，找出細節（Find Details）。",
    "q": [
     [
-     "請聽英文，選出你聽到的字。可以按喇叭聽每個選項。",
+     "請聽英文，選出你聽到的字。",
      "seat",
      [
       "sit",
@@ -321,8 +321,7 @@ const EN4 = {
      "正確概念：念的是 seat。ea 念長音 e，開頭是 s，結尾是 t；sit 的 i 是短音。\n破誤：「sit」：開頭和結尾一樣，但沒分出母音是長音還是短音；「beat」：母音和結尾一樣，但沒聽清楚開頭的音；「weed」：只聽到長音 e，沒有比對開頭和結尾。\n回頭讀：Unit 1 Phonics Listen, Point, and Say（課本 p.29）。",
      {
       "listen": "seat",
-      "rate": 0.8,
-      "speakOptions": true
+      "rate": 0.8
      }
     ],
     [
@@ -344,21 +343,22 @@ const EN4 = {
      }
     ],
     [
-     "哪一個字裡的 e 念長音，和 Eve 的第一個音一樣？可以按喇叭聽每個字。",
-     "these",
+     "請聽三個英文字。哪一個字的母音和 Eve 的第一個音一樣？",
+     "第二個字",
      [
-      "red",
-      "bet",
-      "bed"
+      "第一個字",
+      "第三個字",
+      "三個字都不是"
      ],
      [
-      "先聽每個字的母音是長音還是短音。",
-      "長音 e 可以拼成 e_e、ea 或 ee。",
-      "找字尾有一個不發音的 e 的字。"
+      "先自己念 Eve，記住第一個音。",
+      "三個字只注意中間的母音，可以按「慢速播放」。",
+      "跟著念每個字：哪一個字的母音，念的時候嘴角往兩邊拉開、聲音比較長？"
      ],
-     "正確概念：these 是 e_e 的拼法：字尾的 e 不發音，前面的 e 念長音，和 Eve 一樣。red、bet、bed 的 e 念短音。\n破誤：「red」：看到字裡有 e，就以為都念長音；「bet」：看到 e 就選了，沒注意後面沒有不發音的 e；「bed」：bed 只有一個 e，後面沒有不發音的 e，念短音。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.28）、Listen and Circle（課本 p.29）。",
+     "正確概念：念的是 red、these、bed。these 的 e 念長音，和 Eve 一樣；red、bed 的 e 念短音。\n破誤：「第一個字」：第一個字是 red，e 念短音；「第三個字」：第三個字是 bed，e 念短音；「三個字都不是」：沒有聽出第二個字 these 的母音是長音 e。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.28）、Listen and Circle（課本 p.29）。",
      {
-      "speakOptions": true
+      "listen": "red. these. bed.",
+      "rate": 0.8
      }
     ],
     [
@@ -470,7 +470,7 @@ const EN4 = {
      [
       "先聽這個字有幾個音節。",
       "這個字的後半和 apples 一樣，前面還多了一段。",
-      "前面多了 pine 這一段，所以它不是蘋果，是課本上另一種比較大的水果。"
+      "前面多了一段，就不是原來的 apples 了。課本上還有哪一種水果，英文裡也有 apple？"
      ],
      "正確概念：念的是 pineapples（鳳梨）。它的後半是 apples，但整個字是鳳梨，不是蘋果。\n破誤：「蘋果」：聽到後半的 apples，就選了蘋果；「木瓜」：只記得是有好幾個音節的水果，沒聽清楚開頭；「葡萄」：grapes 和 pineapples 結尾的音很像，只聽結尾就作答。\n回頭讀：Unit 2 Vocabulary（課本 p.34）。",
      {
@@ -502,9 +502,9 @@ const EN4 = {
       "bananes"
      ],
      [
-      "先拼出一根香蕉 banana。",
-      "數一數 banana 裡有幾個 n。",
-      "複數只要在 banana 後面加一個字母。"
+      "先把一根香蕉的英文念一遍，分成三個音節。",
+      "一個音節一個音節寫，n 的音出現幾次？",
+      "兩根以上的香蕉，變成複數的方法和 apple 一樣。"
      ],
      "正確概念：一根香蕉是 banana（b-a-n-a-n-a），兩個 n；複數直接加 s：bananas。\n破誤：「banannas」：中間多寫了一個 n；「bananaes」：以為複數要加 es；「bananes」：把最後的 a 拿掉再加 es。\n回頭讀：Unit 2 Vocabulary（課本 p.34）。"
     ],
@@ -519,7 +519,7 @@ const EN4 = {
      [
       "回想故事裡的材料單 What you need。",
       "材料單上寫了柳橙和蘋果各要幾個。",
-      "Kevin 回答 We need … oranges. 的數字，比五多一。"
+      "Kevin 看著材料單回答 We need … oranges.，在心裡把那一句再念一次。"
      ],
      "正確概念：故事裡問 How many oranges do we need?，回答 We need six oranges.，要六個柳橙。\n破誤：「five」：只記得是五、六、七其中一個，沒有回想 Kevin 的回答；「seven」：把 Sentence B 的 seven oranges 和故事記混了；「two」：把材料單上的 2 apples 當成柳橙的數量。\n回頭讀：Unit 2 Story（課本 p.32）。"
     ],
@@ -705,7 +705,7 @@ const EN4 = {
    "intro": "i_e、ie、igh 都念長音 i（bite、pie、light）；讀短文時在腦中想像畫面（Visualize），找出誰吃水果吃得聰明。",
    "q": [
     [
-     "請聽英文，選出你聽到的字。可以按喇叭聽每個選項。",
+     "請聽英文，選出你聽到的字。",
      "pie",
      [
       "tea",
@@ -720,8 +720,7 @@ const EN4 = {
      "正確概念：念的是 pie（派）。ie 念長音 i，和 kite、light 的母音一樣。\n破誤：「tea」：只聽到是一個很短的字，沒分出母音是長音 i 還是長音 e；「bit」：聽到 i 的音，但沒分出是長音還是短音；「hay」：把長音 i 聽成 a_e、ay 的長音 a。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.42）、Listen, Point, and Say（課本 p.43）。",
      {
       "listen": "pie",
-      "rate": 0.8,
-      "speakOptions": true
+      "rate": 0.8
      }
     ],
     [
@@ -743,21 +742,22 @@ const EN4 = {
      }
     ],
     [
-     "哪一個字的 i 念長音，和 bite 的母音一樣？可以按喇叭聽每個字。",
-     "time",
+     "請聽三個英文字。哪一個字的母音和 bite 的母音一樣？",
+     "第三個字",
      [
-      "bit",
-      "sit",
-      "hit"
+      "第一個字",
+      "第二個字",
+      "三個字都不是"
      ],
      [
-      "先聽每個字的母音是長音還是短音。",
-      "長音 i 可以拼成 i_e、ie 或 igh。",
-      "找字尾有一個不發音的 e 的字。"
+      "先自己念 bite，記住中間的母音。",
+      "三個字只注意中間的母音，可以按「慢速播放」。",
+      "念 bite 時，嘴巴會從張開變成往兩邊拉。跟著念每個字，哪一個也會這樣？"
      ],
-     "正確概念：time 是 i_e 的拼法：字尾的 e 不發音，前面的 i 念長音，和 bite 一樣。bit、sit、hit 的 i 都念短音。\n破誤：「bit」：和 bite 長得很像，但少了字尾的 e，就念短音；「sit」：看到 i 就選了，沒注意後面沒有不發音的 e；「hit」：看到 i 就選了，沒注意後面沒有不發音的 e。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.42）、Listen and Circle（課本 p.43）。",
+     "正確概念：念的是 sit、hit、time。time 的 i 念長音，和 bite 一樣；sit、hit 的 i 念短音。\n破誤：「第一個字」：第一個字是 sit，i 念短音；「第二個字」：第二個字是 hit，i 念短音；「三個字都不是」：沒有聽出第三個字 time 的母音是長音 i。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.42）、Listen and Circle（課本 p.43）。",
      {
-      "speakOptions": true
+      "listen": "sit. hit. time.",
+      "rate": 0.8
      }
     ],
     [
@@ -1000,7 +1000,7 @@ const EN4 = {
      [
       "先聽開頭的音，是 W、T 還是 S？",
       "開頭是 W 的星期只有一個。",
-      "它排在 Tuesday 和 Thursday 中間。"
+      "從 Monday 開始，照順序念出一星期的七天，看看聽到的是第幾天。"
      ],
      "正確概念：念的是 Wednesday（星期三），開頭是 w 的音；中間的 d 不發音。\n破誤：「星期二」：記得 Wednesday 在一週中間，但和前一天記混了；「星期四」：記得 Wednesday 在一週中間，但和後一天記混了；「星期日」：只聽到 day，沒聽清楚前面。\n回頭讀：Unit 3 Vocabulary（課本 p.53）。",
      {
@@ -1033,8 +1033,8 @@ const EN4 = {
      ],
      [
       "這個字裡有一個字母寫出來卻不發音。",
-      "先寫 Wed，再寫 nes。",
-      "最後接上所有星期都有的結尾。"
+      "把它分成三段慢慢寫：開頭、中間、最後的 day。",
+      "不發音的字母在開頭那一段的最後。再檢查中間那一段，母音字母有沒有漏掉。"
      ],
      "正確概念：星期三是 Wednesday：W-e-d-n-e-s-d-a-y。中間的 d 寫出來但不發音。\n破誤：「Wensday」：照念的音拼，漏掉了不發音的 d 和中間的 e；「Wedensday」：把 d 和 n 中間多寫了一個 e；「Wednsday」：漏掉了 n 後面的 e。\n回頭讀：Unit 3 Vocabulary（課本 p.53）。"
     ],
@@ -1049,7 +1049,7 @@ const EN4 = {
      [
       "回想故事裡大家是星期幾去動物園的。",
       "那天動物園沒開，門口的牌子寫了 Opening Hours。",
-      "牌子上寫的是從 Monday 的隔天開始，一直到 Monday 的前一天。"
+      "大家去的那天剛好休息。一星期裡其他的日子，牌子上寫有沒有開？"
      ],
      "正確概念：故事那天是 Monday，動物園沒開；牌子上寫 Opening Hours: Tuesday – Sunday，動物園星期二到星期日開。\n破誤：「星期一到星期五」：以為動物園和學校一樣，週末休息；「星期一到星期日」：以為動物園每天都開，忘了大家去的那天它沒開；「星期二到星期六」：記得從星期二開始，但記錯了最後一天。\n回頭讀：Unit 3 Story（課本 p.50）。"
     ],
@@ -1215,7 +1215,7 @@ const EN4 = {
    "intro": "o_e、oa、ow 都念長音 o（hole、goat、snow）；讀一週的打掃計畫，做筆記（Take Notes）。",
    "q": [
     [
-     "請聽英文，選出你聽到的字。可以按喇叭聽每個選項。",
+     "請聽英文，選出你聽到的字。",
      "coat",
      [
       "goat",
@@ -1230,8 +1230,7 @@ const EN4 = {
      "正確概念：念的是 coat（外套）。oa 念長音 o，開頭的 c 念 k 的音。\n破誤：「goat」：c 和 g 的音很像，沒聽清楚開頭；「boat」：母音和結尾一樣，只聽後半就作答；「cat」：開頭和結尾一樣，但沒聽出 oa 念長音 o。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.60）。",
      {
       "listen": "coat",
-      "rate": 0.8,
-      "speakOptions": true
+      "rate": 0.8
      }
     ],
     [
@@ -1253,21 +1252,22 @@ const EN4 = {
      }
     ],
     [
-     "哪一個字的 o 念長音，和 hole 的母音一樣？可以按喇叭聽每個字。",
-     "hope",
+     "請聽三個英文字。哪一個字的母音和 hole 的母音一樣？",
+     "第一個字",
      [
-      "hot",
-      "not",
-      "on"
+      "第二個字",
+      "第三個字",
+      "三個字都不是"
      ],
      [
-      "先聽每個字的母音是長音還是短音。",
-      "長音 o 可以拼成 o_e、oa 或 ow。",
-      "找字尾有一個不發音的 e 的字。"
+      "先自己念 hole，記住中間的母音。",
+      "三個字只注意中間的母音，可以按「慢速播放」。",
+      "念 hole 時，嘴巴會慢慢變圓。跟著念每個字，哪一個也會這樣？"
      ],
-     "正確概念：hope 是 o_e 的拼法：字尾的 e 不發音，前面的 o 念長音，和 hole 一樣。hot、not、on 的 o 念短音。\n破誤：「hot」：看到 o 就選了，沒注意後面沒有不發音的 e；「not」：看到 o 就選了，沒注意字尾沒有不發音的 e；「on」：看到 o 就以為念長音。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.60）、Listen and Circle（課本 p.61）。",
+     "正確概念：念的是 hope、hot、not。hope 的 o 念長音，和 hole 一樣；hot、not 的 o 念短音。\n破誤：「第二個字」：第二個字是 hot，o 念短音；「第三個字」：第三個字是 not，o 念短音；「三個字都不是」：沒有聽出第一個字 hope 的母音是長音 o。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.60）、Listen and Circle（課本 p.61）。",
      {
-      "speakOptions": true
+      "listen": "hope. hot. not.",
+      "rate": 0.8
      }
     ],
     [
@@ -1301,7 +1301,7 @@ const EN4 = {
       "看那一句後面是哪兩天。",
       "把兩個星期翻成中文。"
      ],
-     "正確概念：短文說 He reads books on Wednesday and Saturday.，Max 星期三和星期六看書。\n破誤：「星期一和星期四」：把游泳的日子當成打掃的日子；「星期二和星期五」：把騎腳踏車的日子當成打掃的日子；「星期日」：以為週末才有空看書，但 Max 星期日休息。\n回頭讀：Unit 3 Reading（課本 pp.58–59）、Reading Skills：Take Notes。",
+     "正確概念：短文說 He reads books on Wednesday and Saturday.，Max 星期三和星期六看書。\n破誤：「星期一和星期四」：把游泳的日子當成看書的日子；「星期二和星期五」：把騎腳踏車的日子當成看書的日子；「星期日」：以為週末才有空看書，但 Max 星期日休息。\n回頭讀：Unit 3 Reading（課本 pp.58–59）、Reading Skills：Take Notes。",
      {
       "passage": "Max is busy every week. He swims on Monday and Thursday. He rides a bike on Tuesday and Friday. He reads books on Wednesday and Saturday. On Sunday, he takes a rest."
      }
@@ -1379,7 +1379,7 @@ const EN4 = {
      [
       "先聽一共念了幾個字。",
       "這個科目有兩個字，第二個字是 studies。",
-      "想想課本上學地方、歷史和生活的那一科。"
+      "studies 和 study 長得很像。哪一科的英文用到這個字？"
      ],
      "正確概念：念的是 social studies（社會），有兩個字；science 是自然科學，只有一個字。\n破誤：「自然科學」：social 和 science 開頭都是 s 的音，只聽開頭就作答；「音樂」：沒聽清楚，就選了課本上排在旁邊的科目；「體育」：social studies 和 Physical Education 都是兩個字，把兩科記混了。\n回頭讀：Unit 4 Vocabulary（課本 p.67）。",
      {
@@ -1412,8 +1412,8 @@ const EN4 = {
      ],
      [
       "這個字開頭的 s 後面有一個不發音的字母。",
-      "先寫 sci，再寫 en。",
-      "結尾和 nice 的結尾一樣，是 ce。"
+      "中間有兩個母音字母連在一起，有沒有漏掉一個？",
+      "結尾念 s 的音，要寫 se 還是 ce？想想 nice、rice 的結尾。"
      ],
      "正確概念：自然科學是 science：s-c-i-e-n-c-e。開頭 sc 念 s 的音，結尾是 ce。\n破誤：「sience」：照念的音拼，漏掉了 s 後面不發音的 c；「scence」：漏掉了中間的 i；「sciense」：把結尾的 ce 寫成 se。\n回頭讀：Unit 4 Vocabulary（課本 p.67）。"
     ],
@@ -1599,7 +1599,7 @@ const EN4 = {
       "再看「她的」寫對了沒有。",
       "最後看 What's 裡的 is 和後面的 subject 單複數有沒有配合。"
      ],
-     "正確概念：What's 是 What is；「她的」是 her；is 配單數 subject：What's her favorite subject?（問好幾科要說 What are her favorite subjects?）\n破誤：「What's she favorite subject?」：用了「她」，沒有用「她的」；「What her favorite subject?」：漏了 is，What's 是 What is 的縮寫；「What's her favorite subjects?」：What's 裡的 is 要配單數 subject；說好幾科時，is 要改成 are，subject 也要加 s。\n回頭讀：Unit 4 Sentence B（課本 p.69）。"
+     "正確概念：What's 是 What is；「她的」是 her；is 配單數 subject：What's her favorite subject?（問好幾科要說 What are her favorite subjects?）。\n破誤：「What's she favorite subject?」：用了「她」，沒有用「她的」；「What her favorite subject?」：漏了 is，What's 是 What is 的縮寫；「What's her favorite subjects?」：What's 裡的 is 要配單數 subject；說好幾科時，is 要改成 are，subject 也要加 s。\n回頭讀：Unit 4 Sentence B（課本 p.69）。"
     ]
    ]
   },
@@ -1611,7 +1611,7 @@ const EN4 = {
    "intro": "u_e 有兩種念法（cute、Luke），ue、ui 念 [u]（glue、fruit）；比較兩個人喜歡的科目（Compare and Contrast）。",
    "q": [
     [
-     "請聽英文，選出你聽到的字。可以按喇叭聽每個選項。",
+     "請聽英文，選出你聽到的字。",
      "glue",
      [
       "blue",
@@ -1626,26 +1626,26 @@ const EN4 = {
      "正確概念：念的是 glue（膠水）。開頭是 gl，結尾沒有 t；blue 開頭是 bl。\n破誤：「blue」：母音一樣，但沒聽清楚開頭是 g 還是 b；「flute」：母音一樣，但沒注意 flute 結尾還有 t 的音；「fruit」：母音一樣，但沒注意 fruit 開頭是 fr、結尾有 t。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.74）。",
      {
       "listen": "glue",
-      "rate": 0.8,
-      "speakOptions": true
+      "rate": 0.8
      }
     ],
     [
-     "下面四個字，哪一個字的母音念法和其他三個不同？可以按喇叭聽每個字。",
-     "clay",
+     "請聽三個英文字。哪一個字的母音和另外兩個不同？",
+     "第二個字",
      [
-      "Luke",
-      "glue",
-      "fruit"
+      "第一個字",
+      "第三個字",
+      "三個字都一樣"
      ],
      [
-      "先聽每個字的母音，不要只看拼法。",
-      "Luke 的 u_e、glue 的 ue、fruit 的 ui 念法一樣。",
-      "找一找哪一個字裡沒有 u，母音和 day 一樣。"
+      "先不管開頭和結尾的子音，只聽母音，可以按「慢速播放」。",
+      "跟著念念看：念母音時，嘴巴是圓圓的，還是往兩邊拉開？",
+      "有兩個字念母音時，嘴巴是圓的。另一個是第幾個字？"
      ],
-     "正確概念：Luke、glue、fruit 的母音念法一樣；clay 的 ay 念長音 a，和 day 一樣，所以不同。\n破誤：「Luke」：看到 u_e 和 ue、ui 的字母不同，就以為念法也不同；「glue」：看到 ue 和 u_e、ui 的字母不同，就以為念法也不同；「fruit」：看到 ui 和 u_e、ue 的字母不同，就以為念法也不同。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.74）、Listen and Circle（課本 p.75）。",
+     "正確概念：念的是 Luke、clay、fruit。Luke 的 u_e 和 fruit 的 ui 念法一樣；clay 的 ay 念長音 a，所以不同。\n破誤：「第一個字」：第一個字是 Luke，母音和第三個字 fruit 一樣；「第三個字」：第三個字是 fruit，母音和第一個字 Luke 一樣；「三個字都一樣」：沒有聽出第二個字 clay 的母音和另外兩個不同。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.74）、Listen and Circle（課本 p.75）。",
      {
-      "speakOptions": true
+      "listen": "Luke. clay. fruit.",
+      "rate": 0.8
      }
     ],
     [
@@ -1658,7 +1658,7 @@ const EN4 = {
      ],
      [
       "先念 cute，c 和 u 之間像多了一個 y 的音。",
-      "Luke 的 u_e 沒有 y 的音，是另一種念法。",
+      "念念看 cute 和 Luke，母音前面的聲音一樣嗎？",
       "一個一個聽，找母音前面也有 y 的音的字。"
      ],
      "正確概念：u_e 有兩種念法：cute、mule 念 [ju]（母音前有 y 的音）；Luke、flute 念 [u]。glue 的 ue 也念 [u]。\n破誤：「Luke」：Luke 也是 u_e，但它的母音前面沒有 y 的音；「flute」：flute 也是 u_e，但念法和 Luke 一樣；「glue」：glue 是 ue 的拼法，母音前面沒有 y 的音。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.74）、Listen and Circle（課本 p.75）。",
@@ -1712,8 +1712,8 @@ const EN4 = {
      ],
      [
       "回想課本裡 Boka 星期二上的課。",
-      "他在那堂課 is playing 某一種球。",
-      "那種球的英文是兩個字，第二個字是 ball。"
+      "課本用 He is … 那一句說他正在做什麼。",
+      "另外三件事，是在哪些課或哪個故事裡做的？先把它們去掉。"
      ],
      "正確概念：課本說 Boka has PE class on Tuesday. He is playing tee ball.：Boka 在體育課打樂樂棒球。\n破誤：「畫畫（painting）」：這是 Jello 在美術課做的事；「寫中文字（writing Chinese words）」：這是 Boka 和 Jello 一起在國語課做的事；「做菜（cooking）」：把故事裡的烹飪課和課本短文記混了。\n回頭讀：Unit 4 Reading（課本 p.72）。"
     ],
@@ -1771,7 +1771,7 @@ const EN4 = {
      [
       "先聽今天是星期幾，開頭是 W。",
       "再聽 Lily 上的是哪一堂課。",
-      "最後聽 She is 後面的動作。"
+      "最後聽 Lily is 後面的動作。"
      ],
      "正確概念：Today is Wednesday. Lily is swimming in PE class.：今天是星期三，Lily 在體育課游泳。\n破誤：「今天是星期四，Lily 在體育課游泳。」：沒聽清楚 Today is 後面的星期；「今天是星期三，Lily 在音樂課唱歌。」：星期聽對了，但課和動作都聽錯了；「今天是星期三，Lily 在體育課畫畫。」：課聽對了，但沒聽清楚她在做什麼。\n回頭讀：Unit 3 Sentence A（課本 p.54）、Review 2 Listen and Number（課本 p.77）。",
      {

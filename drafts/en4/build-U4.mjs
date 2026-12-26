@@ -24,7 +24,7 @@ q('L11-Q2', '聽力：聽音選意思',
   [['自然科學', '音近字', 'social 和 science 開頭都是 s 的音，只聽開頭就作答'],
    ['音樂', '中文意思混淆', '沒聽清楚，就選了課本上排在旁邊的科目'],
    ['體育', '中文意思混淆', 'social studies 和 Physical Education 都是兩個字，把兩科記混了']],
-  ['先聽一共念了幾個字。', '這個科目有兩個字，第二個字是 studies。', '想想課本上學地方、歷史和生活的那一科。'],
+  ['先聽一共念了幾個字。', '這個科目有兩個字，第二個字是 studies。', 'studies 和 study 長得很像。哪一科的英文用到這個字？'],
   { concept: '念的是 social studies（社會），有兩個字；science 是自然科學，只有一個字。',
     ref: 'Unit 4 Vocabulary（課本 p.67）' });
 
@@ -44,7 +44,7 @@ q('L11-Q4', '字彙：科目的拼法',
   [['sience', '拼字錯誤', '照念的音拼，漏掉了 s 後面不發音的 c'],
    ['scence', '拼字錯誤', '漏掉了中間的 i'],
    ['sciense', '拼字錯誤', '把結尾的 ce 寫成 se']],
-  ['這個字開頭的 s 後面有一個不發音的字母。', '先寫 sci，再寫 en。', '結尾和 nice 的結尾一樣，是 ce。'],
+  ['這個字開頭的 s 後面有一個不發音的字母。', '中間有兩個母音字母連在一起，有沒有漏掉一個？', '結尾念 s 的音，要寫 se 還是 ce？想想 nice、rice 的結尾。'],
   { concept: '自然科學是 science：s-c-i-e-n-c-e。開頭 sc 念 s 的音，結尾是 ce。',
     ref: 'Unit 4 Vocabulary（課本 p.67）' });
 
@@ -147,12 +147,12 @@ q('L12-Q7', '文法：選出正確的句子',
    ['What her favorite subject?', '句型混淆', '漏了 is，What\'s 是 What is 的縮寫'],
    ["What's her favorite subjects?", '單複數混淆', 'What\'s 裡的 is 要配單數 subject；說好幾科時，is 要改成 are，subject 也要加 s']],
   ['先看 What 後面有沒有 is。', '再看「她的」寫對了沒有。', '最後看 What\'s 裡的 is 和後面的 subject 單複數有沒有配合。'],
-  { concept: 'What\'s 是 What is；「她的」是 her；is 配單數 subject：What\'s her favorite subject?（問好幾科要說 What are her favorite subjects?）',
+  { concept: 'What\'s 是 What is；「她的」是 her；is 配單數 subject：What\'s her favorite subject?（問好幾科要說 What are her favorite subjects?）。',
     ref: 'Unit 4 Sentence B（課本 p.69）' });
 
 // ───────── en4-13 發音與閱讀（Phonics pp.74–75、Reading pp.72–73）─────────
 q('L13-Q1', '聽力：聽音選字',
-  '請聽英文，選出你聽到的字。可以按喇叭聽每個選項。', { ...listen('glue', 0.8), ...SAY },
+  '請聽英文，選出你聽到的字。', listen('glue', 0.8),
   'glue',
   [['blue', '音近字', '母音一樣，但沒聽清楚開頭是 g 還是 b'],
    ['flute', '音近字', '母音一樣，但沒注意 flute 結尾還有 t 的音'],
@@ -161,14 +161,14 @@ q('L13-Q1', '聽力：聽音選字',
   { concept: '念的是 glue（膠水）。開頭是 gl，結尾沒有 t；blue 開頭是 bl。',
     ref: 'Unit 4 Phonics Sound It Out（課本 p.74）' });
 
-q('L13-Q2', '發音：選出母音念法不同的字',
-  '下面四個字，哪一個字的母音念法和其他三個不同？可以按喇叭聽每個字。', SAY,
-  'clay',
-  [['Luke', '拼字組合混淆', '看到 u_e 和 ue、ui 的字母不同，就以為念法也不同'],
-   ['glue', '拼字組合混淆', '看到 ue 和 u_e、ui 的字母不同，就以為念法也不同'],
-   ['fruit', '拼字組合混淆', '看到 ui 和 u_e、ue 的字母不同，就以為念法也不同']],
-  ['先聽每個字的母音，不要只看拼法。', 'Luke 的 u_e、glue 的 ue、fruit 的 ui 念法一樣。', '找一找哪一個字裡沒有 u，母音和 day 一樣。'],
-  { concept: 'Luke、glue、fruit 的母音念法一樣；clay 的 ay 念長音 a，和 day 一樣，所以不同。',
+q('L13-Q2', '發音：聽出母音念法不同的字',
+  '請聽三個英文字。哪一個字的母音和另外兩個不同？', listen('Luke. clay. fruit.', 0.8),
+  '第二個字',
+  [['第一個字', '母音混淆', '第一個字是 Luke，母音和第三個字 fruit 一樣'],
+   ['第三個字', '母音混淆', '第三個字是 fruit，母音和第一個字 Luke 一樣'],
+   ['三個字都一樣', '母音混淆', '沒有聽出第二個字 clay 的母音和另外兩個不同']],
+  ['先不管開頭和結尾的子音，只聽母音，可以按「慢速播放」。', '跟著念念看：念母音時，嘴巴是圓圓的，還是往兩邊拉開？', '有兩個字念母音時，嘴巴是圓的。另一個是第幾個字？'],
+  { concept: '念的是 Luke、clay、fruit。Luke 的 u_e 和 fruit 的 ui 念法一樣；clay 的 ay 念長音 a，所以不同。',
     ref: 'Unit 4 Phonics Sound It Out（課本 p.74）、Listen and Circle（課本 p.75）' });
 
 q('L13-Q3', '發音：u_e 的兩種念法',
@@ -177,7 +177,7 @@ q('L13-Q3', '發音：u_e 的兩種念法',
   [['Luke', '發音規則混淆', 'Luke 也是 u_e，但它的母音前面沒有 y 的音'],
    ['flute', '發音規則混淆', 'flute 也是 u_e，但念法和 Luke 一樣'],
    ['glue', '拼字組合混淆', 'glue 是 ue 的拼法，母音前面沒有 y 的音']],
-  ['先念 cute，c 和 u 之間像多了一個 y 的音。', 'Luke 的 u_e 沒有 y 的音，是另一種念法。', '一個一個聽，找母音前面也有 y 的音的字。'],
+  ['先念 cute，c 和 u 之間像多了一個 y 的音。', '念念看 cute 和 Luke，母音前面的聲音一樣嗎？', '一個一個聽，找母音前面也有 y 的音的字。'],
   { concept: 'u_e 有兩種念法：cute、mule 念 [ju]（母音前有 y 的音）；Luke、flute 念 [u]。glue 的 ue 也念 [u]。',
     ref: 'Unit 4 Phonics Sound It Out（課本 p.74）、Listen and Circle（課本 p.75）' });
 
@@ -211,7 +211,7 @@ q('L13-Q6', '閱讀：課本短文',
   [['畫畫（painting）', '細節讀錯', '這是 Jello 在美術課做的事'],
    ['寫中文字（writing Chinese words）', '細節讀錯', '這是 Boka 和 Jello 一起在國語課做的事'],
    ['做菜（cooking）', '故事細節混淆', '把故事裡的烹飪課和課本短文記混了']],
-  ['回想課本裡 Boka 星期二上的課。', '他在那堂課 is playing 某一種球。', '那種球的英文是兩個字，第二個字是 ball。'],
+  ['回想課本裡 Boka 星期二上的課。', '課本用 He is … 那一句說他正在做什麼。', '另外三件事，是在哪些課或哪個故事裡做的？先把它們去掉。'],
   { concept: '課本說 Boka has PE class on Tuesday. He is playing tee ball.：Boka 在體育課打樂樂棒球。',
     ref: 'Unit 4 Reading（課本 p.72）' });
 

@@ -67,7 +67,7 @@
   "hints": [
    "先聽開頭的音，是 W、T 還是 S？",
    "開頭是 W 的星期只有一個。",
-   "它排在 Tuesday 和 Thursday 中間。"
+   "從 Monday 開始，照順序念出一星期的七天，看看聽到的是第幾天。"
   ],
   "explanation": "正確概念：念的是 Wednesday（星期三），開頭是 w 的音；中間的 d 不發音。\n破誤：「星期二」：記得 Wednesday 在一週中間，但和前一天記混了；「星期四」：記得 Wednesday 在一週中間，但和後一天記混了；「星期日」：只聽到 day，沒聽清楚前面。\n回頭讀：Unit 3 Vocabulary（課本 p.53）。",
   "verify": {
@@ -136,8 +136,8 @@
   ],
   "hints": [
    "這個字裡有一個字母寫出來卻不發音。",
-   "先寫 Wed，再寫 nes。",
-   "最後接上所有星期都有的結尾。"
+   "把它分成三段慢慢寫：開頭、中間、最後的 day。",
+   "不發音的字母在開頭那一段的最後。再檢查中間那一段，母音字母有沒有漏掉。"
   ],
   "explanation": "正確概念：星期三是 Wednesday：W-e-d-n-e-s-d-a-y。中間的 d 寫出來但不發音。\n破誤：「Wensday」：照念的音拼，漏掉了不發音的 d 和中間的 e；「Wedensday」：把 d 和 n 中間多寫了一個 e；「Wednsday」：漏掉了 n 後面的 e。\n回頭讀：Unit 3 Vocabulary（課本 p.53）。",
   "verify": {
@@ -172,7 +172,7 @@
   "hints": [
    "回想故事裡大家是星期幾去動物園的。",
    "那天動物園沒開，門口的牌子寫了 Opening Hours。",
-   "牌子上寫的是從 Monday 的隔天開始，一直到 Monday 的前一天。"
+   "大家去的那天剛好休息。一星期裡其他的日子，牌子上寫有沒有開？"
   ],
   "explanation": "正確概念：故事那天是 Monday，動物園沒開；牌子上寫 Opening Hours: Tuesday – Sunday，動物園星期二到星期日開。\n破誤：「星期一到星期五」：以為動物園和學校一樣，週末休息；「星期一到星期日」：以為動物園每天都開，忘了大家去的那天它沒開；「星期二到星期六」：記得從星期二開始，但記錯了最後一天。\n回頭讀：Unit 3 Story（課本 p.50）。",
   "verify": {
@@ -505,11 +505,10 @@
   "id": "L10-Q1",
   "level": "L10",
   "type": "聽力：聽音選字",
-  "stem": "請聽英文，選出你聽到的字。可以按喇叭聽每個選項。",
+  "stem": "請聽英文，選出你聽到的字。",
   "attachment": {
    "listen": "coat",
-   "rate": 0.8,
-   "speakOptions": true
+   "rate": 0.8
   },
   "answer": "coat",
   "distractors": [
@@ -580,35 +579,36 @@
  {
   "id": "L10-Q3",
   "level": "L10",
-  "type": "發音：長音 o",
-  "stem": "哪一個字的 o 念長音，和 hole 的母音一樣？可以按喇叭聽每個字。",
+  "type": "發音：聽出長音 o",
+  "stem": "請聽三個英文字。哪一個字的母音和 hole 的母音一樣？",
   "attachment": {
-   "speakOptions": true
+   "listen": "hope. hot. not.",
+   "rate": 0.8
   },
-  "answer": "hope",
+  "answer": "第一個字",
   "distractors": [
    {
-    "text": "hot",
-    "misconception": "看到 o 就選了，沒注意後面沒有不發音的 e",
+    "text": "第二個字",
+    "misconception": "第二個字是 hot，o 念短音",
     "trap": "長短音混淆"
    },
    {
-    "text": "not",
-    "misconception": "看到 o 就選了，沒注意字尾沒有不發音的 e",
+    "text": "第三個字",
+    "misconception": "第三個字是 not，o 念短音",
     "trap": "長短音混淆"
    },
    {
-    "text": "on",
-    "misconception": "看到 o 就以為念長音",
+    "text": "三個字都不是",
+    "misconception": "沒有聽出第一個字 hope 的母音是長音 o",
     "trap": "長短音混淆"
    }
   ],
   "hints": [
-   "先聽每個字的母音是長音還是短音。",
-   "長音 o 可以拼成 o_e、oa 或 ow。",
-   "找字尾有一個不發音的 e 的字。"
+   "先自己念 hole，記住中間的母音。",
+   "三個字只注意中間的母音，可以按「慢速播放」。",
+   "念 hole 時，嘴巴會慢慢變圓。跟著念每個字，哪一個也會這樣？"
   ],
-  "explanation": "正確概念：hope 是 o_e 的拼法：字尾的 e 不發音，前面的 o 念長音，和 hole 一樣。hot、not、on 的 o 念短音。\n破誤：「hot」：看到 o 就選了，沒注意後面沒有不發音的 e；「not」：看到 o 就選了，沒注意字尾沒有不發音的 e；「on」：看到 o 就以為念長音。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.60）、Listen and Circle（課本 p.61）。",
+  "explanation": "正確概念：念的是 hope、hot、not。hope 的 o 念長音，和 hole 一樣；hot、not 的 o 念短音。\n破誤：「第二個字」：第二個字是 hot，o 念短音；「第三個字」：第三個字是 not，o 念短音；「三個字都不是」：沒有聽出第一個字 hope 的母音是長音 o。\n回頭讀：Unit 3 Phonics Sound It Out（課本 p.60）、Listen and Circle（課本 p.61）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 3 Phonics Sound It Out（課本 p.60）、Listen and Circle（課本 p.61）；聽力對話與閱讀短文為自行編寫"
@@ -663,12 +663,12 @@
   "distractors": [
    {
     "text": "星期一和星期四",
-    "misconception": "把游泳的日子當成打掃的日子",
+    "misconception": "把游泳的日子當成看書的日子",
     "trap": "細節讀錯"
    },
    {
     "text": "星期二和星期五",
-    "misconception": "把騎腳踏車的日子當成打掃的日子",
+    "misconception": "把騎腳踏車的日子當成看書的日子",
     "trap": "細節讀錯"
    },
    {
@@ -682,7 +682,7 @@
    "看那一句後面是哪兩天。",
    "把兩個星期翻成中文。"
   ],
-  "explanation": "正確概念：短文說 He reads books on Wednesday and Saturday.，Max 星期三和星期六看書。\n破誤：「星期一和星期四」：把游泳的日子當成打掃的日子；「星期二和星期五」：把騎腳踏車的日子當成打掃的日子；「星期日」：以為週末才有空看書，但 Max 星期日休息。\n回頭讀：Unit 3 Reading（課本 pp.58–59）、Reading Skills：Take Notes。",
+  "explanation": "正確概念：短文說 He reads books on Wednesday and Saturday.，Max 星期三和星期六看書。\n破誤：「星期一和星期四」：把游泳的日子當成看書的日子；「星期二和星期五」：把騎腳踏車的日子當成看書的日子；「星期日」：以為週末才有空看書，但 Max 星期日休息。\n回頭讀：Unit 3 Reading（課本 pp.58–59）、Reading Skills：Take Notes。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 3 Reading（課本 pp.58–59）、Reading Skills：Take Notes；聽力對話與閱讀短文為自行編寫"

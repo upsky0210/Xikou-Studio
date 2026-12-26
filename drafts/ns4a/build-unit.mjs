@@ -23,7 +23,7 @@ export function buildUnit(unit) {
       id, level: lv, type: `${type}（${from}）`, stem, attachment, answer,
       distractors: d.map(([text, trap, misconception]) => ({ text, misconception, trap })),
       hints,
-      explanation: `正確概念：${concept}\n破誤：${d.map(([t, , w]) => `「${t}」：${w}`).join('；')}。\n證據提示：回課本第 ${page} 頁，${where}。`,
+      explanation: `正確概念：${concept}\n破誤：${d.map(([t, , w]) => `「${t.replace(/「/g, '『').replace(/」/g, '』')}」：${w}`).join('；')}。\n證據提示：回課本第 ${page} 頁，${where}。`,
       verify: { kind: 'judge', basis: `課本 p.${page}：${basis}` },
       ...(source ? { source } : {}),
     });
