@@ -461,6 +461,42 @@ body.mode-play #app { min-height: 100vh; padding: 0 0 40px; }
 .fill .hold { opacity: .5; cursor: default; }
 .padgo { grid-column: 1 / -1; justify-content: center; }
 
+/* 花窗工坊（js/shapes.js，試玩版） */
+.sh-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 620px; margin: 0 auto; }
+.sh-stage figure { margin: 0; min-width: 0; }
+.sh-stage figcaption { min-height: 1.6em; text-align: center; font-size: 17px; font-weight: 900; }
+.sh-pic { position: relative; aspect-ratio: 1; background: #fff; border: 3px solid var(--frame); border-radius: 18px; overflow: hidden; }
+.sh-pic.mine { background: var(--paper-2); }
+.sh-pic canvas, .sh-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shapes svg path { vector-effect: non-scaling-stroke; }
+.shapes .dash { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.shapes .dim { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.sh-pic text { text-anchor: middle; dominant-baseline: central; font-weight: 900; fill: var(--ink); }
+.sh-unit, .sh-note { margin: 6px 0 0; text-align: center; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.sh-add { color: var(--jade-3); } .sh-cut { color: var(--ruby-3); }
+.sh-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sh-cards li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: #fff; border: 2px solid var(--line); border-radius: 16px; }
+.sh-cards .mini { flex: none; width: 58px; height: 58px; }
+.shapes .mini .dash { stroke: #c8c1b1; stroke-width: 1; }
+.shapes .mini .solid { fill: #ffbe3c; stroke: var(--frame); stroke-width: 2; }
+.sh-cards .nm { flex: 1; min-width: 0; line-height: 1.35; } .sh-cards .nm b { display: block; font-size: 18px; } .sh-cards .nm small { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.sh-sign { flex: none; width: 52px; height: 52px; display: grid; place-content: center; justify-items: center; background: #fff; border: 3px solid var(--frame); border-radius: 14px; font-size: 22px; font-weight: 900; line-height: 1; touch-action: manipulation; }
+.sh-sign small { font-size: 12px; margin-top: 2px; }
+.sh-sign.add.on { background: var(--jade-2); color: #fff; } .sh-sign.cut.on { background: var(--ruby-2); color: #fff; }
+.sh-sign:disabled { cursor: default; } .sh-sign:disabled:not(.on) { opacity: .5; }
+.sh-say { margin: 12px 0 0; } .sh-say.no { padding: 12px 16px; background: #fff0f1; border: 3px solid var(--ruby); border-radius: 18px; color: var(--ruby-3); font-size: 17px; font-weight: 700; }
+#shGo { margin-top: 14px; justify-content: center; }
+.sh-help { margin-top: 18px; }
+.sh-calc { margin: 0 0 12px; padding: 12px 16px; list-style: none; display: grid; gap: 8px; background: #fff8df; border-radius: 16px; font-size: 18px; font-weight: 700; }
+.sh-calc i { display: inline-block; width: 1.6em; font-style: normal; font-weight: 900; } .sh-calc .add { color: var(--jade-3); } .sh-calc .cut { color: var(--ruby-3); }
+.sh-dots { display: inline-flex; gap: 8px; } .sh-dots i { width: 16px; height: 16px; border: 3px solid var(--frame); border-radius: 50%; background: #fff; } .sh-dots .now { background: var(--gold); } .sh-dots .done { background: var(--jade); }
+.sh-stars { display: inline-flex; gap: 4px; font-size: 34px; line-height: 1; } .sh-stars i { font-style: normal; color: #d8d0be; } .sh-stars .on { color: var(--gold-2); }
+.sh-done { display: grid; justify-items: center; gap: 6px; font-weight: 700; } .sh-done .sh-stars { font-size: 48px; }
+.sh-total { text-align: center; } .sh-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.sh-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 16px; padding: 0; list-style: none; } .sh-list li { display: grid; justify-items: center; gap: 8px; } .sh-pic.small { display: block; width: 100%; max-width: 150px; } .sh-list .sh-stars { font-size: 26px; }
+.sh-enter { margin-top: 12px; justify-content: center; }
+@media (max-width: 640px) { .sh-cards { grid-template-columns: 1fr; } .sh-stage { gap: 10px; } }
+
 .fb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 18px 0 0; padding: 12px 16px; border-radius: 18px; border: 3px solid; }
 .fb b { font-size: 24px; font-weight: 900; }
 .fb .sub { font-size: 16px; font-weight: 700; }

@@ -5,6 +5,7 @@
      #/b/mn6            這本書的冒險地圖
      #/b/mn6/z/0        地圖上選了第 0 區（打開區域面板）
      #/p/mn6/mn6-01     這一關的說明 → 闖關
+     #/x/mn6/mn6-12     這一關的挑戰關（試玩版，網址要有 ?fill=1）
      #/r/mn6            這本書的錯題複習
      #/d/6a             六上教材的每日修練場
    3D 地圖在 js/3d/world.js（window.World）；裝置跑不動 3D 或在選單關掉時，改用平面地圖（mode-flat）。 */
@@ -12,6 +13,7 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const app = $('#app'), fx = $('#fx');
   const FILL = window.Fill || null;    // 自己填答案（js/fill.js，網址加 ?fill=1 才有作用）
+  const SHAPES = window.Shapes || null;    // 花窗工坊（js/shapes.js，第 12 關的挑戰關，也要 ?fill=1）
   const RPG = window.Rpg || null;      // 寵物和戰鬥區（js/rpg.js）；檔案沒載入時照樣能答題
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   // 課本書名兩字一組、組內不斷行：放不下時斷成「六上／國語」，不會變成「六上國／語」
@@ -616,6 +618,7 @@
         </ul>
         <div>${gemsHTML(book, level)}</div>${gemLegend}
         ${FILL && level.q.some((_, k) => FILL.of(level, k)) ? `<p class="banner">${ICON.bulb}<span>試玩版：有 ${level.q.filter((_, k) => FILL.of(level, k)).length} 題要自己算出答案、用數字鍵盤填進去。先準備好紙和筆！</span></p>` : ''}
+        ${SHAPES && SHAPES.of(level) ? `<a class="btn gold big wide sh-enter" href="#/x/${book.id}/${level.id}">${ICON.star} 挑戰關：花窗工坊</a>` : ''}
         ${level.draft ? `<p class="banner draft">${ICON.book}<span>這一關是草稿，老師抽驗通過後才是正式版。題目有錯請告訴老師。</span></p>` : ''}
         ${sum.star ? `<p class="banner">${ICON.trophy}<span>你已經精熟這一關了，這次是複習，不會再加 EXP。</span></p>`
           : sum.done ? `<p class="banner">${ICON.trophy}<span>你已經過關，但還沒精熟。這次第一次就答對 ${Engine.masterNeed(level.q.length)} 題以上，就能拿到精熟（不會再加 EXP）。</span></p>` : ''}
@@ -1397,6 +1400,16 @@
         const level = book.levels.find((l) => l.id === parts[2]);
         if (!level || !Engine.playable(level)) { location.hash = '#/b/' + book.id; return; }
         return renderIntro(book, level);
+      }
+      if (parts[0] === 'x' && parts[1] && parts[2]) {
+        const book = await Loader.loadBook(parts[1]);
+        if (seq !== routeSeq) return;
+        const level = book.levels.find((l) => l.id === parts[2]);
+        if (!level || !SHAPES || !SHAPES.of(level)) { location.hash = '#/b/' + book.id; return; }
+        updateTop(book);
+        setMode('play');
+        if (world) { world.setBook(worldVM(book)); world.play(level.z); }
+        return SHAPES.open(app, { esc, rich, ICON, confetti, back: '#/p/' + book.id + '/' + level.id });
       }
       location.hash = '#/';
     } catch (err) {
