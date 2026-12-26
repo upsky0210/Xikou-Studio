@@ -29,7 +29,7 @@
   "hints": [
    "重聽 a 後面的字，注意有幾個音節。",
    "有兩個音節的選項還要再比開頭的音。",
-   "重聽第一個音節，開頭是上排牙齒輕碰下唇、往外吹氣的 f 音。"
+   "跟著念第一個音節，注意嘴唇和牙齒怎麼動，再和選項開頭的字母比對。"
   ],
   "explanation": "正確概念：念的是 a fever（發燒）。fever 有兩個音節，開頭是 f 的音。\n破誤：「a headache」：聽到兩個音節就選了 headache，沒再比對開頭的音；「a cough」：把發燒和咳嗽兩個常一起提到的症狀記反了；「a cold」：把一個症狀當成整個感冒的英文。\n回頭讀：Unit 2 Vocabulary（課本 p.32）。",
   "verify": {
@@ -105,7 +105,7 @@
   "hints": [
    "先聽 a 後面是一個字還是兩個字。",
    "重聽最後一個字，想想它指的是哪個身體部位。",
-   "最後一個字是 n 起頭，意思是臉上一個用來聞味道的部位。"
+   "把聽到的最後一個字念出來，用手指出那是身體的哪裡。"
   ],
   "explanation": "正確概念：念的是 a runny nose（流鼻水）。nose 是鼻子，runny nose 說的是鼻子流鼻水。\n破誤：「喉嚨痛」：只聽到是兩個字組成的症狀，便套成另一個片語的意思；「頭在痛」：把鼻子的症狀和頭痛記混了；「在咳嗽」：把感冒時常一起出現的症狀混在一起。\n回頭讀：Unit 2 Vocabulary（課本 pp.32–33）。",
   "verify": {
@@ -139,8 +139,8 @@
   ],
   "hints": [
    "先看「哪裡」在痛。",
-   "找一找有哪個選項用兩個字來描述疼痛的地方。",
-   "表示喉嚨的字以 th 開頭，留意它在片語中的位置。"
+   "有的選項把身體部位和 ache 合成一個字，有的分成兩個字。",
+   "把每個選項裡表示身體部位的字找出來，想想它在說哪裡。"
   ],
   "explanation": "正確概念：喉嚨痛是 a sore throat。sore 說明不舒服，throat 指喉嚨。\n破誤：「a runny nose」：把喉嚨不舒服記成鼻子流鼻水；「a stomachache」：知道在說疼痛，卻選了肚子痛；「a toothache」：把喉嚨痛和牙痛的部位記反了。\n回頭讀：Unit 2 Vocabulary（課本 pp.32–33）。",
   "verify": {
@@ -323,7 +323,7 @@
    "句子已經有 have，回想課本用哪一類字加在句首來提問。",
    "如果主詞是 you，可以用 Do。這題的主詞換成了 he。"
   ],
-  "explanation": "正確概念：問他有沒有某個症狀，用 Does he have …?。主詞是 he，句首用 Does。\n破誤：「Do」：把 Do you 的 Do 用在 he 前面；「Is」：記得 Is he 的問句開頭，卻沒看到後面已有 have；「Are」：記得 Are you 這類問句開頭，卻沒看到後面已有 have。\n回頭讀：Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）。",
+  "explanation": "正確概念：問他有沒有某個症狀，用 Does he have …? 主詞是 he，句首用 Does。\n破誤：「Do」：把 Do you 的 Do 用在 he 前面；「Is」：記得 Is he 的問句開頭，卻沒看到後面已有 have；「Are」：記得 Are you 這類問句開頭，卻沒看到後面已有 have。\n回頭讀：Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）；聽力對話與閱讀短文為自行編寫"
@@ -358,7 +358,7 @@
    "把那個症狀和題目提供的情況比一比，決定要肯定還是否定。",
    "用和問句相配的簡答，再檢查第二句寫的是不是 Lena 真正的症狀。"
   ],
-  "explanation": "正確概念：Lena 沒有牙痛，所以用 No, she doesn't.。她流鼻水，用 She has a runny nose. 補充。\n破誤：「Yes, she does. She has a runny nose.」：知道 Lena 流鼻水，但前面卻回答她有牙痛；「No, she don't. She has a runny nose.」：知道要回答 No，卻把 I 或 you 會用的否定簡答套在 she 上；「No, she doesn't. She has a sore throat.」：簡答正確，補充時卻把鼻水換成喉嚨痛。\n回頭讀：Unit 2 Sentence B（課本 p.35）。",
+  "explanation": "正確概念：Lena 沒有牙痛，所以用 No, she doesn't. 她流鼻水，用 She has a runny nose. 補充。\n破誤：「Yes, she does. She has a runny nose.」：知道 Lena 流鼻水，但前面卻回答她有牙痛；「No, she don't. She has a runny nose.」：知道要回答 No，卻把 I 或 you 會用的否定簡答套在 she 上；「No, she doesn't. She has a sore throat.」：簡答正確，補充時卻把鼻水換成喉嚨痛。\n回頭讀：Unit 2 Sentence B（課本 p.35）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 2 Sentence B（課本 p.35）；聽力對話與閱讀短文為自行編寫"
@@ -521,7 +521,7 @@
    "把問句中的症狀和同一列的紀錄相比，再決定要用 Yes 或 No。",
    "有兩組問的是同一個人，對照他那一列的症狀和括號裡的資料。"
   ],
-  "explanation": "正確概念：Jack 只有發燒的紀錄，括號寫他是男生，所以問他有沒有感冒，要回答 No, he doesn't.。\n破誤：「Does Eva have a headache? No, she doesn't.」：表格上 Eva 的症狀確實是頭痛，卻答了 No；「Does Chloe have a fever? Yes, she does.」：把 Jack 的發燒讀成 Chloe 的症狀；「Does Jack have a cold? No, she doesn't.」：知道 Jack 沒有感冒，卻用了 she 指 Jack。\n回頭讀：Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）。",
+  "explanation": "正確概念：Jack 只有發燒的紀錄，括號寫他是男生，所以問他有沒有感冒，要回答 No, he doesn't.\n破誤：「Does Eva have a headache? No, she doesn't.」：表格上 Eva 的症狀確實是頭痛，卻答了 No；「Does Chloe have a fever? Yes, she does.」：把 Jack 的發燒讀成 Chloe 的症狀；「Does Jack have a cold? No, she doesn't.」：知道 Jack 沒有感冒，卻用了 she 指 Jack。\n回頭讀：Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）；聽力對話與閱讀短文為自行編寫"
@@ -557,7 +557,7 @@
   "hints": [
    "先聽單字中間的母音，再聽最後一個子音前的聲音。",
    "比較中間的聲音有沒有帶 r 的音。",
-   "它的母音和 horse 裡的母音一樣。想想這個字的中間怎麼拼。"
+   "每一組字母各想一個學過的字，念念看，哪一個的母音和聽到的一樣？"
   ],
   "explanation": "正確概念：念的是 corn（玉米）。它和 horse、pork 一樣，中間的母音用 or 來拼。\n破誤：「ir」：聽出有 r 的聲音，卻和 Unit 1 的 ir 讀音混淆；「oa」：只注意中間像 o 的聲音，沒聽到 r；「ee」：把中間的母音聽成像 see 那樣的長音 e。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.40）。",
   "verify": {
@@ -568,35 +568,36 @@
  {
   "id": "L06-Q2",
   "level": "L06",
-  "type": "發音：選出母音念法不同的字",
-  "stem": "哪一個字的母音念法和其他三個不同？可以按喇叭聽每個字。",
+  "type": "發音：聽辨母音不同的字",
+  "stem": "請聽三個英文字。哪一個字的母音和另外兩個不同？",
   "attachment": {
-   "speakOptions": true
+   "listen": "corn. car. pork.",
+   "rate": 0.8
   },
-  "answer": "car",
+  "answer": "第二個字",
   "distractors": [
    {
-    "text": "corn",
-    "misconception": "只注意 corn 的字尾有 n，誤把子音的差別當成母音的差別",
-    "trap": "拼字組合混淆"
+    "text": "第一個字",
+    "misconception": "第一個字是 corn，母音和第三個字 pork 相同",
+    "trap": "母音混淆"
    },
    {
-    "text": "horse",
-    "misconception": "注意到 horse 後面有 s 的音，卻沒比對中間的母音",
-    "trap": "拼字組合混淆"
+    "text": "第三個字",
+    "misconception": "第三個字是 pork，母音和第一個字 corn 相同",
+    "trap": "母音混淆"
    },
    {
-    "text": "pork",
-    "misconception": "把開頭的 p 或字尾的 k 當成判斷母音的線索",
-    "trap": "拼字組合混淆"
+    "text": "三個字都一樣",
+    "misconception": "只聽到三個字都帶 r 的音，沒有比較前面的母音",
+    "trap": "母音混淆"
    }
   ],
   "hints": [
-   "輪流點播，先比較中間的母音。",
-   "這些字都帶 r 的音，聽聽 r 前面的部分有什麼差別。",
-   "有三個字的母音和 horse 的相同。比較剩下的字。"
+   "每個字只注意中間的母音，可以按「慢速播放」。",
+   "三個字都帶 r 的音，要比較的是 r 前面的部分。",
+   "跟著念，看看嘴巴的形狀：有兩個字比較圓，另一個張得比較開。是第幾個字？"
   ],
-  "explanation": "正確概念：corn、horse、pork 都有 or 的讀音。car 的 ar 和這三個字的母音不同。\n破誤：「corn」：只注意 corn 的字尾有 n，誤把子音的差別當成母音的差別；「horse」：注意到 horse 後面有 s 的音，卻沒比對中間的母音；「pork」：把開頭的 p 或字尾的 k 當成判斷母音的線索。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.40）。",
+  "explanation": "正確概念：念的是 corn、car、pork。corn 和 pork 的 or 念法相同，car 的 ar 和它們不同。\n破誤：「第一個字」：第一個字是 corn，母音和第三個字 pork 相同；「第三個字」：第三個字是 pork，母音和第一個字 corn 相同；「三個字都一樣」：只聽到三個字都帶 r 的音，沒有比較前面的母音。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.40）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 2 Phonics Sound It Out（課本 p.40）；聽力對話與閱讀短文為自行編寫"
@@ -605,33 +606,36 @@
  {
   "id": "L06-Q3",
   "level": "L06",
-  "type": "發音：拼讀規則",
-  "stem": "哪一個字的母音和 party 第一個音節的母音相同？",
-  "attachment": null,
-  "answer": "farm",
+  "type": "發音：聽辨相同的母音",
+  "stem": "請聽三個英文字。哪一個字的母音和 party 第一個音節的母音相同？",
+  "attachment": {
+   "listen": "born. form. farm.",
+   "rate": 0.8
+  },
+  "answer": "第三個字",
   "distractors": [
    {
-    "text": "form",
-    "misconception": "只看到 f 和 rm 一樣，沒分辨 ar 和 or",
-    "trap": "拼字組合混淆"
+    "text": "第一個字",
+    "misconception": "第一個字是 born，母音是 or 的念法",
+    "trap": "母音混淆"
    },
    {
-    "text": "cord",
-    "misconception": "知道母音後面有 r，就把 or 的讀音當成 ar",
-    "trap": "拼字組合混淆"
+    "text": "第二個字",
+    "misconception": "第二個字是 form，開頭和結尾都像 farm，母音卻是 or 的念法",
+    "trap": "母音混淆"
    },
    {
-    "text": "born",
-    "misconception": "把這課另一組帶 r 的母音套在 party 上",
-    "trap": "拼字組合混淆"
+    "text": "三個字都不是",
+    "misconception": "沒有聽出第三個字 farm 的母音和 party 的第一個音節相同",
+    "trap": "母音混淆"
    }
   ],
   "hints": [
-   "先回想 party 第一個音節怎麼念。",
-   "在第一個音節裡，母音和後面的 r 要合在一起比較。",
-   "看 party 的 r 前面是哪個字母，再去選項裡找相同的組合。"
+   "先自己念 party，記住第一個音節的母音。",
+   "念 party 的第一個音節時，嘴巴是張開的，還是圓圓的？",
+   "聽一個字，就跟著念一次，嘴巴的形狀和念 party 時一樣嗎？"
   ],
-  "explanation": "正確概念：party 的第一個音節和 farm 都用 ar 拼這個母音。form、cord、born 用的是 or。\n破誤：「form」：只看到 f 和 rm 一樣，沒分辨 ar 和 or；「cord」：知道母音後面有 r，就把 or 的讀音當成 ar；「born」：把這課另一組帶 r 的母音套在 party 上。\n回頭讀：Unit 2 Phonics Sound It Out、Listen, Point, and Say（課本 pp.40–41）。",
+  "explanation": "正確概念：念的是 born、form、farm。farm 和 party 的第一個音節都用 ar 拼這個母音；born 和 form 用的是 or。\n破誤：「第一個字」：第一個字是 born，母音是 or 的念法；「第二個字」：第二個字是 form，開頭和結尾都像 farm，母音卻是 or 的念法；「三個字都不是」：沒有聽出第三個字 farm 的母音和 party 的第一個音節相同。\n回頭讀：Unit 2 Phonics Sound It Out、Listen, Point, and Say（課本 pp.40–41）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 2 Phonics Sound It Out、Listen, Point, and Say（課本 pp.40–41）；聽力對話與閱讀短文為自行編寫"
@@ -743,7 +747,7 @@
    "找出問這一類資訊的疑問詞。",
    "短文提到兩個人各在不同的地方。把問句中的人名對回短文。"
   ],
-  "explanation": "正確概念：In the UK. 指一個地點，要用 Where 問。短文說在英國的是 Ivan，所以要問 Where is Ivan?。\n破誤：「Where is Ruby?」：看出 Where 問地點，但把 Ruby 和 Ivan 所在的地方對調；「Who has a cold?」：把問哪個人有感冒的問句當成問地點；「What does Ivan have?」：只看到 Ivan 就選了，沒注意 What does Ivan have? 在問症狀。\n回頭讀：Reading Skills：Question Words（課本 p.10）、Unit 2 Reading（課本 pp.37–39）。",
+  "explanation": "正確概念：In the UK. 指一個地點，要用 Where 問。短文說在英國的是 Ivan，所以要問 Where is Ivan?\n破誤：「Where is Ruby?」：看出 Where 問地點，但把 Ruby 和 Ivan 所在的地方對調；「Who has a cold?」：把問哪個人有感冒的問句當成問地點；「What does Ivan have?」：只看到 Ivan 就選了，沒注意 What does Ivan have? 在問症狀。\n回頭讀：Reading Skills：Question Words（課本 p.10）、Unit 2 Reading（課本 pp.37–39）。",
   "verify": {
    "kind": "judge",
    "basis": "Reading Skills：Question Words（課本 p.10）、Unit 2 Reading（課本 pp.37–39）；聽力對話與閱讀短文為自行編寫"

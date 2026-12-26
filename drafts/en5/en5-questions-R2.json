@@ -38,13 +38,13 @@
   "id": "L14-Q2",
   "level": "L14",
   "type": "字彙：依情境選作息",
-  "stem": "Gwen 說她晚餐後會完成老師布置的功課。選出符合她意思的片語填入空格：「I ____ after dinner.」",
+  "stem": "Gwen 說她晚餐後會完成老師出的功課。選出符合她意思的片語填入空格：「I ____ after dinner.」",
   "attachment": null,
   "answer": "do my homework",
   "distractors": [
    {
     "text": "go to bed",
-    "misconception": "想到晚餐過後也會睡覺，卻忽略她說要完成老師布置的事",
+    "misconception": "想到晚餐過後也會睡覺，卻忽略她說要完成老師出的功課",
     "trap": "資訊錯置"
    },
    {
@@ -63,7 +63,7 @@
    "有些作息也在晚間，還要看她那時要完成什麼。",
    "找一個表示「完成自己的作業」的作息片語。"
   ],
-  "explanation": "正確概念：do my homework 是做我的功課。after dinner 說的是她做功課的時間。\n破誤：「go to bed」：想到晚餐過後也會睡覺，卻忽略她說要完成老師布置的事；「go to school」：把在學校上課和在家完成作業當成同一件事；「have breakfast」：只依同一單元的作息選了吃早餐，沒有比對活動內容。\n回頭讀：Unit 4 Vocabulary（課本 p.65）、Review 2（課本 pp.75、77）。",
+  "explanation": "正確概念：do my homework 是做我的功課。after dinner 說的是她做功課的時間。\n破誤：「go to bed」：想到晚餐過後也會睡覺，卻忽略她說要完成老師出的功課；「go to school」：把在學校上課和在家完成作業當成同一件事；「have breakfast」：只依同一單元的作息選了吃早餐，沒有比對活動內容。\n回頭讀：Unit 4 Vocabulary（課本 p.65）、Review 2（課本 pp.75、77）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 4 Vocabulary（課本 p.65）、Review 2（課本 pp.75、77）；聽力對話與閱讀短文為自行編寫"
@@ -135,7 +135,7 @@
    "把短文的時間按先後排列，找出做功課之前最近的時間。",
    "看那個時間屬於哪一項作息，再選使用第三人稱的句子。"
   ],
-  "explanation": "正確概念：Adele 七點十分寫功課。再往前一項有標明時間的作息是六點十五分吃晚餐，所以選 She has dinner at six fifteen.。\n破誤：「She have dinner at six fifteen.」：找對作息和時間，卻忘了 she 後面的 have 要改成 has；「She has dinner at seven ten.」：找對上一項作息，卻把寫功課的時間配給晚餐；「She goes to bed at nine o'clock.」：上床時間讀對了，但那是寫完功課以後的作息。\n回頭讀：Review 2 Sequence（課本 pp.76–77）、Unit 4 Grammar Tips（課本 p.68）。",
+  "explanation": "正確概念：Adele 七點十分寫功課。再往前一項有標明時間的作息是六點十五分吃晚餐，所以選 She has dinner at six fifteen.\n破誤：「She have dinner at six fifteen.」：找對作息和時間，卻忘了 she 後面的 have 要改成 has；「She has dinner at seven ten.」：找對上一項作息，卻把寫功課的時間配給晚餐；「She goes to bed at nine o'clock.」：上床時間讀對了，但那是寫完功課以後的作息。\n回頭讀：Review 2 Sequence（課本 pp.76–77）、Unit 4 Grammar Tips（課本 p.68）。",
   "verify": {
    "kind": "judge",
    "basis": "Review 2 Sequence（課本 pp.76–77）、Unit 4 Grammar Tips（課本 p.68）；聽力對話與閱讀短文為自行編寫"
@@ -167,8 +167,8 @@
   ],
   "hints": [
    "先念 clown，留意中間的母音。",
-   "把選項的母音和上一單元的 oi／oy 比一比。",
-   "想想本課哪組字母雖然和 clown 的拼法不同，卻有相同的母音。"
+   "把每個選項念一次，只比較母音。",
+   "同一個母音可以有不同的拼法，不要只找 ow。"
   ],
   "explanation": "正確概念：loud 的 ou 和 clown 的 ow 在這兩個字裡同音。soil、coin 的 oi 和 joy 的 oy 讀的是另一個母音。\n破誤：「soil」：把 oi 的滑動方向聽成和 clown 裡的母音一樣；「coin」：看到有 o，就把 oi 當成 clown 的 ow；「joy」：看到字母 o，沒有分辨 oy 和 ow 的讀音。\n回頭讀：Review 2 Play and Say（課本 p.78）、Unit 4 Phonics（課本 pp.72–73）。",
   "verify": {

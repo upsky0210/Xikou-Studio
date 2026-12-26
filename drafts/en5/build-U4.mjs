@@ -153,7 +153,7 @@ q('L13-Q4', '聽力：聽音選字',
   [['shout', '音近字', '開頭和母音相同，但沒有聽出後面還有一個短而輕的音節'],
    ['house', '音近字', '只聽到相同的母音，沒比對開頭和結尾'],
    ['clown', '音近字', '抓到相同的母音，就選了另一個帶 ow 的字']],
-  ['先聽開頭有沒有像 sh 的聲音。', '再聽母音和 clown 的 ow 一不一樣。', 'shower 有兩個音節：第一個音節和 shout 的開頭、母音相同，第二個音節短而輕。'],
+  ['先聽開頭有沒有像 sh 的聲音。', '再聽母音和 clown 的 ow 一不一樣。', '再數一數有幾個音節，並注意最後面的音。'],
   { concept: '念的是 shower，有兩個音節：第一個音節和 shout 有相同的開頭及母音，第二個音節短而輕；shout 只有一個音節，結尾是 t 的音。', ref: 'Unit 4 Phonics Sound It Out（課本 p.72）' });
 
 const eveningPlan = passage(
@@ -166,7 +166,7 @@ q('L13-Q5', '閱讀：短文擷取',
    ['她希望九點整上床。', '時間錯置', '看見 nine 就作答，漏讀後面的分鐘'],
    ['她希望十點半上床。', '資訊錯置', '把課本課文裡的目標時間帶入這篇短文']],
   ['先定位短文在說什麼作息。', '找出說 Lydia 自己希望怎麼做的句子。', '讀出那句 at 後面的兩個數字，注意小時和分鐘。'],
-  { concept: '短文說 She wants to go to bed at nine thirty.。nine thirty 是九點三十分。', ref: 'Unit 4 Reading（課本 pp.69–71）、Sentence A（課本 p.66）' });
+  { concept: '短文說 She wants to go to bed at nine thirty. nine thirty 是九點三十分。', ref: 'Unit 4 Reading（課本 pp.69–71）、Sentence A（課本 p.66）' });
 
 q('L13-Q6', '閱讀技巧：問題與解決辦法',
   '依上面的短文，為了解決太晚開始寫功課的問題，Lydia 改成怎麼做？', eveningPlan,

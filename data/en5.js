@@ -52,7 +52,7 @@ const EN5 = {
      [
       "先聽 the 後面是一個完整的字，還是一個一個念的字母。",
       "一共念了幾個字母？是兩個還是三個？",
-      "第一個字母是 U，後面還有兩個字母。"
+      "把念出來的字母一個一個寫下來，再和選項比對。"
      ],
      "正確概念：念的是 the USA（美國）。the 後面的 U、S、A 三個字母是一個一個念的。\n破誤：「the UK」：the UK 和 the USA 開頭都是 the U，只聽前半就作答；「the ROC」：the ROC 也是 the 後面接三個字母一個一個念，沒聽清楚是哪三個字母；「India」：In-di-a 和 U-S-A 一樣念成三拍，只聽節奏、沒聽清楚開頭就作答。\n回頭讀：Unit 1 Vocabulary（課本 pp.18–19）。",
      {
@@ -70,8 +70,8 @@ const EN5 = {
      ],
      [
       "先聽 a 後面的字有幾個音節。",
-      "這個字有兩個音節，開頭是 d 的音。",
-      "故事裡大家以為看到鯨魚，其實是這種比較小的動物。"
+      "重聽一次，比較每個選項開頭的音。",
+      "分不清楚時按「慢速播放」，跟著念一次。"
      ],
      "正確概念：念的是 a dolphin（一隻海豚）。dolphin 兩個音節，開頭是 d 的音。\n破誤：「a whale」：故事裡鯨魚和海豚都出現了，沒聽清楚就憑印象選了鯨魚；「a fish」：故事裡有人把鯨魚當成大魚，就記住了 fish；「a mammal」：mammal 和聽到的字一樣是兩個音節、結尾都有 l 的音。\n回頭讀：Unit 1 Story（課本 pp.16–17）。",
      {
@@ -123,8 +123,8 @@ const EN5 = {
      ],
      [
       "四個選項都有 the，想一想哪些國名本來就有 the。",
-      "課本的八個國家裡，只有用縮寫字母念的兩個國家前面有 the。",
-      "France、Japan、Canada 這三個國名前面有沒有 the？"
+      "課本第 18～19 頁有八個國家，想想哪些前面有 the、哪些沒有。",
+      "念念看：這個國名是念成一個完整的字，還是一個一個念字母？"
      ],
      "正確概念：課本的國名裡，the USA（美國）和 the UK（英國）前面有 the；France、Japan、Canada 前面不加 the。\n破誤：「the France」：以為國名前面都要加 the；France 前面不加 the；「the Japan」：以為國名前面都要加 the；Japan 前面不加 the；「the Canada」：以為國名前面都要加 the；Canada 前面不加 the。\n回頭讀：Unit 1 Vocabulary（課本 pp.18–19）。"
     ],
@@ -139,7 +139,7 @@ const EN5 = {
      [
       "先聽句子裡有幾隻動物。",
       "再聽是哪一種動物：whale 還是 dolphin？",
-      "數量是兩隻，不是一隻或十隻。"
+      "數量和動物都要對。one、two、ten 的聲音不一樣，再聽一次。"
      ],
      "正確概念：念的是 Look! There are two whales.（看！有兩隻鯨魚。）two 是兩，whale 是鯨魚。\n破誤：「看！有兩隻海豚。」：數量聽對了，但把鯨魚聽成海豚；「看！有十隻鯨魚。」：把 two 聽成 ten；「看！有一隻鯨魚。」：沒聽到數量，只抓到鯨魚這個字。\n回頭讀：Unit 1 Story（課本 pp.16–17）。",
      {
@@ -157,8 +157,8 @@ const EN5 = {
      ],
      [
       "先聽清楚有哪幾個人，每個人說了什麼。",
-      "Amy 問 Lily 是不是也像 Leo 一樣來自英國，Leo 回答 Yes 還是 No？",
-      "Leo 說 No 以後，又說了 Lily 來自哪一個國家。"
+      "把 Leo、Lily、Amy 三個人分開記：誰說了自己從哪裡來？誰的國家是別人說的？",
+      "聽到 Yes 或 No 以後，還要繼續聽後面那一句。"
      ],
      "正確概念：對話中 Leo 來自英國（the UK）；Amy 問 Lily 是不是也像 Leo 一樣來自英國，Leo 說 No, she's not. She's from the USA.，所以 Lily 來自美國。\n破誤：「Lily 是從英國來的。」：聽到 the UK, too 就以為 Lily 也來自英國，沒聽到後面的 No, she's not；「Leo 是從美國來的。」：把 Leo 和 Lily 的國家對調了；「Amy 是從英國來的。」：Amy 是發問的人，對話沒有說她從哪裡來。\n回頭讀：Unit 1 Sentence A、Sentence B（課本 pp.20–21）。",
      {
@@ -260,8 +260,8 @@ const EN5 = {
      ],
      [
       "先聽問句是用哪一個疑問詞開頭的。",
-      "問的是 Tommy 從哪裡來，回答要說出一個地方。",
-      "故事裡的 Tommy 是男生，回答要用 he、she 還是 I？"
+      "聽清楚問的是誰，還有想知道什麼：是名字、地方，還是年紀？",
+      "回想故事裡的這個人，回答時要用 he、she 還是 I 來代替他的名字？"
      ],
      "正確概念：念的是 Where is Tommy from?（Tommy 從哪裡來？）問句問地方，Tommy 是男生，所以回答 He's from Canada.\n破誤：「She's from Canada.」：Tommy 是男生，要用 he，不是 she；「I'm from Canada.」：問的是 Tommy，不是問「你」，所以不能用 I 回答；「Yes, he is.」：用 Where 開頭的問句要回答地方，不能只說 Yes 或 No。\n回頭讀：Unit 1 Sentence A（課本 p.20）、Story（課本 p.16）。",
      {
@@ -324,8 +324,8 @@ const EN5 = {
      ],
      [
       "先聽這個字的母音是長音 e，還是捲舌的音。",
-      "在本課的例字中，her、girl、nurse 的重讀母音屬於同一組。",
-      "這個字和 he 只差在後面多了一個字母。"
+      "跟著念一次，注意念母音的時候，舌頭有沒有往後捲。",
+      "每一組字母各想一個學過的字，念念看，哪一個的母音和聽到的一樣？"
      ],
      "正確概念：念的是 her。在本課的例字中，her 的 er、girl 的 ir、nurse 的 ur 念法一樣；he 才是長音 e。\n破誤：「ee」：把聽到的字聽成 he，以為是 ee 的長音；「ea」：把聽到的字聽成長音 e，以為是 ea 的拼法；「ar」：聽到捲舌的 r 音，就以為是 ar。\n回頭讀：Unit 1 Phonics（課本 pp.26–27）。",
      {
@@ -343,8 +343,8 @@ const EN5 = {
      ],
      [
       "先聽每個字的母音，不要只看拼法。",
-      "在本課的例字中，bird、nurse、her 的重讀母音屬於同一組。",
-      "找一找哪一個字沒有 er、ir 或 ur。"
+      "一次聽兩個字，比比看母音一不一樣。",
+      "拼法不同，念法可能一樣。有三個字念母音時舌頭會捲起來，另一個不會。"
      ],
      "正確概念：bird 的 ir、nurse 的 ur、her 的 er 念法都一樣；fist 只有 i，念短音 i，和其他三個不同。\n破誤：「bird」：看到 ir 和 ur、er 的字母不同，就以為念法也不同；「nurse」：看到 ur 和 ir、er 的字母不同，就以為念法也不同；「her」：看到 er 和 ir、ur 的字母不同，就以為念法也不同。\n回頭讀：Unit 1 Phonics Sound It Out、Listen, Point, and Say（課本 pp.26–27）。",
      {
@@ -352,7 +352,7 @@ const EN5 = {
      }
     ],
     [
-     "下面哪一個字有和 girl 的 ir 一樣的念法？",
+     "下面哪一個字有和 girl 的 ir 一樣的念法？可以按喇叭聽每個字。",
      "purple",
      [
       "fist",
@@ -361,10 +361,13 @@ const EN5 = {
      ],
      [
       "girl 的 ir 是母音後面接 r。",
-      "在本課的例字中，her、girl、nurse 的重讀母音屬於同一組。先聽一聽，再找有這組字母的字。",
-      "fist、blue、he 都沒有 er、ir 或 ur。"
+      "點每個選項的喇叭聽一聽，和 girl 的母音比一比。",
+      "本課的 er、ir、ur 念法一樣。不要只看母音字母，也要看它後面接了什麼。"
      ],
-     "正確概念：purple 的 ur 和 girl 的 ir 念法一樣；fist、blue、he 的母音後面都沒有 r，念法不同。\n破誤：「fist」：看到 i 就以為和 girl 一樣；fist 只有 i，後面沒有 r，念短音 i；「blue」：看到 u 就以為是 ur；blue 的 u 後面沒有 r；「he」：看到 e 就以為是 er；he 的 e 後面沒有 r，念長音 e。\n回頭讀：Unit 1 Phonics Sound It Out、Listen and Chant（課本 p.26）。"
+     "正確概念：purple 的 ur 和 girl 的 ir 念法一樣；fist、blue、he 的母音後面都沒有 r，念法不同。\n破誤：「fist」：看到 i 就以為和 girl 一樣；fist 只有 i，後面沒有 r，念短音 i；「blue」：看到 u 就以為是 ur；blue 的 u 後面沒有 r；「he」：看到 e 就以為是 er；he 的 e 後面沒有 r，念長音 e。\n回頭讀：Unit 1 Phonics Sound It Out、Listen and Chant（課本 p.26）。",
+     {
+      "speakOptions": true
+     }
     ],
     [
      "請聽英文，選出你聽到的單字。",
@@ -376,8 +379,8 @@ const EN5 = {
      ],
      [
       "先聽開頭的音，再聽結尾的音。",
-      "開頭是 p 的音，結尾是 s 的音。",
-      "這個字只有一個音節，是裝錢的東西。"
+      "有的選項開頭一樣，有的結尾一樣，前後兩邊都要聽。",
+      "再數數看有幾個音節。可以按「慢速播放」跟著念。"
      ],
      "正確概念：念的是 purse（錢包），開頭 p、中間 ur、結尾 s 的音，只有一個音節。\n破誤：「nurse」：結尾相同、押韻，沒聽清楚開頭是 p 還是 n；「perm」：開頭都是 p、母音一樣，沒聽清楚結尾是 s 還是 m；「purple」：開頭的 pur 相同，沒注意到聽到的字只有一個音節。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.26）。",
      {
@@ -456,7 +459,7 @@ const EN5 = {
      [
       "重聽 a 後面的字，注意有幾個音節。",
       "有兩個音節的選項還要再比開頭的音。",
-      "重聽第一個音節，開頭是上排牙齒輕碰下唇、往外吹氣的 f 音。"
+      "跟著念第一個音節，注意嘴唇和牙齒怎麼動，再和選項開頭的字母比對。"
      ],
      "正確概念：念的是 a fever（發燒）。fever 有兩個音節，開頭是 f 的音。\n破誤：「a headache」：聽到兩個音節就選了 headache，沒再比對開頭的音；「a cough」：把發燒和咳嗽兩個常一起提到的症狀記反了；「a cold」：把一個症狀當成整個感冒的英文。\n回頭讀：Unit 2 Vocabulary（課本 p.32）。",
      {
@@ -494,7 +497,7 @@ const EN5 = {
      [
       "先聽 a 後面是一個字還是兩個字。",
       "重聽最後一個字，想想它指的是哪個身體部位。",
-      "最後一個字是 n 起頭，意思是臉上一個用來聞味道的部位。"
+      "把聽到的最後一個字念出來，用手指出那是身體的哪裡。"
      ],
      "正確概念：念的是 a runny nose（流鼻水）。nose 是鼻子，runny nose 說的是鼻子流鼻水。\n破誤：「喉嚨痛」：只聽到是兩個字組成的症狀，便套成另一個片語的意思；「頭在痛」：把鼻子的症狀和頭痛記混了；「在咳嗽」：把感冒時常一起出現的症狀混在一起。\n回頭讀：Unit 2 Vocabulary（課本 pp.32–33）。",
      {
@@ -512,8 +515,8 @@ const EN5 = {
      ],
      [
       "先看「哪裡」在痛。",
-      "找一找有哪個選項用兩個字來描述疼痛的地方。",
-      "表示喉嚨的字以 th 開頭，留意它在片語中的位置。"
+      "有的選項把身體部位和 ache 合成一個字，有的分成兩個字。",
+      "把每個選項裡表示身體部位的字找出來，想想它在說哪裡。"
      ],
      "正確概念：喉嚨痛是 a sore throat。sore 說明不舒服，throat 指喉嚨。\n破誤：「a runny nose」：把喉嚨不舒服記成鼻子流鼻水；「a stomachache」：知道在說疼痛，卻選了肚子痛；「a toothache」：把喉嚨痛和牙痛的部位記反了。\n回頭讀：Unit 2 Vocabulary（課本 pp.32–33）。"
     ],
@@ -607,7 +610,7 @@ const EN5 = {
       "句子已經有 have，回想課本用哪一類字加在句首來提問。",
       "如果主詞是 you，可以用 Do。這題的主詞換成了 he。"
      ],
-     "正確概念：問他有沒有某個症狀，用 Does he have …?。主詞是 he，句首用 Does。\n破誤：「Do」：把 Do you 的 Do 用在 he 前面；「Is」：記得 Is he 的問句開頭，卻沒看到後面已有 have；「Are」：記得 Are you 這類問句開頭，卻沒看到後面已有 have。\n回頭讀：Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）。"
+     "正確概念：問他有沒有某個症狀，用 Does he have …? 主詞是 he，句首用 Does。\n破誤：「Do」：把 Do you 的 Do 用在 he 前面；「Is」：記得 Is he 的問句開頭，卻沒看到後面已有 have；「Are」：記得 Are you 這類問句開頭，卻沒看到後面已有 have。\n回頭讀：Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）。"
     ],
     [
      "Lena 鼻子流鼻水，牙齒沒有痛。有人問：「Does Lena have a toothache?」怎麼回答最合適？",
@@ -622,7 +625,7 @@ const EN5 = {
       "把那個症狀和題目提供的情況比一比，決定要肯定還是否定。",
       "用和問句相配的簡答，再檢查第二句寫的是不是 Lena 真正的症狀。"
      ],
-     "正確概念：Lena 沒有牙痛，所以用 No, she doesn't.。她流鼻水，用 She has a runny nose. 補充。\n破誤：「Yes, she does. She has a runny nose.」：知道 Lena 流鼻水，但前面卻回答她有牙痛；「No, she don't. She has a runny nose.」：知道要回答 No，卻把 I 或 you 會用的否定簡答套在 she 上；「No, she doesn't. She has a sore throat.」：簡答正確，補充時卻把鼻水換成喉嚨痛。\n回頭讀：Unit 2 Sentence B（課本 p.35）。"
+     "正確概念：Lena 沒有牙痛，所以用 No, she doesn't. 她流鼻水，用 She has a runny nose. 補充。\n破誤：「Yes, she does. She has a runny nose.」：知道 Lena 流鼻水，但前面卻回答她有牙痛；「No, she don't. She has a runny nose.」：知道要回答 No，卻把 I 或 you 會用的否定簡答套在 she 上；「No, she doesn't. She has a sore throat.」：簡答正確，補充時卻把鼻水換成喉嚨痛。\n回頭讀：Unit 2 Sentence B（課本 p.35）。"
     ],
     [
      "下面哪一個英文問句寫得完全正確？",
@@ -686,7 +689,7 @@ const EN5 = {
       "把問句中的症狀和同一列的紀錄相比，再決定要用 Yes 或 No。",
       "有兩組問的是同一個人，對照他那一列的症狀和括號裡的資料。"
      ],
-     "正確概念：Jack 只有發燒的紀錄，括號寫他是男生，所以問他有沒有感冒，要回答 No, he doesn't.。\n破誤：「Does Eva have a headache? No, she doesn't.」：表格上 Eva 的症狀確實是頭痛，卻答了 No；「Does Chloe have a fever? Yes, she does.」：把 Jack 的發燒讀成 Chloe 的症狀；「Does Jack have a cold? No, she doesn't.」：知道 Jack 沒有感冒，卻用了 she 指 Jack。\n回頭讀：Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）。",
+     "正確概念：Jack 只有發燒的紀錄，括號寫他是男生，所以問他有沒有感冒，要回答 No, he doesn't.\n破誤：「Does Eva have a headache? No, she doesn't.」：表格上 Eva 的症狀確實是頭痛，卻答了 No；「Does Chloe have a fever? Yes, she does.」：把 Jack 的發燒讀成 Chloe 的症狀；「Does Jack have a cold? No, she doesn't.」：知道 Jack 沒有感冒，卻用了 she 指 Jack。\n回頭讀：Unit 2 Sentence B（課本 p.35）、Grammar Tips（課本 p.36）。",
      {
       "t": [
        [
@@ -716,7 +719,7 @@ const EN5 = {
    "z": 1,
    "name": "發音與閱讀",
    "lesson": "Unit 2",
-   "intro": "分辨 car 的 ar 和 corn 的 or；用疑問詞（Question Words）讀懂短文，再回想 Joe 感冒的故事。",
+   "intro": "聽一聽，car 和 corn 的母音一樣嗎？用疑問詞（Question Words）讀懂短文，再回想 Joe 感冒的故事。",
    "q": [
     [
      "請聽英文單字，選出這個字的拼法裡有哪一組字母。",
@@ -729,7 +732,7 @@ const EN5 = {
      [
       "先聽單字中間的母音，再聽最後一個子音前的聲音。",
       "比較中間的聲音有沒有帶 r 的音。",
-      "它的母音和 horse 裡的母音一樣。想想這個字的中間怎麼拼。"
+      "每一組字母各想一個學過的字，念念看，哪一個的母音和聽到的一樣？"
      ],
      "正確概念：念的是 corn（玉米）。它和 horse、pork 一樣，中間的母音用 or 來拼。\n破誤：「ir」：聽出有 r 的聲音，卻和 Unit 1 的 ir 讀音混淆；「oa」：只注意中間像 o 的聲音，沒聽到 r；「ee」：把中間的母音聽成像 see 那樣的長音 e。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.40）。",
      {
@@ -738,37 +741,42 @@ const EN5 = {
      }
     ],
     [
-     "哪一個字的母音念法和其他三個不同？可以按喇叭聽每個字。",
-     "car",
+     "請聽三個英文字。哪一個字的母音和另外兩個不同？",
+     "第二個字",
      [
-      "corn",
-      "horse",
-      "pork"
+      "第一個字",
+      "第三個字",
+      "三個字都一樣"
      ],
      [
-      "輪流點播，先比較中間的母音。",
-      "這些字都帶 r 的音，聽聽 r 前面的部分有什麼差別。",
-      "有三個字的母音和 horse 的相同。比較剩下的字。"
+      "每個字只注意中間的母音，可以按「慢速播放」。",
+      "三個字都帶 r 的音，要比較的是 r 前面的部分。",
+      "跟著念，看看嘴巴的形狀：有兩個字比較圓，另一個張得比較開。是第幾個字？"
      ],
-     "正確概念：corn、horse、pork 都有 or 的讀音。car 的 ar 和這三個字的母音不同。\n破誤：「corn」：只注意 corn 的字尾有 n，誤把子音的差別當成母音的差別；「horse」：注意到 horse 後面有 s 的音，卻沒比對中間的母音；「pork」：把開頭的 p 或字尾的 k 當成判斷母音的線索。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.40）。",
+     "正確概念：念的是 corn、car、pork。corn 和 pork 的 or 念法相同，car 的 ar 和它們不同。\n破誤：「第一個字」：第一個字是 corn，母音和第三個字 pork 相同；「第三個字」：第三個字是 pork，母音和第一個字 corn 相同；「三個字都一樣」：只聽到三個字都帶 r 的音，沒有比較前面的母音。\n回頭讀：Unit 2 Phonics Sound It Out（課本 p.40）。",
      {
-      "speakOptions": true
+      "listen": "corn. car. pork.",
+      "rate": 0.8
      }
     ],
     [
-     "哪一個字的母音和 party 第一個音節的母音相同？",
-     "farm",
+     "請聽三個英文字。哪一個字的母音和 party 第一個音節的母音相同？",
+     "第三個字",
      [
-      "form",
-      "cord",
-      "born"
+      "第一個字",
+      "第二個字",
+      "三個字都不是"
      ],
      [
-      "先回想 party 第一個音節怎麼念。",
-      "在第一個音節裡，母音和後面的 r 要合在一起比較。",
-      "看 party 的 r 前面是哪個字母，再去選項裡找相同的組合。"
+      "先自己念 party，記住第一個音節的母音。",
+      "念 party 的第一個音節時，嘴巴是張開的，還是圓圓的？",
+      "聽一個字，就跟著念一次，嘴巴的形狀和念 party 時一樣嗎？"
      ],
-     "正確概念：party 的第一個音節和 farm 都用 ar 拼這個母音。form、cord、born 用的是 or。\n破誤：「form」：只看到 f 和 rm 一樣，沒分辨 ar 和 or；「cord」：知道母音後面有 r，就把 or 的讀音當成 ar；「born」：把這課另一組帶 r 的母音套在 party 上。\n回頭讀：Unit 2 Phonics Sound It Out、Listen, Point, and Say（課本 pp.40–41）。"
+     "正確概念：念的是 born、form、farm。farm 和 party 的第一個音節都用 ar 拼這個母音；born 和 form 用的是 or。\n破誤：「第一個字」：第一個字是 born，母音是 or 的念法；「第二個字」：第二個字是 form，開頭和結尾都像 farm，母音卻是 or 的念法；「三個字都不是」：沒有聽出第三個字 farm 的母音和 party 的第一個音節相同。\n回頭讀：Unit 2 Phonics Sound It Out、Listen, Point, and Say（課本 pp.40–41）。",
+     {
+      "listen": "born. form. farm.",
+      "rate": 0.8
+     }
     ],
     [
      "請聽英文，選出你聽到的單字。",
@@ -820,7 +828,7 @@ const EN5 = {
       "找出問這一類資訊的疑問詞。",
       "短文提到兩個人各在不同的地方。把問句中的人名對回短文。"
      ],
-     "正確概念：In the UK. 指一個地點，要用 Where 問。短文說在英國的是 Ivan，所以要問 Where is Ivan?。\n破誤：「Where is Ruby?」：看出 Where 問地點，但把 Ruby 和 Ivan 所在的地方對調；「Who has a cold?」：把問哪個人有感冒的問句當成問地點；「What does Ivan have?」：只看到 Ivan 就選了，沒注意 What does Ivan have? 在問症狀。\n回頭讀：Reading Skills：Question Words（課本 p.10）、Unit 2 Reading（課本 pp.37–39）。",
+     "正確概念：In the UK. 指一個地點，要用 Where 問。短文說在英國的是 Ivan，所以要問 Where is Ivan?\n破誤：「Where is Ruby?」：看出 Where 問地點，但把 Ruby 和 Ivan 所在的地方對調；「Who has a cold?」：把問哪個人有感冒的問句當成問地點；「What does Ivan have?」：只看到 Ivan 就選了，沒注意 What does Ivan have? 在問症狀。\n回頭讀：Reading Skills：Question Words（課本 p.10）、Unit 2 Reading（課本 pp.37–39）。",
      {
       "passage": "I'm Ruby. I'm in Taiwan. My friend Ivan is in the UK. We like to draw pictures of animals. I'm drawing a whale for him today. I have a fever, so I stay at home. Ivan has a cold. He's at home, too. We talk on the phone. I tell him about my picture."
      }
@@ -913,19 +921,23 @@ const EN5 = {
      }
     ],
     [
-     "哪個字的母音和 bark 的母音相同？",
-     "hard",
+     "請聽三個英文字。哪一個字的母音和 bark 的母音相同？",
+     "第一個字",
      [
-      "bird",
-      "horse",
-      "nurse"
+      "第二個字",
+      "第三個字",
+      "三個字都不是"
      ],
      [
-      "先回想 bark 中間的母音。",
-      "這些字都有 r，再看緊接在 r 前面的字母。",
-      "找出母音字母和 bark 相同的選項，再念一次確認。"
+      "先自己念 bark，記住中間的母音。",
+      "三個字都帶 r 的音，要比較的是 r 前面的部分。",
+      "念 bark 時嘴巴張得比較開。跟著念每個字，哪一個的嘴型和它一樣？"
      ],
-     "正確概念：bark 和 hard 中間都是 ar；bird 的 ir、horse 的 or、nurse 的 ur 都有不同於 ar 的讀音。\n破誤：「bird」：看到 r 就歸在同一組，忽略了 r 前面的字母；「horse」：把 or 的母音和 ar 的母音當成同一個；「nurse」：聽到 r 的聲音，就把 ur 和 ar 歸在一起。\n回頭讀：Review 1 Four in a Row（課本 p.46）、Unit 2 Phonics（課本 pp.40–41）。"
+     "正確概念：念的是 hard、bird、horse。hard 和 bark 中間都是 ar，念法相同；bird 的 ir、horse 的 or 是別的母音。\n破誤：「第二個字」：第二個字是 bird，ir 的念法和 bark 的 ar 不同；「第三個字」：第三個字是 horse，or 的念法和 bark 的 ar 不同；「三個字都不是」：沒有聽出第一個字 hard 的母音和 bark 相同。\n回頭讀：Review 1 Four in a Row（課本 p.46）、Unit 2 Phonics（課本 pp.40–41）。",
+     {
+      "listen": "hard. bird. horse.",
+      "rate": 0.8
+     }
     ],
     [
      "請聽英文，選出符合內容的說法。",
@@ -985,7 +997,7 @@ const EN5 = {
      [
       "先聽這個字有幾個音節。",
       "注意開頭的聲音，再比對每個選項的結尾。",
-      "字尾是嘴唇先合起來再放開的 p 音。"
+      "字尾的音很輕，按「慢速播放」跟著念一次，再和選項比對。"
      ],
      "正確概念：念的是 soup（湯）。它以 s 的音開頭，以 p 的音收尾。\n破誤：「steak」：聽到 s 的音就選了，沒比對後面的母音和字尾；「rice」：把同一餐常一起出現的米飯和湯記混了；「noodles」：看到麵條常放在湯裡，就把兩個詞當成同一種食物。\n回頭讀：Unit 3 Vocabulary（課本 p.50）。",
      {
@@ -1004,7 +1016,7 @@ const EN5 = {
      [
       "先聽這是一個字，還是兩個字組成的詞。",
       "幾個選項的節奏相近，試著重聽第一個音節。",
-      "開頭是 d 的音，第二個音節裡聽得到 l 的音。"
+      "跟著念第一個音節，注意舌頭放在哪裡，再和選項開頭的字母比對。"
      ],
      "正確概念：念的是 dumplings（水餃）。dumplings 有兩個音節，第一個音節從 d 的音開始。\n破誤：「noodles」：只依兩個音節的節奏作答，沒有聽清楚開頭；「sandwiches」：把兩種可以一個一個數的食物混在一起；「French fries」：把兩個課本裡常用複數說的食物名稱記混了。\n回頭讀：Unit 3 Vocabulary（課本 p.51）。",
      {
@@ -1041,8 +1053,8 @@ const EN5 = {
      ],
      [
       "先想想薯條是用什麼食材做的。",
-      "這項食物的英文名稱由兩個字組成。",
-      "看看兩個字的選項中，哪一個第二個字和油炸有關。"
+      "故事裡有人說，這種食物可以用馬鈴薯做。回想他說的英文。",
+      "把每個選項念一次，想想各是哪一種食物。"
      ],
      "正確概念：薯條是 French fries。故事中也提到可以用馬鈴薯做薯條。\n破誤：「sandwiches」：把同一餐常出現的三明治和薯條混淆；「dumplings」：只記得是複數形式，把水餃和薯條的英文記反了；「noodles」：把外形細長的麵條和薯條混在一起。\n回頭讀：Unit 3 Story（課本 p.47）、Vocabulary（課本 p.51）。"
     ],
@@ -1215,7 +1227,7 @@ const EN5 = {
       "在同一列找問句中的食物，確認在哪一欄。",
       "想吃就接受，不想吃就婉拒；再核對選項兩句有沒有配對。"
      ],
-     "正確概念：Mira 不想吃的是湯，所以問她要不要湯時，回答 No, thank you.。每個選項前的人名標示被問的人。\n破誤：「Mira：Would you like some noodles? — No, thank you.」：Mira 想吃麵條，回答應該是接受；「Hugo：Would you like some rice? — No, thank you.」：Hugo 想吃米飯，卻被寫成婉拒；「Hugo：Would you like some pizza? — Yes, please.」：把 Hugo 不想吃的食物當成想吃的。\n回頭讀：Unit 3 Sentence B（課本 p.53）。",
+     "正確概念：Mira 不想吃的是湯，所以問她要不要湯時，回答 No, thank you. 每個選項前的人名標示被問的人。\n破誤：「Mira：Would you like some noodles? — No, thank you.」：Mira 想吃麵條，回答應該是接受；「Hugo：Would you like some rice? — No, thank you.」：Hugo 想吃米飯，卻被寫成婉拒；「Hugo：Would you like some pizza? — Yes, please.」：把 Hugo 不想吃的食物當成想吃的。\n回頭讀：Unit 3 Sentence B（課本 p.53）。",
      {
       "t": [
        [
@@ -1266,21 +1278,22 @@ const EN5 = {
      }
     ],
     [
-     "哪一個字的母音念法和其他三個不同？可以點喇叭聽。",
-     "corn",
+     "請聽三個英文字。哪一個字的母音和另外兩個不同？",
+     "第三個字",
      [
-      "soil",
-      "boy",
-      "toy"
+      "第一個字",
+      "第二個字",
+      "三個字都一樣"
      ],
      [
-      "把四個字各聽一次。",
-      "先不管開頭的子音，只聽後面的母音；oi 和 oy 的念法一樣。",
-      "有三個字的母音和「玩具」那個英文字相同，找出剩下的字。"
+      "先不管開頭和結尾的子音，只聽母音，可以按「慢速播放」。",
+      "跟著念念看：嘴型從頭到尾都一樣，還是會改變？",
+      "有兩個字念母音時，嘴型會從圓變扁。另一個是第幾個字？"
      ],
-     "正確概念：soil 的 oi 和 boy、toy 的 oy 念法一樣；corn 的 or 是 Unit 2 學的另一個母音，和其他三個不同。\n破誤：「soil」：soil 拼 oi、boy 和 toy 拼 oy，看到拼法不同就以為念法不同；「boy」：把開頭的 b 當成判斷依據，沒比較母音；「toy」：只注意開頭的 t 和別的字不一樣，沒比較母音。\n回頭讀：Unit 3 Phonics（課本 pp.58–59）、Unit 2 Phonics（課本 pp.40–41）。",
+     "正確概念：念的是 boy、soil、corn。boy 的 oy 和 soil 的 oi 念法一樣；corn 的 or 是 Unit 2 學的另一個母音。\n破誤：「第一個字」：第一個字是 boy，oy 和第二個字 soil 的 oi 念法一樣；「第二個字」：第二個字是 soil，後面多了 l 的音，但母音和第一個字 boy 一樣；「三個字都一樣」：沒有聽出 corn 的母音和另外兩個不同。\n回頭讀：Unit 3 Phonics（課本 pp.58–59）、Unit 2 Phonics（課本 pp.40–41）。",
      {
-      "speakOptions": true
+      "listen": "boy. soil. corn.",
+      "rate": 0.8
      }
     ],
     [
@@ -1713,7 +1726,7 @@ const EN5 = {
      [
       "先聽開頭有沒有像 sh 的聲音。",
       "再聽母音和 clown 的 ow 一不一樣。",
-      "shower 有兩個音節：第一個音節和 shout 的開頭、母音相同，第二個音節短而輕。"
+      "再數一數有幾個音節，並注意最後面的音。"
      ],
      "正確概念：念的是 shower，有兩個音節：第一個音節和 shout 有相同的開頭及母音，第二個音節短而輕；shout 只有一個音節，結尾是 t 的音。\n破誤：「shout」：開頭和母音相同，但沒有聽出後面還有一個短而輕的音節；「house」：只聽到相同的母音，沒比對開頭和結尾；「clown」：抓到相同的母音，就選了另一個帶 ow 的字。\n回頭讀：Unit 4 Phonics Sound It Out（課本 p.72）。",
      {
@@ -1734,7 +1747,7 @@ const EN5 = {
       "找出說 Lydia 自己希望怎麼做的句子。",
       "讀出那句 at 後面的兩個數字，注意小時和分鐘。"
      ],
-     "正確概念：短文說 She wants to go to bed at nine thirty.。nine thirty 是九點三十分。\n破誤：「她希望八點半上床。」：讀到分鐘是三十分，卻把小時看錯了；「她希望九點整上床。」：看見 nine 就作答，漏讀後面的分鐘；「她希望十點半上床。」：把課本課文裡的目標時間帶入這篇短文。\n回頭讀：Unit 4 Reading（課本 pp.69–71）、Sentence A（課本 p.66）。",
+     "正確概念：短文說 She wants to go to bed at nine thirty. nine thirty 是九點三十分。\n破誤：「她希望八點半上床。」：讀到分鐘是三十分，卻把小時看錯了；「她希望九點整上床。」：看見 nine 就作答，漏讀後面的分鐘；「她希望十點半上床。」：把課本課文裡的目標時間帶入這篇短文。\n回頭讀：Unit 4 Reading（課本 pp.69–71）、Sentence A（課本 p.66）。",
      {
       "passage": "Lydia goes to bed late. She wants to go to bed at nine thirty. She plays with her toys after dinner, so she starts her homework late. Now she does her homework before dinner. After dinner, she puts her books in her bag and gets ready for bed. Her new plan helps her go to bed on time."
      }
@@ -1797,7 +1810,7 @@ const EN5 = {
      "正確概念：noodles 是麵條；French fries 是薯條、dumplings 是水餃、sandwiches 是三明治。\n破誤：「French fries」：把兩種細長的食物名稱記反了；「dumplings」：認出是菜單上的複數食物名稱，卻把麵條認成水餃；「sandwiches」：把三明治和麵條的英文記混了。\n回頭讀：Unit 3 Vocabulary（課本 p.51）、Review 2（課本 p.75）。"
     ],
     [
-     "Gwen 說她晚餐後會完成老師布置的功課。選出符合她意思的片語填入空格：「I ____ after dinner.」",
+     "Gwen 說她晚餐後會完成老師出的功課。選出符合她意思的片語填入空格：「I ____ after dinner.」",
      "do my homework",
      [
       "go to bed",
@@ -1809,7 +1822,7 @@ const EN5 = {
       "有些作息也在晚間，還要看她那時要完成什麼。",
       "找一個表示「完成自己的作業」的作息片語。"
      ],
-     "正確概念：do my homework 是做我的功課。after dinner 說的是她做功課的時間。\n破誤：「go to bed」：想到晚餐過後也會睡覺，卻忽略她說要完成老師布置的事；「go to school」：把在學校上課和在家完成作業當成同一件事；「have breakfast」：只依同一單元的作息選了吃早餐，沒有比對活動內容。\n回頭讀：Unit 4 Vocabulary（課本 p.65）、Review 2（課本 pp.75、77）。"
+     "正確概念：do my homework 是做我的功課。after dinner 說的是她做功課的時間。\n破誤：「go to bed」：想到晚餐過後也會睡覺，卻忽略她說要完成老師出的功課；「go to school」：把在學校上課和在家完成作業當成同一件事；「have breakfast」：只依同一單元的作息選了吃早餐，沒有比對活動內容。\n回頭讀：Unit 4 Vocabulary（課本 p.65）、Review 2（課本 pp.75、77）。"
     ],
     [
      "店員想請客人自己說想吃什麼。哪一句問法符合店員的意思？",
@@ -1839,7 +1852,7 @@ const EN5 = {
       "把短文的時間按先後排列，找出做功課之前最近的時間。",
       "看那個時間屬於哪一項作息，再選使用第三人稱的句子。"
      ],
-     "正確概念：Adele 七點十分寫功課。再往前一項有標明時間的作息是六點十五分吃晚餐，所以選 She has dinner at six fifteen.。\n破誤：「She have dinner at six fifteen.」：找對作息和時間，卻忘了 she 後面的 have 要改成 has；「She has dinner at seven ten.」：找對上一項作息，卻把寫功課的時間配給晚餐；「She goes to bed at nine o'clock.」：上床時間讀對了，但那是寫完功課以後的作息。\n回頭讀：Review 2 Sequence（課本 pp.76–77）、Unit 4 Grammar Tips（課本 p.68）。",
+     "正確概念：Adele 七點十分寫功課。再往前一項有標明時間的作息是六點十五分吃晚餐，所以選 She has dinner at six fifteen.\n破誤：「She have dinner at six fifteen.」：找對作息和時間，卻忘了 she 後面的 have 要改成 has；「She has dinner at seven ten.」：找對上一項作息，卻把寫功課的時間配給晚餐；「She goes to bed at nine o'clock.」：上床時間讀對了，但那是寫完功課以後的作息。\n回頭讀：Review 2 Sequence（課本 pp.76–77）、Unit 4 Grammar Tips（課本 p.68）。",
      {
       "passage": "I'm Adele. On Fridays, I go home at four forty. I put my bag on a chair when I get home. I have dinner at six fifteen. At seven ten, I do my homework. I go to bed at nine. I like to read a book before I go to bed."
      }
@@ -1854,8 +1867,8 @@ const EN5 = {
      ],
      [
       "先念 clown，留意中間的母音。",
-      "把選項的母音和上一單元的 oi／oy 比一比。",
-      "想想本課哪組字母雖然和 clown 的拼法不同，卻有相同的母音。"
+      "把每個選項念一次，只比較母音。",
+      "同一個母音可以有不同的拼法，不要只找 ow。"
      ],
      "正確概念：loud 的 ou 和 clown 的 ow 在這兩個字裡同音。soil、coin 的 oi 和 joy 的 oy 讀的是另一個母音。\n破誤：「soil」：把 oi 的滑動方向聽成和 clown 裡的母音一樣；「coin」：看到有 o，就把 oi 當成 clown 的 ow；「joy」：看到字母 o，沒有分辨 oy 和 ow 的讀音。\n回頭讀：Review 2 Play and Say（課本 p.78）、Unit 4 Phonics（課本 pp.72–73）。"
     ],

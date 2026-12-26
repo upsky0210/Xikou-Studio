@@ -29,7 +29,7 @@
   "hints": [
    "先聽 the 後面是一個完整的字，還是一個一個念的字母。",
    "一共念了幾個字母？是兩個還是三個？",
-   "第一個字母是 U，後面還有兩個字母。"
+   "把念出來的字母一個一個寫下來，再和選項比對。"
   ],
   "explanation": "正確概念：念的是 the USA（美國）。the 後面的 U、S、A 三個字母是一個一個念的。\n破誤：「the UK」：the UK 和 the USA 開頭都是 the U，只聽前半就作答；「the ROC」：the ROC 也是 the 後面接三個字母一個一個念，沒聽清楚是哪三個字母；「India」：In-di-a 和 U-S-A 一樣念成三拍，只聽節奏、沒聽清楚開頭就作答。\n回頭讀：Unit 1 Vocabulary（課本 pp.18–19）。",
   "verify": {
@@ -66,8 +66,8 @@
   ],
   "hints": [
    "先聽 a 後面的字有幾個音節。",
-   "這個字有兩個音節，開頭是 d 的音。",
-   "故事裡大家以為看到鯨魚，其實是這種比較小的動物。"
+   "重聽一次，比較每個選項開頭的音。",
+   "分不清楚時按「慢速播放」，跟著念一次。"
   ],
   "explanation": "正確概念：念的是 a dolphin（一隻海豚）。dolphin 兩個音節，開頭是 d 的音。\n破誤：「a whale」：故事裡鯨魚和海豚都出現了，沒聽清楚就憑印象選了鯨魚；「a fish」：故事裡有人把鯨魚當成大魚，就記住了 fish；「a mammal」：mammal 和聽到的字一樣是兩個音節、結尾都有 l 的音。\n回頭讀：Unit 1 Story（課本 pp.16–17）。",
   "verify": {
@@ -174,8 +174,8 @@
   ],
   "hints": [
    "四個選項都有 the，想一想哪些國名本來就有 the。",
-   "課本的八個國家裡，只有用縮寫字母念的兩個國家前面有 the。",
-   "France、Japan、Canada 這三個國名前面有沒有 the？"
+   "課本第 18～19 頁有八個國家，想想哪些前面有 the、哪些沒有。",
+   "念念看：這個國名是念成一個完整的字，還是一個一個念字母？"
   ],
   "explanation": "正確概念：課本的國名裡，the USA（美國）和 the UK（英國）前面有 the；France、Japan、Canada 前面不加 the。\n破誤：「the France」：以為國名前面都要加 the；France 前面不加 the；「the Japan」：以為國名前面都要加 the；Japan 前面不加 the；「the Canada」：以為國名前面都要加 the；Canada 前面不加 the。\n回頭讀：Unit 1 Vocabulary（課本 pp.18–19）。",
   "verify": {
@@ -213,7 +213,7 @@
   "hints": [
    "先聽句子裡有幾隻動物。",
    "再聽是哪一種動物：whale 還是 dolphin？",
-   "數量是兩隻，不是一隻或十隻。"
+   "數量和動物都要對。one、two、ten 的聲音不一樣，再聽一次。"
   ],
   "explanation": "正確概念：念的是 Look! There are two whales.（看！有兩隻鯨魚。）two 是兩，whale 是鯨魚。\n破誤：「看！有兩隻海豚。」：數量聽對了，但把鯨魚聽成海豚；「看！有十隻鯨魚。」：把 two 聽成 ten；「看！有一隻鯨魚。」：沒聽到數量，只抓到鯨魚這個字。\n回頭讀：Unit 1 Story（課本 pp.16–17）。",
   "verify": {
@@ -250,8 +250,8 @@
   ],
   "hints": [
    "先聽清楚有哪幾個人，每個人說了什麼。",
-   "Amy 問 Lily 是不是也像 Leo 一樣來自英國，Leo 回答 Yes 還是 No？",
-   "Leo 說 No 以後，又說了 Lily 來自哪一個國家。"
+   "把 Leo、Lily、Amy 三個人分開記：誰說了自己從哪裡來？誰的國家是別人說的？",
+   "聽到 Yes 或 No 以後，還要繼續聽後面那一句。"
   ],
   "explanation": "正確概念：對話中 Leo 來自英國（the UK）；Amy 問 Lily 是不是也像 Leo 一樣來自英國，Leo 說 No, she's not. She's from the USA.，所以 Lily 來自美國。\n破誤：「Lily 是從英國來的。」：聽到 the UK, too 就以為 Lily 也來自英國，沒聽到後面的 No, she's not；「Leo 是從美國來的。」：把 Leo 和 Lily 的國家對調了；「Amy 是從英國來的。」：Amy 是發問的人，對話沒有說她從哪裡來。\n回頭讀：Unit 1 Sentence A、Sentence B（課本 pp.20–21）。",
   "verify": {
@@ -463,8 +463,8 @@
   ],
   "hints": [
    "先聽問句是用哪一個疑問詞開頭的。",
-   "問的是 Tommy 從哪裡來，回答要說出一個地方。",
-   "故事裡的 Tommy 是男生，回答要用 he、she 還是 I？"
+   "聽清楚問的是誰，還有想知道什麼：是名字、地方，還是年紀？",
+   "回想故事裡的這個人，回答時要用 he、she 還是 I 來代替他的名字？"
   ],
   "explanation": "正確概念：念的是 Where is Tommy from?（Tommy 從哪裡來？）問句問地方，Tommy 是男生，所以回答 He's from Canada.\n破誤：「She's from Canada.」：Tommy 是男生，要用 he，不是 she；「I'm from Canada.」：問的是 Tommy，不是問「你」，所以不能用 I 回答；「Yes, he is.」：用 Where 開頭的問句要回答地方，不能只說 Yes 或 No。\n回頭讀：Unit 1 Sentence A（課本 p.20）、Story（課本 p.16）。",
   "verify": {
@@ -556,8 +556,8 @@
   ],
   "hints": [
    "先聽這個字的母音是長音 e，還是捲舌的音。",
-   "在本課的例字中，her、girl、nurse 的重讀母音屬於同一組。",
-   "這個字和 he 只差在後面多了一個字母。"
+   "跟著念一次，注意念母音的時候，舌頭有沒有往後捲。",
+   "每一組字母各想一個學過的字，念念看，哪一個的母音和聽到的一樣？"
   ],
   "explanation": "正確概念：念的是 her。在本課的例字中，her 的 er、girl 的 ir、nurse 的 ur 念法一樣；he 才是長音 e。\n破誤：「ee」：把聽到的字聽成 he，以為是 ee 的長音；「ea」：把聽到的字聽成長音 e，以為是 ea 的拼法；「ar」：聽到捲舌的 r 音，就以為是 ar。\n回頭讀：Unit 1 Phonics（課本 pp.26–27）。",
   "verify": {
@@ -593,8 +593,8 @@
   ],
   "hints": [
    "先聽每個字的母音，不要只看拼法。",
-   "在本課的例字中，bird、nurse、her 的重讀母音屬於同一組。",
-   "找一找哪一個字沒有 er、ir 或 ur。"
+   "一次聽兩個字，比比看母音一不一樣。",
+   "拼法不同，念法可能一樣。有三個字念母音時舌頭會捲起來，另一個不會。"
   ],
   "explanation": "正確概念：bird 的 ir、nurse 的 ur、her 的 er 念法都一樣；fist 只有 i，念短音 i，和其他三個不同。\n破誤：「bird」：看到 ir 和 ur、er 的字母不同，就以為念法也不同；「nurse」：看到 ur 和 ir、er 的字母不同，就以為念法也不同；「her」：看到 er 和 ir、ur 的字母不同，就以為念法也不同。\n回頭讀：Unit 1 Phonics Sound It Out、Listen, Point, and Say（課本 pp.26–27）。",
   "verify": {
@@ -606,8 +606,10 @@
   "id": "L03-Q3",
   "level": "L03",
   "type": "發音：拼讀規則",
-  "stem": "下面哪一個字有和 girl 的 ir 一樣的念法？",
-  "attachment": null,
+  "stem": "下面哪一個字有和 girl 的 ir 一樣的念法？可以按喇叭聽每個字。",
+  "attachment": {
+   "speakOptions": true
+  },
   "answer": "purple",
   "distractors": [
    {
@@ -628,8 +630,8 @@
   ],
   "hints": [
    "girl 的 ir 是母音後面接 r。",
-   "在本課的例字中，her、girl、nurse 的重讀母音屬於同一組。先聽一聽，再找有這組字母的字。",
-   "fist、blue、he 都沒有 er、ir 或 ur。"
+   "點每個選項的喇叭聽一聽，和 girl 的母音比一比。",
+   "本課的 er、ir、ur 念法一樣。不要只看母音字母，也要看它後面接了什麼。"
   ],
   "explanation": "正確概念：purple 的 ur 和 girl 的 ir 念法一樣；fist、blue、he 的母音後面都沒有 r，念法不同。\n破誤：「fist」：看到 i 就以為和 girl 一樣；fist 只有 i，後面沒有 r，念短音 i；「blue」：看到 u 就以為是 ur；blue 的 u 後面沒有 r；「he」：看到 e 就以為是 er；he 的 e 後面沒有 r，念長音 e。\n回頭讀：Unit 1 Phonics Sound It Out、Listen and Chant（課本 p.26）。",
   "verify": {
@@ -666,8 +668,8 @@
   ],
   "hints": [
    "先聽開頭的音，再聽結尾的音。",
-   "開頭是 p 的音，結尾是 s 的音。",
-   "這個字只有一個音節，是裝錢的東西。"
+   "有的選項開頭一樣，有的結尾一樣，前後兩邊都要聽。",
+   "再數數看有幾個音節。可以按「慢速播放」跟著念。"
   ],
   "explanation": "正確概念：念的是 purse（錢包），開頭 p、中間 ur、結尾 s 的音，只有一個音節。\n破誤：「nurse」：結尾相同、押韻，沒聽清楚開頭是 p 還是 n；「perm」：開頭都是 p、母音一樣，沒聽清楚結尾是 s 還是 m；「purple」：開頭的 pur 相同，沒注意到聽到的字只有一個音節。\n回頭讀：Unit 1 Phonics Sound It Out（課本 p.26）。",
   "verify": {

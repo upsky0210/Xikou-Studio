@@ -38,13 +38,17 @@ q('L07-Q4', '句型與閱讀：找出細節',
   ['先圈出問句裡的人名和症狀。', '到短文找到 Eric，看看哪一句說了他有沒有發燒。', '再對照同一個人的另一項症狀，檢查回答有沒有配錯人。'],
   { concept: '文中 Eric 肚子痛，沒有發燒。用 Does 問、答案是否定時，簡答用 No, he doesn\'t.，再補充他的症狀。', ref: 'Review 1 Find Details（課本 pp.44–45）、Unit 2 Sentence B（課本 p.35）' });
 
-q('L07-Q5', '發音：辨別字母組合',
-  '哪個字的母音和 bark 的母音相同？', null, 'hard',
-  [['bird', '拼字組合混淆', '看到 r 就歸在同一組，忽略了 r 前面的字母'],
-   ['horse', '母音混淆', '把 or 的母音和 ar 的母音當成同一個'],
-   ['nurse', '母音混淆', '聽到 r 的聲音，就把 ur 和 ar 歸在一起']],
-  ['先回想 bark 中間的母音。', '這些字都有 r，再看緊接在 r 前面的字母。', '找出母音字母和 bark 相同的選項，再念一次確認。'],
-  { concept: 'bark 和 hard 中間都是 ar；bird 的 ir、horse 的 or、nurse 的 ur 都有不同於 ar 的讀音。', ref: 'Review 1 Four in a Row（課本 p.46）、Unit 2 Phonics（課本 pp.40–41）' });
+q('L07-Q5', '發音：聽辨相同的母音',
+  '請聽三個英文字。哪一個字的母音和 bark 的母音相同？', listen('hard. bird. horse.', 0.8),
+  '第一個字',
+  [['第二個字', '母音混淆', '第二個字是 bird，ir 的念法和 bark 的 ar 不同'],
+   ['第三個字', '母音混淆', '第三個字是 horse，or 的念法和 bark 的 ar 不同'],
+   ['三個字都不是', '母音混淆', '沒有聽出第一個字 hard 的母音和 bark 相同']],
+  ['先自己念 bark，記住中間的母音。',
+   '三個字都帶 r 的音，要比較的是 r 前面的部分。',
+   '念 bark 時嘴巴張得比較開。跟著念每個字，哪一個的嘴型和它一樣？'],
+  { concept: '念的是 hard、bird、horse。hard 和 bark 中間都是 ar，念法相同；bird 的 ir、horse 的 or 是別的母音。',
+    ref: 'Review 1 Four in a Row（課本 p.46）、Unit 2 Phonics（課本 pp.40–41）' });
 
 q('L07-Q6', '聽力：聽句子選意思',
   '請聽英文，選出符合內容的說法。', listen("I'm from Canada. My friend is from Taiwan.", 0.9),

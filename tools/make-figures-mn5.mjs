@@ -115,10 +115,10 @@ figs['mn5-09-a'] = (() => {
 figs['mn5-12-a'] = (() => {
   let b = '';
   b += poly([[85, 40], [30, 160], [140, 160]]);
-  b += poly([[215, 60], [325, 60], [285, 160], [175, 160]], FILL2);
+  b += poly([[200, 85], [345, 85], [305, 160], [160, 160]], FILL2);
   b += poly([[365, 66], [490, 66], [490, 160], [365, 160]]);
   b += poly([[560, 60], [620, 60], [655, 160], [525, 160]], FILL2);
-  ['甲', '乙', '丙', '丁'].forEach((s, i) => { b += tag([85, 250, 427, 590][i], 190, s); });
+  ['甲', '乙', '丙', '丁'].forEach((s, i) => { b += tag([85, 252, 427, 590][i], 190, s); });
   return svg(680, 214, b);
 })();
 
@@ -180,7 +180,7 @@ figs['mn5-19-b'] = (() => {
   const xf = 80, yb = 270, A = [xf, yb - h * s], B = [xf + off, yb], C = [xf + off + base * s, yb];
   let b = poly([A, B, C]);
   b += dash(...A, xf, yb) + dash(xf, yb, ...B, RED, 2) + rt(xf, yb, 1, 0, 0, -1);
-  b += tag((B[0] + C[0]) / 2, yb + 24, `${base} cm`, 18) + text(xf - 10, (A[1] + yb) / 2, `${h} cm`, 'end', 18, RED) + text(xf + off * 0.42, yb - 34, `${side} cm`, 'middle', 18);
+  b += tag((B[0] + C[0]) / 2, yb + 24, `${base} cm`, 18) + text(xf - 10, (A[1] + yb) / 2, `${h} cm`, 'end', 18, RED) + text(xf + off * 0.5, yb - h * s * 0.36, `${side} cm`, 'end', 18);
   return svg(C[0] + 40, 310, b);
 })();
 
@@ -251,23 +251,23 @@ figs['mn5-20-d'] = (() => {
   let b = poly([A, B, C, D]) + line(...A, ...C, INK, 2);
   b += dash(...B, B[0], 170) + rt(B[0], 170, 1, 0, 0, -1) + dash(...D, D[0], 170, BLUE) + rt(D[0], 170, 1, 0, 0, 1, 12, BLUE);
   b += tag(A[0] - 18, A[1], 'A') + tag(B[0], B[1] - 18, 'B') + tag(C[0] + 18, C[1], 'C') + tag(D[0], D[1] + 20, 'D');
-  b += text(C[0] - 70, 156, `${ac} cm`, 'middle', 18) + text(B[0] - 10, 115, `${h1} cm`, 'end', 18, RED) + text(D[0] + 10, 270, `${h2} cm`, 'start', 18, BLUE);
+  b += text(310, 154, `${ac} cm`, 'middle', 18) + text(B[0] - 10, 115, `${h1} cm`, 'end', 18, RED) + text(D[0] + 10, 270, `${h2} cm`, 'start', 18, BLUE);
   return svg(520, 384, b);
 })();
 
 /* L20-Q6：梯形土地（上底 20、下底 30、高 16）開一條寬 4 的平行四邊形道路（每 1 公尺畫 14） */
 figs['mn5-20-e'] = (() => {
-  const top = 20, bot = 30, h = 16, road = 4, s = 14, x0 = 60, yb = 310, yt = yb - h * s, xt = x0 + 5 * s;
+  const top = 20, bot = 30, h = 16, road = 4, s = 14, x0 = 60, yb = 334, yt = yb - h * s, xt = x0 + 5 * s;
   let b = poly([[x0, yb], [x0 + bot * s, yb], [xt + top * s, yt], [xt, yt]], GREEN);
   const rb = x0 + 12 * s, rtx = xt + 9 * s;
   b += poly([[rb, yb], [rb + road * s, yb], [rtx + road * s, yt], [rtx, yt]], ROAD);
-  b += tag(rb + road * s / 2 + 22, (yb + yt) / 2, '道路', 16);
+  b += tag(rb + road * s / 2 + 14, (yb + yt) / 2, '道路', 16);
   const brace = (x1, x2, y, label, up) => line(x1, y, x2, y, INK, 1.5) + line(x1, y - 5, x1, y + 5, INK, 1.5) + line(x2, y - 5, x2, y + 5, INK, 1.5) + tag((x1 + x2) / 2, y + (up ? -14 : 16), label, 16);
-  b += brace(xt, xt + top * s, yt - 34, String(top), true) + brace(rtx, rtx + road * s, yt - 12, String(road), true);
-  b += brace(x0, x0 + bot * s, yb + 36, String(bot), false) + brace(rb, rb + road * s, yb + 12, String(road), false);
+  b += brace(xt, xt + top * s, yt - 58, String(top), true) + brace(rtx, rtx + road * s, yt - 14, String(road), true);
+  b += brace(x0, x0 + bot * s, yb + 58, String(bot), false) + brace(rb, rb + road * s, yb + 14, String(road), false);
   b += dash(xt + top * s, yt, xt + top * s, yb) + rt(xt + top * s, yb, -1, 0, 0, -1) + text(xt + top * s - 10, (yb + yt) / 2 + 40, String(h), 'end', 18, RED);
   b += unitNote(x0 + bot * s + 30, 22, '公尺');
-  return svg(x0 + bot * s + 40, 372, b);
+  return svg(x0 + bot * s + 40, 424, b);
 })();
 
 /* L20-Q7：長方形土地 24×15，兩條寬 3 的道路（一條長方形、一條平行四邊形）（每 1 公尺畫 18） */

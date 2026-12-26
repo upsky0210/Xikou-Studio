@@ -144,33 +144,36 @@
  {
   "id": "L07-Q5",
   "level": "L07",
-  "type": "發音：辨別字母組合",
-  "stem": "哪個字的母音和 bark 的母音相同？",
-  "attachment": null,
-  "answer": "hard",
+  "type": "發音：聽辨相同的母音",
+  "stem": "請聽三個英文字。哪一個字的母音和 bark 的母音相同？",
+  "attachment": {
+   "listen": "hard. bird. horse.",
+   "rate": 0.8
+  },
+  "answer": "第一個字",
   "distractors": [
    {
-    "text": "bird",
-    "misconception": "看到 r 就歸在同一組，忽略了 r 前面的字母",
-    "trap": "拼字組合混淆"
-   },
-   {
-    "text": "horse",
-    "misconception": "把 or 的母音和 ar 的母音當成同一個",
+    "text": "第二個字",
+    "misconception": "第二個字是 bird，ir 的念法和 bark 的 ar 不同",
     "trap": "母音混淆"
    },
    {
-    "text": "nurse",
-    "misconception": "聽到 r 的聲音，就把 ur 和 ar 歸在一起",
+    "text": "第三個字",
+    "misconception": "第三個字是 horse，or 的念法和 bark 的 ar 不同",
+    "trap": "母音混淆"
+   },
+   {
+    "text": "三個字都不是",
+    "misconception": "沒有聽出第一個字 hard 的母音和 bark 相同",
     "trap": "母音混淆"
    }
   ],
   "hints": [
-   "先回想 bark 中間的母音。",
-   "這些字都有 r，再看緊接在 r 前面的字母。",
-   "找出母音字母和 bark 相同的選項，再念一次確認。"
+   "先自己念 bark，記住中間的母音。",
+   "三個字都帶 r 的音，要比較的是 r 前面的部分。",
+   "念 bark 時嘴巴張得比較開。跟著念每個字，哪一個的嘴型和它一樣？"
   ],
-  "explanation": "正確概念：bark 和 hard 中間都是 ar；bird 的 ir、horse 的 or、nurse 的 ur 都有不同於 ar 的讀音。\n破誤：「bird」：看到 r 就歸在同一組，忽略了 r 前面的字母；「horse」：把 or 的母音和 ar 的母音當成同一個；「nurse」：聽到 r 的聲音，就把 ur 和 ar 歸在一起。\n回頭讀：Review 1 Four in a Row（課本 p.46）、Unit 2 Phonics（課本 pp.40–41）。",
+  "explanation": "正確概念：念的是 hard、bird、horse。hard 和 bark 中間都是 ar，念法相同；bird 的 ir、horse 的 or 是別的母音。\n破誤：「第二個字」：第二個字是 bird，ir 的念法和 bark 的 ar 不同；「第三個字」：第三個字是 horse，or 的念法和 bark 的 ar 不同；「三個字都不是」：沒有聽出第一個字 hard 的母音和 bark 相同。\n回頭讀：Review 1 Four in a Row（課本 p.46）、Unit 2 Phonics（課本 pp.40–41）。",
   "verify": {
    "kind": "judge",
    "basis": "Review 1 Four in a Row（課本 p.46）、Unit 2 Phonics（課本 pp.40–41）；聽力對話與閱讀短文為自行編寫"

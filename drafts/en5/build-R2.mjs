@@ -12,8 +12,8 @@ q('L14-Q1', '字彙：食物名稱',
   { concept: 'noodles 是麵條；French fries 是薯條、dumplings 是水餃、sandwiches 是三明治。', ref: 'Unit 3 Vocabulary（課本 p.51）、Review 2（課本 p.75）' });
 
 q('L14-Q2', '字彙：依情境選作息',
-  'Gwen 說她晚餐後會完成老師布置的功課。選出符合她意思的片語填入空格：「I ____ after dinner.」', null, 'do my homework',
-  [['go to bed', '資訊錯置', '想到晚餐過後也會睡覺，卻忽略她說要完成老師布置的事'],
+  'Gwen 說她晚餐後會完成老師出的功課。選出符合她意思的片語填入空格：「I ____ after dinner.」', null, 'do my homework',
+  [['go to bed', '資訊錯置', '想到晚餐過後也會睡覺，卻忽略她說要完成老師出的功課'],
    ['go to school', '中文意思混淆', '把在學校上課和在家完成作業當成同一件事'],
    ['have breakfast', '中文意思混淆', '只依同一單元的作息選了吃早餐，沒有比對活動內容']],
   ['先圈出 Gwen 要做的事。', '有些作息也在晚間，還要看她那時要完成什麼。', '找一個表示「完成自己的作業」的作息片語。'],
@@ -37,14 +37,14 @@ q('L14-Q4', '句型與閱讀：依序找作息',
    ['She has dinner at seven ten.', '時間錯置', '找對上一項作息，卻把寫功課的時間配給晚餐'],
    ['She goes to bed at nine o\'clock.', '順序錯置', '上床時間讀對了，但那是寫完功課以後的作息']],
   ['先在短文裡圈出 Adele 做功課的那一句。', '把短文的時間按先後排列，找出做功課之前最近的時間。', '看那個時間屬於哪一項作息，再選使用第三人稱的句子。'],
-  { concept: 'Adele 七點十分寫功課。再往前一項有標明時間的作息是六點十五分吃晚餐，所以選 She has dinner at six fifteen.。', ref: 'Review 2 Sequence（課本 pp.76–77）、Unit 4 Grammar Tips（課本 p.68）' });
+  { concept: 'Adele 七點十分寫功課。再往前一項有標明時間的作息是六點十五分吃晚餐，所以選 She has dinner at six fifteen.', ref: 'Review 2 Sequence（課本 pp.76–77）、Unit 4 Grammar Tips（課本 p.68）' });
 
 q('L14-Q5', '發音：比較母音',
   '哪個字的母音和 clown 的母音相同？', null, 'loud',
   [['soil', '母音混淆', '把 oi 的滑動方向聽成和 clown 裡的母音一樣'],
    ['coin', '拼字組合混淆', '看到有 o，就把 oi 當成 clown 的 ow'],
    ['joy', '拼字組合混淆', '看到字母 o，沒有分辨 oy 和 ow 的讀音']],
-  ['先念 clown，留意中間的母音。', '把選項的母音和上一單元的 oi／oy 比一比。', '想想本課哪組字母雖然和 clown 的拼法不同，卻有相同的母音。'],
+  ['先念 clown，留意中間的母音。', '把每個選項念一次，只比較母音。', '同一個母音可以有不同的拼法，不要只找 ow。'],
   { concept: 'loud 的 ou 和 clown 的 ow 在這兩個字裡同音。soil、coin 的 oi 和 joy 的 oy 讀的是另一個母音。', ref: 'Review 2 Play and Say（課本 p.78）、Unit 4 Phonics（課本 pp.72–73）' });
 
 q('L14-Q6', '聽力：聽問句選意思',

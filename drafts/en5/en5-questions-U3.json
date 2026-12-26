@@ -29,7 +29,7 @@
   "hints": [
    "先聽這個字有幾個音節。",
    "注意開頭的聲音，再比對每個選項的結尾。",
-   "字尾是嘴唇先合起來再放開的 p 音。"
+   "字尾的音很輕，按「慢速播放」跟著念一次，再和選項比對。"
   ],
   "explanation": "正確概念：念的是 soup（湯）。它以 s 的音開頭，以 p 的音收尾。\n破誤：「steak」：聽到 s 的音就選了，沒比對後面的母音和字尾；「rice」：把同一餐常一起出現的米飯和湯記混了；「noodles」：看到麵條常放在湯裡，就把兩個詞當成同一種食物。\n回頭讀：Unit 3 Vocabulary（課本 p.50）。",
   "verify": {
@@ -67,7 +67,7 @@
   "hints": [
    "先聽這是一個字，還是兩個字組成的詞。",
    "幾個選項的節奏相近，試著重聽第一個音節。",
-   "開頭是 d 的音，第二個音節裡聽得到 l 的音。"
+   "跟著念第一個音節，注意舌頭放在哪裡，再和選項開頭的字母比對。"
   ],
   "explanation": "正確概念：念的是 dumplings（水餃）。dumplings 有兩個音節，第一個音節從 d 的音開始。\n破誤：「noodles」：只依兩個音節的節奏作答，沒有聽清楚開頭；「sandwiches」：把兩種可以一個一個數的食物混在一起；「French fries」：把兩個課本裡常用複數說的食物名稱記混了。\n回頭讀：Unit 3 Vocabulary（課本 p.51）。",
   "verify": {
@@ -139,8 +139,8 @@
   ],
   "hints": [
    "先想想薯條是用什麼食材做的。",
-   "這項食物的英文名稱由兩個字組成。",
-   "看看兩個字的選項中，哪一個第二個字和油炸有關。"
+   "故事裡有人說，這種食物可以用馬鈴薯做。回想他說的英文。",
+   "把每個選項念一次，想想各是哪一種食物。"
   ],
   "explanation": "正確概念：薯條是 French fries。故事中也提到可以用馬鈴薯做薯條。\n破誤：「sandwiches」：把同一餐常出現的三明治和薯條混淆；「dumplings」：只記得是複數形式，把水餃和薯條的英文記反了；「noodles」：把外形細長的麵條和薯條混在一起。\n回頭讀：Unit 3 Story（課本 p.47）、Vocabulary（課本 p.51）。",
   "verify": {
@@ -520,7 +520,7 @@
    "在同一列找問句中的食物，確認在哪一欄。",
    "想吃就接受，不想吃就婉拒；再核對選項兩句有沒有配對。"
   ],
-  "explanation": "正確概念：Mira 不想吃的是湯，所以問她要不要湯時，回答 No, thank you.。每個選項前的人名標示被問的人。\n破誤：「Mira：Would you like some noodles? — No, thank you.」：Mira 想吃麵條，回答應該是接受；「Hugo：Would you like some rice? — No, thank you.」：Hugo 想吃米飯，卻被寫成婉拒；「Hugo：Would you like some pizza? — Yes, please.」：把 Hugo 不想吃的食物當成想吃的。\n回頭讀：Unit 3 Sentence B（課本 p.53）。",
+  "explanation": "正確概念：Mira 不想吃的是湯，所以問她要不要湯時，回答 No, thank you. 每個選項前的人名標示被問的人。\n破誤：「Mira：Would you like some noodles? — No, thank you.」：Mira 想吃麵條，回答應該是接受；「Hugo：Would you like some rice? — No, thank you.」：Hugo 想吃米飯，卻被寫成婉拒；「Hugo：Would you like some pizza? — Yes, please.」：把 Hugo 不想吃的食物當成想吃的。\n回頭讀：Unit 3 Sentence B（課本 p.53）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 3 Sentence B（課本 p.53）；聽力對話與閱讀短文為自行編寫"
@@ -567,35 +567,36 @@
  {
   "id": "L10-Q2",
   "level": "L10",
-  "type": "發音：選出母音念法不同的字",
-  "stem": "哪一個字的母音念法和其他三個不同？可以點喇叭聽。",
+  "type": "發音：聽辨母音不同的字",
+  "stem": "請聽三個英文字。哪一個字的母音和另外兩個不同？",
   "attachment": {
-   "speakOptions": true
+   "listen": "boy. soil. corn.",
+   "rate": 0.8
   },
-  "answer": "corn",
+  "answer": "第三個字",
   "distractors": [
    {
-    "text": "soil",
-    "misconception": "soil 拼 oi、boy 和 toy 拼 oy，看到拼法不同就以為念法不同",
-    "trap": "拼字組合混淆"
-   },
-   {
-    "text": "boy",
-    "misconception": "把開頭的 b 當成判斷依據，沒比較母音",
+    "text": "第一個字",
+    "misconception": "第一個字是 boy，oy 和第二個字 soil 的 oi 念法一樣",
     "trap": "母音混淆"
    },
    {
-    "text": "toy",
-    "misconception": "只注意開頭的 t 和別的字不一樣，沒比較母音",
+    "text": "第二個字",
+    "misconception": "第二個字是 soil，後面多了 l 的音，但母音和第一個字 boy 一樣",
+    "trap": "母音混淆"
+   },
+   {
+    "text": "三個字都一樣",
+    "misconception": "沒有聽出 corn 的母音和另外兩個不同",
     "trap": "母音混淆"
    }
   ],
   "hints": [
-   "把四個字各聽一次。",
-   "先不管開頭的子音，只聽後面的母音；oi 和 oy 的念法一樣。",
-   "有三個字的母音和「玩具」那個英文字相同，找出剩下的字。"
+   "先不管開頭和結尾的子音，只聽母音，可以按「慢速播放」。",
+   "跟著念念看：嘴型從頭到尾都一樣，還是會改變？",
+   "有兩個字念母音時，嘴型會從圓變扁。另一個是第幾個字？"
   ],
-  "explanation": "正確概念：soil 的 oi 和 boy、toy 的 oy 念法一樣；corn 的 or 是 Unit 2 學的另一個母音，和其他三個不同。\n破誤：「soil」：soil 拼 oi、boy 和 toy 拼 oy，看到拼法不同就以為念法不同；「boy」：把開頭的 b 當成判斷依據，沒比較母音；「toy」：只注意開頭的 t 和別的字不一樣，沒比較母音。\n回頭讀：Unit 3 Phonics（課本 pp.58–59）、Unit 2 Phonics（課本 pp.40–41）。",
+  "explanation": "正確概念：念的是 boy、soil、corn。boy 的 oy 和 soil 的 oi 念法一樣；corn 的 or 是 Unit 2 學的另一個母音。\n破誤：「第一個字」：第一個字是 boy，oy 和第二個字 soil 的 oi 念法一樣；「第二個字」：第二個字是 soil，後面多了 l 的音，但母音和第一個字 boy 一樣；「三個字都一樣」：沒有聽出 corn 的母音和另外兩個不同。\n回頭讀：Unit 3 Phonics（課本 pp.58–59）、Unit 2 Phonics（課本 pp.40–41）。",
   "verify": {
    "kind": "judge",
    "basis": "Unit 3 Phonics（課本 pp.58–59）、Unit 2 Phonics（課本 pp.40–41）；聽力對話與閱讀短文為自行編寫"
