@@ -25,10 +25,10 @@ q('L01-Q5', '字彙：看情境選地點', 'Bob 的撲滿滿了。他想開一�
   [['bakery', '音近字', 'bakery 是麵包店，不能存錢'], ['bookstore', '字義混淆', 'bookstore 是書店，去那裡是花錢買書'], ['supermarket', '字義混淆', 'supermarket 是超級市場，去那裡是花錢買東西']],
   ['存錢要去哪一種地方？', '這個字很短，只有一個音節。', '開頭是 b 的音，結尾是 k 的音。'],
   { concept: '存錢、開戶頭可以去 bank（銀行）', ref: VOC });
-q('L01-Q6', '聽力：聽句子選意思', '請聽英文，選出意思正確的中文。', listen("My sister is going to the park, and I'm going to the bookstore.", 0.9), '姐姐要去公園，我要去書店。',
-  [['姐姐要去銀行，我要去麵包店。', '細節聽錯', '兩個地方都聽錯了'], ['姐姐要去銀行，我要去書店。', '音近字', '把 park 聽成 bank'], ['姐姐要去公園，我要去麵包店。', '音近字', '把 bookstore 聽成 bakery']],
-  ['句子說了兩個人，分開聽。', 'and 前面說姐姐，and 後面說我。', '姐姐要去有很多樹的地方，我要去有很多書的地方。'],
-  { concept: 'My sister is going to the park（姐姐要去公園），I\'m going to the bookstore（我要去書店）', ref: SA });
+q('L01-Q6', '聽力：聽句子選意思', '請聽英文，選出意思正確的中文。', listen("My mom is going to the park, and I'm going to the bookstore.", 0.9), '媽媽要去公園，我要去書店。',
+  [['媽媽要去銀行，我要去麵包店。', '細節聽錯', '兩個地方都聽錯了'], ['媽媽要去銀行，我要去書店。', '音近字', '把 park 聽成 bank'], ['媽媽要去公園，我要去麵包店。', '音近字', '把 bookstore 聽成 bakery']],
+  ['句子說了兩個人，分開聽。', 'and 前面說媽媽，and 後面說我。', '媽媽要去有很多樹的地方，我要去有很多書的地方。'],
+  { concept: 'My mom is going to the park（媽媽要去公園），I\'m going to the bookstore（我要去書店）', ref: SA });
 q('L01-Q7', '聽力：聽短對話', '請聽對話。Eric 正要去哪裡？',
   listen("Wendy: Hi, Eric! Are you going to the supermarket? Eric: No, I'm not. I'm going to the post office. Where are you going, Wendy? Wendy: I'm going to the restaurant.", 0.9), '郵局',
   [['超級市場', '對話資訊錯置', '這是 Wendy 先猜的地方，Eric 回答 No'], ['餐廳', '對話資訊錯置', '這是 Wendy 自己要去的地方'], ['公園', '音近字', '聽到開頭是 p 的音，以為是 park']],
@@ -52,8 +52,8 @@ q('L02-Q4', '文法：選出正確的句子', '下面哪一句英文完全正確
   ['My brother 可以換成 he，要配哪一個 be 動詞？', '再看 going 和地點的中間，少了什麼字？', '比比看課本的句子 I\'m going to the park.，每個字都要有。'],
   { concept: 'My brother 是一個人，用 is；going 後面要有 to，才接地點', ref: LB });
 q('L02-Q5', '文法：分清楚三種問句', '有人問：「What is he doing?」哪一個是合適的回答？', null, "He's reading a book.",
-  [["He's in the bookstore.", '疑問詞混淆', '這是在回答 Where is he?（他在哪裡）'], ["He's going to the bookstore.", '疑問詞混淆', '這是在回答 Where is he going?（他要去哪裡）'], ["He's nine years old.", '疑問詞混淆', '這是在回答 How old is he?（他幾歲）']],
-  ['先看疑問詞：What 和 Where 問的不一樣。', '這一句問的是他「正在做什麼」。', '找一句說出動作的回答，不是說地點。'],
+  [["He's in the bookstore.", '疑問詞混淆', '這是在回答 Where is he?（他在哪裡）'], ["He's my brother.", '疑問詞混淆', '這是在回答 Who is he?（他是誰）'], ["He's nine years old.", '疑問詞混淆', '這是在回答 How old is he?（他幾歲）']],
+  ['先看疑問詞：What 和 Where 問的不一樣。', '這一句問的是他「正在做什麼」。', '找一句說出動作的回答，不是說地點，也不是介紹他是誰。'],
   { concept: "What is he doing? 問正在做什麼，回答要說動作：He's reading a book.（他正在看書）", ref: GT });
 q('L02-Q6', '聽力：聽問句選回答', '請聽問句，選出最合適的回答。', listen('Where is your brother going?', 0.9), "He's going to the hospital.",
   [["I'm going to the bookstore.", '人稱混淆', '問的是 your brother，不是問你自己'], ["He's in the bookstore.", '疑問詞混淆', '這是在回答他「在哪裡」，不是「要去哪裡」'], ["I'm in the bookstore.", '人稱混淆', '人不對，也沒有回答要去哪裡']],
@@ -82,8 +82,8 @@ q('L03-Q4', '聽力：聽音選字', '請聽英文，選出你聽到的字。', 
   ['先聽開頭，再聽後面的母音。', '後面的母音和 day 一樣。', '開頭和 clean 一樣，可以用它捏出各種形狀。'],
   { concept: '念的是 clay（黏土）：開頭是 cl，後面的 ay 和 day 一樣', ref: PH });
 const cat = passage("I'm Coco, a little cat. It's Sunday morning. Everyone is busy. Dad is going to the post office. Mom is going to the supermarket. Wendy and Bob are going to the park with a ball. Where am I going? I'm going to my bed. I like quiet Sundays!");
-q('L03-Q5', '閱讀：找出事實', '依上面的短文，誰要去公園？', cat, 'Wendy 和 Bob',
-  [['爸爸和 Bob', '細節讀錯', '爸爸要去的是 post office'], ['爸爸和 Wendy', '細節讀錯', '爸爸要去的是 post office，和 Wendy 一起去的是 Bob'], ['媽媽和 Bob', '細節讀錯', '媽媽要去的是 supermarket']],
+q('L03-Q5', '閱讀：找出事實', '依上面的短文，誰要去公園？', cat, 'Wendy and Bob',
+  [['Dad and Bob', '細節讀錯', '爸爸要去的是 post office'], ['Dad and Wendy', '細節讀錯', '爸爸要去的是 post office，和 Wendy 一起去的是 Bob'], ['Mom and Bob', '細節讀錯', '媽媽要去的是 supermarket']],
   ['在短文裡找到 park 這個字。', '看 park 那一句的最前面，寫的是誰？', '那一句還說他們帶著一顆球。'],
   { concept: '短文說 Wendy and Bob are going to the park with a ball.，要去公園的是 Wendy 和 Bob', ref: 'Unit 1 Reading（課本 pp.26–27）' });
 q('L03-Q6', '閱讀技巧：找出細節', '想知道「這篇短文是誰在說話」，要看哪一句？', cat, "I'm Coco, a little cat.",

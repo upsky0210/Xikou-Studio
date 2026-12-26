@@ -135,20 +135,20 @@ const EN4B = {
     ],
     [
      "請聽英文，選出意思正確的中文。",
-     "姐姐要去公園，我要去書店。",
+     "媽媽要去公園，我要去書店。",
      [
-      "姐姐要去銀行，我要去麵包店。",
-      "姐姐要去銀行，我要去書店。",
-      "姐姐要去公園，我要去麵包店。"
+      "媽媽要去銀行，我要去麵包店。",
+      "媽媽要去銀行，我要去書店。",
+      "媽媽要去公園，我要去麵包店。"
      ],
      [
       "句子說了兩個人，分開聽。",
-      "and 前面說姐姐，and 後面說我。",
-      "姐姐要去有很多樹的地方，我要去有很多書的地方。"
+      "and 前面說媽媽，and 後面說我。",
+      "媽媽要去有很多樹的地方，我要去有很多書的地方。"
      ],
-     "正確概念：My sister is going to the park（姐姐要去公園），I'm going to the bookstore（我要去書店）\n破誤：「姐姐要去銀行，我要去麵包店。」：兩個地方都聽錯了；「姐姐要去銀行，我要去書店。」：把 park 聽成 bank；「姐姐要去公園，我要去麵包店。」：把 bookstore 聽成 bakery。\n回頭讀：Unit 1 Sentence A（課本 p.22）。",
+     "正確概念：My mom is going to the park（媽媽要去公園），I'm going to the bookstore（我要去書店）\n破誤：「媽媽要去銀行，我要去麵包店。」：兩個地方都聽錯了；「媽媽要去銀行，我要去書店。」：把 park 聽成 bank；「媽媽要去公園，我要去麵包店。」：把 bookstore 聽成 bakery。\n回頭讀：Unit 1 Sentence A（課本 p.22）。",
      {
-      "listen": "My sister is going to the park, and I'm going to the bookstore.",
+      "listen": "My mom is going to the park, and I'm going to the bookstore.",
       "rate": 0.9
      }
     ],
@@ -246,15 +246,15 @@ const EN4B = {
      "He's reading a book.",
      [
       "He's in the bookstore.",
-      "He's going to the bookstore.",
+      "He's my brother.",
       "He's nine years old."
      ],
      [
       "先看疑問詞：What 和 Where 問的不一樣。",
       "這一句問的是他「正在做什麼」。",
-      "找一句說出動作的回答，不是說地點。"
+      "找一句說出動作的回答，不是說地點，也不是介紹他是誰。"
      ],
-     "正確概念：What is he doing? 問正在做什麼，回答要說動作：He's reading a book.（他正在看書）\n破誤：「He's in the bookstore.」：這是在回答 Where is he?（他在哪裡）；「He's going to the bookstore.」：這是在回答 Where is he going?（他要去哪裡）；「He's nine years old.」：這是在回答 How old is he?（他幾歲）。\n回頭讀：Unit 1 Grammar Tips（課本 p.25）。"
+     "正確概念：What is he doing? 問正在做什麼，回答要說動作：He's reading a book.（他正在看書）\n破誤：「He's in the bookstore.」：這是在回答 Where is he?（他在哪裡）；「He's my brother.」：這是在回答 Who is he?（他是誰）；「He's nine years old.」：這是在回答 How old is he?（他幾歲）。\n回頭讀：Unit 1 Grammar Tips（課本 p.25）。"
     ],
     [
      "請聽問句，選出最合適的回答。",
@@ -398,18 +398,18 @@ const EN4B = {
     ],
     [
      "依上面的短文，誰要去公園？",
-     "Wendy 和 Bob",
+     "Wendy and Bob",
      [
-      "爸爸和 Bob",
-      "爸爸和 Wendy",
-      "媽媽和 Bob"
+      "Dad and Bob",
+      "Dad and Wendy",
+      "Mom and Bob"
      ],
      [
       "在短文裡找到 park 這個字。",
       "看 park 那一句的最前面，寫的是誰？",
       "那一句還說他們帶著一顆球。"
      ],
-     "正確概念：短文說 Wendy and Bob are going to the park with a ball.，要去公園的是 Wendy 和 Bob\n破誤：「爸爸和 Bob」：爸爸要去的是 post office；「爸爸和 Wendy」：爸爸要去的是 post office，和 Wendy 一起去的是 Bob；「媽媽和 Bob」：媽媽要去的是 supermarket。\n回頭讀：Unit 1 Reading（課本 pp.26–27）。",
+     "正確概念：短文說 Wendy and Bob are going to the park with a ball.，要去公園的是 Wendy 和 Bob\n破誤：「Dad and Bob」：爸爸要去的是 post office；「Dad and Wendy」：爸爸要去的是 post office，和 Wendy 一起去的是 Bob；「Mom and Bob」：媽媽要去的是 supermarket。\n回頭讀：Unit 1 Reading（課本 pp.26–27）。",
      {
       "passage": "I'm Coco, a little cat. It's Sunday morning. Everyone is busy. Dad is going to the post office. Mom is going to the supermarket. Wendy and Bob are going to the park with a ball. Where am I going? I'm going to my bed. I like quiet Sundays!"
      }
@@ -888,7 +888,7 @@ const EN4B = {
      "正確概念：只賣麵包和蛋糕的店是 bakery（麵包店）\n破誤：「supermarket」：超級市場賣很多種東西，不是只賣麵包和蛋糕；「restaurant」：餐廳是坐下來吃飯的地方；「bookstore」：開頭都是 b 的音，但是 bookstore 是書店。\n回頭讀：Unit 1 Vocabulary（課本 pp.20–21）。"
     ],
     [
-     "它有兩個輪子，不用加油，也不用充電，用腳踩就會前進。這是哪一種交通工具？",
+     "它有兩個輪子，不用加油，也不用充電。坐在上面，兩腳輪流踩踏板就會前進。這是哪一種交通工具？",
      "bike",
      [
       "scooter",
@@ -900,7 +900,7 @@ const EN4B = {
       "兩個輪子的有兩種，再看要不要加油。",
       "這個字只有一個音節，中間的母音和 I 一樣。"
      ],
-     "正確概念：兩個輪子、用腳踩的是 bike（腳踏車）\n破誤：「scooter」：機車也有兩個輪子，但是要加油或充電；「car」：汽車有四個輪子，也要加油或充電；「bus」：公車很大，有很多座位，不是用腳踩的。\n回頭讀：Unit 2 Vocabulary（課本 pp.34–35）。"
+     "正確概念：兩個輪子、用腳踩踏板的是 bike（腳踏車）\n破誤：「scooter」：機車也有兩個輪子，但是要加油或充電；「car」：汽車有四個輪子，也要加油或充電；「bus」：公車很大，有很多座位，不是用腳踩踏板的。\n回頭讀：Unit 2 Vocabulary（課本 pp.34–35）。"
     ],
     [
      "依序選出兩個空格的字：「Where are you ____? How can you ____ there?」",
@@ -970,7 +970,7 @@ const EN4B = {
      }
     ],
     [
-     "請聽對話。Ren 要怎麼去哪裡？",
+     "請聽對話。Ren 要去哪裡？他要怎麼去？",
      "搭公車去銀行",
      [
       "騎腳踏車去公園",
@@ -1467,7 +1467,7 @@ const EN4B = {
      }
     ],
     [
-     "「一副眼鏡」的英文是哪一個字？",
+     "「眼鏡」的英文是哪一個字？",
      "glasses",
      [
       "glass",
